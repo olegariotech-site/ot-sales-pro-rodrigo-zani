@@ -1,0 +1,1 @@
+{"name":"ot-sales-pro-rodrigo-zani","version":"0.1.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","start":"node scripts/serve.mjs","test":"node tests/acceptance.mjs","measure":"node scripts/measure.mjs"},"devDependencies":{"@axe-core/playwright":"4.11.0","@sparticuz/chromium":"158.0.0","lighthouse":"13.6.0","playwright":"1.58.2"}}
