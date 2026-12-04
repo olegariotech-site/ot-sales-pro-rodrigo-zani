@@ -1,0 +1,7 @@
+import {writeFile} from 'node:fs/promises';
+import {launch} from 'chrome-launcher';
+import lighthouse from 'lighthouse';
+import {startServer} from './serve.mjs';
+import {launchOptions} from '../tests/browser.mjs';
+const {server,url}=await startServer();let chrome;
+try{const options=await launchOptions();chrome=await launch({chromePath:options.executablePath,chromeFlags:[...options.args,'--headless']});const r=await lighthouse(url,{port:chrome.port,output:['json','html'],onlyCategories:['performance','accessibility','best-practices'],logLevel:'error'});await writeFile('docs/evidence/lighthouse-mobile.json',r.report[0]);await writeFile('docs/evidence/lighthouse-mobile.html',r.report[1]);const summary={measuredAt:r.lhr.fetchTime,lighthouseVersion:r.lhr.lighthouseVersion,browser:r.lhr.environment,config:r.lhr.configSettings,scores:Object.fromEntries(Object.entries(r.lhr.categories).map(([k,v])=>[k,Math.round(v.score*100)])),metrics:Object.fromEntries(['first-contentful-paint','largest-contentful-paint','cumulative-layout-shift','total-blocking-time','speed-index'].map(id=>[id,{value:r.lhr.audits[id].numericValue,display:r.lhr.audits[id].displayValue}])),failedAudits:Object.entries(r.lhr.audits).filter(([,a])=>a.score!==null&&a.score<1).map(([id,a])=>({id,title:a.title,score:a.score,display:a.displayValue}))};await writeFile('docs/evidence/lighthouse-summary.json',JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));}finally{if(chrome)await chrome.kill();server.close();}
