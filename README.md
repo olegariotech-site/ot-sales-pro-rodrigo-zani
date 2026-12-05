@@ -1,8 +1,8 @@
 # OT SALES PRO · European Signature
 
-**V0.2.3 · Signature Fleet · Rodrigo Zani · Case 001.** Experiência estática de autoridade profissional, atividades empresariais e diagnóstico comercial contextualizado. Seu nome. Sua marca. Sua performance.
+**V0.2.4 · Signature Fleet · Rodrigo Zani · Case 001.** Experiência estática de autoridade profissional, atividades empresariais e diagnóstico comercial contextualizado. Seu nome. Sua marca. Sua performance.
 
-Evolução incremental sobre a [V0.2.2, preservada para rollback](https://github.com/olegariotech-site/ot-sales-pro-rodrigo-zani/tree/ea3dea7dabff1664d61bcbee7451bb3d3446cbf4). Mesma branch `feat/v02-european-signature` e PR #2 draft, direcionada à branch V0.1. Sem merge, Pages ou publicação.
+Evolução incremental sobre a [V0.2.3, preservada para rollback](https://github.com/olegariotech-site/ot-sales-pro-rodrigo-zani/tree/1ba2e78353cf7ec35f0cf647849625130f0da718). Mesma branch `feat/v02-european-signature` e PR #2 draft, direcionada à branch V0.1. Sem merge, Pages ou publicação.
 
 ## Executar
 
@@ -29,18 +29,35 @@ npm run review
 
 ## Validar
 
-Construa as duas saídas antes dos testes:
+V0.2.4: restaure a configuração privada antes do build local e construa as duas saídas antes dos testes afetados:
 
 ```sh
-npm run test:design
-npm run test:photography
-npm test
+npm run build:review
+npm run build
+npm run package:demo
+npm run test:connect
 npm run measure:photography
 ```
 
-V0.2.3: 133 verificações novas e regressões afetadas passaram. As 342 da V0.2.2 permanecem arquivadas, sem repetição integral nesta missão. Cinco larguras obrigatórias, teclado, movimento reduzido, fallback 404, dois funis bloqueados e ficha técnica sincronizada com os sete modelos/filtros. Lighthouse Mobile com fotos: 98/100/100, LCP 2,40 s, CLS 0, TBT 0 ms. Resultados laboratoriais locais; sem teste físico ou produção. O Edge conectado não alcançou o loopback; validação realizada em Chromium local.
+V0.2.4: **173 verificações passaram**. 320/390/768/1024/1440px, zero violações axe e overflow, menu/teclado, quatro estados por canal, exclusão de endereços pendentes do payload público, dois funis, 21 vistas do Garage e ficha dinâmica no pacote offline. Os cinco bloqueios e 35 hashes originais permanecem intactos. Nenhum erro JavaScript, pop-up ou transmissão externa observado. As 133 verificações V0.2.3 e evidências anteriores permanecem arquivadas, sem repetição integral.
+
+Lighthouse Mobile com fotos: **97/100/100, LCP 2.487,32ms (2,487s), CLS 0, TBT 0ms**. Uma rodada local na versão servida; não mede o HTML offline autocontido nem produção. LCP abaixo de 2,5s por apenas 12,68ms: margem estreita, sem garantia em outros equipamentos. Chromium158/Linux; o navegador conectado não alcançou o loopback. Notebook da direção ainda requer conferência física.
 
 Relatórios de execução passam a usar diretórios por versão. Originais e evidências históricas não foram alterados. Capturas com fotografias ficam fora do repositório, para revisão controlada. `CHROME_PATH` permite indicar um Chromium instalado; há alternativa empacotada para Linux.
+
+## Smart Connect e apresentação offline
+
+Configuração pública em `assets/js/data/contacts.js`: identificação, homologação, divulgação e ativação independentes; todos os canais inativos e sem endereço. WhatsApp é prioritário; LinkedIn, Instagram e Facebook aparecem como controles de inspeção de autorizações na central/rodapé. Threads só aparece na revisão local enquanto candidato. Ícones SVG locais, sem SDKs ou widgets. OT mantém mensagem e configuração próprias.
+
+Os endereços reais e o domínio pretendido são dados privados de homologação em `.local-review/connect-candidates.json`, ignorado pelo Git. O modelo seguro `config/connect-candidates.example.json` contém somente valores nulos. Restaure `CONFIGURACAO_LOCAL.json` do pacote privado nesse caminho para reconstruir a demonstração. Nunca envie esse arquivo ao Git. `publication.publicUrl` continua nula/não aprovada; OG público, QR definitivo e compartilhamento nativo continuam bloqueados.
+
+`npm run package:demo` produz `.local-review/demo-v024/` após o build de revisão. Para a direção OT, **extraia o pacote entregue e abra `ABRIR_DEMO.html` no Chrome ou Edge atualizado**. Não precisa instalar ferramentas, iniciar servidor ou conectar à internet. Fonte, CSS, módulos nativos e imagens otimizadas são incorporados; os originais não são copiados. Capa conceitual, roteiro, checklist e relação de canais acompanham o pacote. Apenas WhatsApp contextual sem envio, vCard sem telefone/URL e Smart Share por texto local; saídas externas bloqueadas.
+
+O pacote é exclusivo para apresentação local controlada, com ativos ainda pendentes; não hospedar, subir ao Git ou divulgar. Validado via `file://` em Chromium158/Linux; testar no notebook antes da reunião.
+
+- [Relatório V0.2.4 e autorizações](docs/v024/REVIEW.md)
+- [173 verificações afetadas](docs/v024/acceptance.json)
+- [Lighthouse Mobile com fotografias](docs/v024/lighthouse-summary.json)
 
 ## Brand Signature & Social Experience
 

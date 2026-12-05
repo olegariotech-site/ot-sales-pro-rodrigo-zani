@@ -10,6 +10,9 @@ export const mediaSlots = {
 };
 // Only the isolated local build changes this constant. No runtime URL/storage switch.
 export const mediaPolicy = {localReview:false};
+// Populated only inside the private offline presentation, never in the public build.
+export const mediaResources={};
+export const mediaSource=path=>mediaResources[path]||path;
 for(const id of ['01','02','03','04']) mediaSlots[`delivery.${id}`]=slot(`delivery.${id}`,'Registro de entrega','delivery',[1080,1350],[600,750],'contain');
 for (const id of ['master-pro','master-furgao','master-vitre','master-minibus','master-chassi','kangoo','kangoo-e-tech']) {
   mediaSlots[`${id}.exterior`]=slot(`${id}.exterior`,'Exterior do veículo','landscape',[1800,1125],[960,600],'contain');

@@ -8,12 +8,14 @@ import {photography} from './photography.mjs';
 import {deliveries} from '../src/components/deliveries.js';
 import {prepareBranding} from './branding.mjs';
 import {writeSocialPreview} from './social-preview.mjs';
+import {prepareConnect} from './connect.mjs';
 const reviewLocal=process.argv.includes('--review-local');
 const output=reviewLocal?'.local-review/site':'site';
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 const {publicFiles,browserModule}=await photography({reviewLocal});
 const brand=await prepareBranding({reviewLocal,output,publication});
+await prepareConnect({reviewLocal});
 for(const channel of Object.values(channels)) {
  if(channel.whatsapp && !channel.disclosureApproved) throw Error('Pending phone cannot be included in public assets.');
 }

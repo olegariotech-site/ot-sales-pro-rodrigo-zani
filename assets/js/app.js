@@ -6,12 +6,21 @@ import {catalog} from './catalog.js';
 import {technicalMarkup} from './technical.js';
 import {fleetSummary,validChoice} from './fleet.js';
 import {mediaMarkup,installMediaFallback} from './media.js';
-import {copyText,download,vcard,shareText,approvedUrl,whatsappUrl} from './share.js';
+import {copyText,download,vcard,shareText,approvedPublicUrl,whatsappUrl} from './share.js';
 
 installMediaFallback();
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const announce = text => { $('#announcement').textContent = text; };
+// Demonstrations never navigate to external sites or URI handlers, even through dynamic technical links.
+if(publication.demo)document.addEventListener('click',event=>{
+ const a=event.target.closest?.('a[href]');if(!a)return;
+ const raw=a.getAttribute('href');if(raw.startsWith('#'))return;
+ const target=new URL(a.href,location.href);
+ const reviewLink=['http:','https:'].includes(target.protocol)&&target.origin===location.origin&&target.pathname.startsWith(publication.expectedBase);
+ const localPage=location.protocol==='file:'&&target.protocol==='file:'&&target.pathname.slice(0,target.pathname.lastIndexOf('/'))===location.pathname.slice(0,location.pathname.lastIndexOf('/'))&&['ABRIR_DEMO.html','CAPA_E_COMPARTILHAMENTO.html'].some(name=>target.pathname.endsWith('/'+name));
+ if(!reviewLink&&!localPage){event.preventDefault();announce('Abertura externa bloqueada nesta demonstração.');}
+},true);
 let answers = {}, context = {}, step = 0;
 let selected = catalog.find(product => product.id === 'master-furgao');
 let view = 'exterior', lastFocus = null;
@@ -135,6 +144,7 @@ function automotiveMessage(extra={}) {
   return fleetSummary(answers,current)||`Olá, ${profile.firstName}! Quero conversar sobre utilitários e frotas para minha operação.${contextText(current)?`\n\n${contextText(current)}`:''}\n\nPodemos avaliar possibilidades e confirmar disponibilidade?`;
 }
 $('#direct-contact').addEventListener('click',()=>contact(automotiveMessage()));
+for(const button of all('[data-connect-whatsapp]'))button.addEventListener('click',()=>contact(automotiveMessage()));
 $('#fleet-contact').addEventListener('click',()=>{const summary=fleetSummary(answers,context);if(summary)contact(summary);});
 $('#model-contact').addEventListener('click',()=>contact(automotiveMessage({modelId:selected.id})));
 $('#ot-contact').addEventListener('click',()=>contact(ot.message,true));
@@ -146,7 +156,8 @@ $('#dialog-copy').addEventListener('click',async()=>{
 $('#save-contact').addEventListener('click',()=>{download(vcard(),'text/vcard;charset=utf-8',profile.downloadName);announce('Cartão demonstrativo baixado, sem número pendente de autorização.');});
 $('#share-profile').addEventListener('click',async()=>{
   const text=shareText();
-  if(navigator.share){try{const url=approvedUrl(publication.publicUrl);await navigator.share({title:profile.name,text,...(url?{url}:{})});announce('Apresentação compartilhada.');return;}catch(error){if(error.name==='AbortError'){announce('Compartilhamento cancelado.');return;}}}
+  $('#share-fallback').value=text;$('#share-fallback').hidden=false;
+  if(!publication.demo&&approvedPublicUrl()&&navigator.share){try{const url=approvedPublicUrl();await navigator.share({title:profile.name,text,...(url?{url}:{})});announce('Apresentação compartilhada.');return;}catch(error){if(error.name==='AbortError'){announce('Compartilhamento cancelado.');return;}}}
   const ok=await copyText(text,$('#share-fallback'));
   announce(ok?'Apresentação copiada. Endereço definitivo ainda não aprovado.':'Copie a apresentação no campo exibido.');
 });
