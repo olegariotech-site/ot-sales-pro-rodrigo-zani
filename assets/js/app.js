@@ -1,7 +1,7 @@
 import {profile,publication,steps,channels,ot} from './config.js';
 import {missions,missionById,contextDescription} from './data/missions.js';
 import {mediaViews,mediaCaption} from './data/media.js';
-import {authorizedChannel} from './data/contacts.js';
+import {authorizedChannel,authorizedManualWhatsApp,authorizedNavigation,connectChannels} from './data/contacts.js';
 import {catalog} from './catalog.js';
 import {technicalMarkup} from './technical.js';
 import {fleetSummary,validChoice} from './fleet.js';
@@ -12,14 +12,18 @@ installMediaFallback();
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const announce = text => { $('#announcement').textContent = text; };
-// Demonstrations never navigate to external sites or URI handlers, even through dynamic technical links.
-if(publication.demo)document.addEventListener('click',event=>{
+// Only explicitly approved profiles, official catalog sources and reviewed WhatsApp drafts may leave this page.
+const offline=location.protocol==='file:';
+document.addEventListener('click',event=>{
  const a=event.target.closest?.('a[href]');if(!a)return;
  const raw=a.getAttribute('href');if(raw.startsWith('#'))return;
  const target=new URL(a.href,location.href);
  const reviewLink=['http:','https:'].includes(target.protocol)&&target.origin===location.origin&&target.pathname.startsWith(publication.expectedBase);
  const localPage=location.protocol==='file:'&&target.protocol==='file:'&&target.pathname.slice(0,target.pathname.lastIndexOf('/'))===location.pathname.slice(0,location.pathname.lastIndexOf('/'))&&['ABRIR_DEMO.html','CAPA_E_COMPARTILHAMENTO.html'].some(name=>target.pathname.endsWith('/'+name));
- if(!reviewLink&&!localPage){event.preventDefault();announce('Abertura externa bloqueada nesta demonstração.');}
+ const social=Object.values(connectChannels).some(c=>c.id!=='whatsapp'&&authorizedNavigation(c)&&new URL(c.url).href===target.href);
+ const whatsapp=a.id==='dialog-whatsapp'&&authorizedManualWhatsApp()&&target.href===whatsappUrl(channels.automotive.whatsapp,$('#contact-message').value);
+ const source=catalog.some(model=>model.source===target.href);
+ if(!reviewLink&&!localPage&&(offline||!(social||whatsapp||source))){event.preventDefault();announce('Este destino não está disponível nesta prévia.');}
 },true);
 let answers = {}, context = {}, step = 0;
 let selected = catalog.find(product => product.id === 'master-furgao');
@@ -97,7 +101,7 @@ for (const link of all('[data-mission]')) link.addEventListener('click', () => {
 function updateMedia() {
   const current=mediaViews.find(item=>item.key===view);
   $('#model-media').innerHTML=mediaMarkup(selected.media[view],{title:`${selected.name} · ${current.label}`});
-  $('#media-caption').textContent=`${selected.name} · ${current.label} · ${mediaCaption(selected.media[view])}.`;
+  $('#media-caption').textContent=`${selected.name} · ${current.label}.`;
   all('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
 }
 function updateModel(product) {
@@ -129,14 +133,14 @@ function contact(message,isOT=false) {
   $('#dialog-title').textContent=isOT?'Seu próximo OT SALES PRO':`Conversa com ${profile.name}`;
   $('#dialog-description').textContent=isOT?
     'Canal comercial da OLEGARIO TECH, separado do atendimento automotivo. Módulo sujeito à aprovação do profissional.':
-    'Revise sua mensagem. Número comercial confirmado; divulgação e ativação aguardam autorização específica.';
+    'Seu resumo está pronto. Revise o texto antes de abrir o WhatsApp; o envio ao Rodrigo depende de você.';
   $('#contact-message').value=message;
   const key=isOT?'ot':'automotive';
-  const allowed=authorizedChannel(key,profile.confirmed)&&(!isOT||ot.approved);
+  const allowed=!offline&&(isOT?authorizedChannel(key)&&ot.approved:authorizedManualWhatsApp());
   const url=allowed?whatsappUrl(channels[key].whatsapp,message):null;
   $('#dialog-whatsapp').hidden=!url;$('#dialog-whatsapp').removeAttribute('href');
   if(url)$('#dialog-whatsapp').href=url;
-  $('#contact-gate').textContent=url?'Abrir o WhatsApp envia este texto para a plataforma externa. Você decide se o envia ao destinatário.':'Envio externo bloqueado nesta demonstração. Nada é transmitido automaticamente.';
+  $('#contact-gate').textContent=url?'Abrir o WhatsApp envia este texto para a plataforma externa. Você decide se o envia ao destinatário.':offline?'Demonstração offline: você pode revisar e copiar. A abertura externa está desativada.':'Você pode copiar este resumo. Nenhuma mensagem é enviada automaticamente.';
   openDialog($('#contact-dialog'));
 }
 function automotiveMessage(extra={}) {
@@ -153,7 +157,7 @@ $('#dialog-copy').addEventListener('click',async()=>{
   const ok=await copyText($('#contact-message').value,$('#contact-message'));
   announce(ok?'Mensagem copiada.':'Selecione e copie a mensagem manualmente.');
 });
-$('#save-contact').addEventListener('click',()=>{download(vcard(),'text/vcard;charset=utf-8',profile.downloadName);announce('Cartão demonstrativo baixado, sem número pendente de autorização.');});
+$('#save-contact').addEventListener('click',()=>{download(vcard(),'text/vcard;charset=utf-8',profile.downloadName);announce('Contato do Rodrigo salvo. Nenhuma mensagem foi enviada.');});
 $('#share-profile').addEventListener('click',async()=>{
   const text=shareText();
   $('#share-fallback').value=text;$('#share-fallback').hidden=false;

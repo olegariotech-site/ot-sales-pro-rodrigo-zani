@@ -10,6 +10,8 @@ import {prepareBranding} from './branding.mjs';
 import {writeSocialPreview} from './social-preview.mjs';
 import {prepareConnect} from './connect.mjs';
 const reviewLocal=process.argv.includes('--review-local');
+const coreFiles=JSON.parse(await readFile('config/public-files.json','utf8'));
+const moduleHints=coreFiles.filter(p=>p.endsWith('.js')).map(p=>`<link rel="modulepreload" href="./${p}">`).join('');
 const output=reviewLocal?'.local-review/site':'site';
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
@@ -22,18 +24,18 @@ for(const channel of Object.values(channels)) {
 for(const slot of Object.values(mediaSlots)) {
  if(slot.asset?.approved) {
   if(!approvedAsset(slot.asset)) throw Error(`Invalid approved media: ${slot.key}`);
-  for(const item of [...slot.asset.desktop,...slot.asset.mobile]) await access(item.src);
+  for(const item of [...slot.asset.desktop,...slot.asset.mobile]) await access(item.src.startsWith('./assets/images/authorized/')?`.local-review/public-generated/${item.src.split('/').at(-1)}`:item.src);
  }
 }
-let html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${publication.robots}"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>${esc(profile.name)} | Utilitários &amp; Frotas — Demonstração</title><meta name="description" content="Perfil demonstrativo de ${esc(profile.name)}. Consultoria automotiva empresarial, utilitários e frotas. Informações em confirmação."><meta name="theme-color" content="${theme.carbon}">${brand.icons}${brand.metadata}<link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./assets/css/theme.css"><link rel="stylesheet" href="./assets/css/styles.css"><script type="module" src="./assets/js/app.js"></script></head><body data-build="${reviewLocal?'local-review':'public'}"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>${hero()}${deliveries()}${mission()}${fleet()}${garage()}${conversion()}${lower()}</body></html>`;
-if(reviewLocal)html=html.replace('Versão demonstrativa · informações em confirmação','Homologação local · direitos pendentes');
+let html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${publication.robots}"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>${esc(profile.name)} | Utilitários &amp; Frotas — Demonstração</title><meta name="description" content="Perfil demonstrativo de ${esc(profile.name)}. Consultoria automotiva empresarial, utilitários e frotas. Informações em confirmação."><meta name="theme-color" content="${theme.carbon}">${brand.icons}${brand.metadata}<link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>${moduleHints}<link rel="stylesheet" href="./assets/css/styles.css"><script type="module" src="./assets/js/app.js"></script></head><body data-build="${reviewLocal?'local-review':'public'}"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>${hero()}${deliveries()}${mission()}${fleet()}${garage()}${conversion()}${lower()}</body></html>`;
+if(reviewLocal)html=html.replace('Prévia de homologação · consultoria empresarial','Homologação local controlada');
 await writeFile('assets/css/theme.css',`:root{${Object.entries(theme).map(([k,v])=>`--${k}:${v}`).join(';')}}\n`);
 if(!reviewLocal)await writeFile('index.html',html);
 // Copy core resources explicitly. Raw images, manifests, docs and local evidence never enter site/.
-const coreFiles=JSON.parse(await readFile('config/public-files.json','utf8'));
 for(const path of coreFiles){await mkdir(`${output}/${path.slice(0,path.lastIndexOf('/'))}`,{recursive:true});await cp(path,`${output}/${path}`);}
-for(const path of publicFiles){await mkdir(`${output}/${path.slice(0,path.lastIndexOf('/'))}`,{recursive:true});await cp(path,`${output}/${path}`);}
-if(reviewLocal){
+await writeFile(`${output}/assets/css/styles.css`,(await readFile('assets/css/theme.css','utf8'))+(await readFile('assets/css/styles.css','utf8')));
+for(const path of publicFiles){await mkdir(`${output}/${path.slice(0,path.lastIndexOf('/'))}`,{recursive:true});await cp(path.startsWith('assets/images/authorized/')?`.local-review/public-generated/${path.split('/').at(-1)}`:path,`${output}/${path}`);}
+{
  const mediaPath=`${output}/assets/js/data/media.js`;
  await writeFile(mediaPath,(await readFile(mediaPath,'utf8'))+browserModule);
 }

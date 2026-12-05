@@ -1,8 +1,7 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.6",
   "baseHead": "ae6e156bc851ec83990614f0845bfe534daaed06",
-  "reviewScope": "loopback-local-only",
-  "allCommercialRightsPending": true,
+  "reviewScope": "authorized-public-preview-and-controlled-local",
   "assets": [
     {
       "path": "assets/images/applications/kangoo-business.webp",
@@ -486,13 +485,14 @@
       "sha256": "86e1d3cc6b8f7ccd80aee6b556f615665d24ee5627e08ddb29cf58a598306041",
       "status": "identity",
       "slots": [],
-      "observation": "Retrato aprovado produzido com auxílio de IA, informado pela direção. Não é registro documental; preservar aparência. Liberação comercial formal pendente.",
-      "publicationApproved": false,
-      "authorizationEvidence": null,
+      "observation": "Retrato com auxílio de IA, não documental. Divulgação autorizada pela direção com consentimento do Rodrigo; aparência preservada.",
+      "publicationApproved": true,
+      "authorizationEvidence": "Direção OT,05/12/2026: confirma consentimento do Rodrigo e autoriza utilização e divulgação do retrato profissional com auxílio de IA.",
       "alt": "Rodrigo zani portrait mobile.",
       "source": "Material entregue pela direção OT.",
       "provenance": "AI-assisted portrait, approved appearance; not documentary photography.",
-      "usedAsMobileFor": "portrait"
+      "usedAsMobileFor": "portrait",
+      "authorizationScope": "public-preview-only"
     },
     {
       "path": "assets/images/profile/rodrigo-zani-portrait.webp",
@@ -505,12 +505,22 @@
       "slots": [
         "portrait"
       ],
-      "observation": "Retrato aprovado produzido com auxílio de IA, informado pela direção. Não é registro documental; preservar aparência. Liberação comercial formal pendente.",
-      "publicationApproved": false,
-      "authorizationEvidence": null,
+      "observation": "Retrato com auxílio de IA, não documental. Divulgação autorizada pela direção com consentimento do Rodrigo; aparência preservada.",
+      "publicationApproved": true,
+      "authorizationEvidence": "Direção OT,05/12/2026: confirma consentimento do Rodrigo e autoriza utilização e divulgação do retrato profissional com auxílio de IA.",
       "alt": "Retrato profissional aprovado de Rodrigo Zani.",
       "source": "Material entregue pela direção OT.",
-      "provenance": "AI-assisted portrait, approved appearance; not documentary photography."
+      "provenance": "AI-assisted portrait, approved appearance; not documentary photography.",
+      "authorizationScope": "public-preview-only"
     }
-  ]
+  ],
+  "renaultDeclaration": {
+    "declaredBy": "Direção OLEGARIO TECH",
+    "date": "2026-12-05",
+    "statement": "Imagens obtidas de fontes oficiais; uso promocional por consultores descrito como prática de mercado, com base em oito anos e meio de experiência profissional da direção.",
+    "formalRenaultAuthorization": false,
+    "verificationStatus": "Condições públicas exigem acordo prévio; licença específica para este consultor/site ainda não comprovada."
+  },
+  "rightsArePerAsset": true,
+  "pendingThirdPartyRights": true
 }

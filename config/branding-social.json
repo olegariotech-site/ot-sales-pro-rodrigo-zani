@@ -137,8 +137,11 @@
       "id": "social-cover",
       "publicationApproved": false,
       "authorizationEvidence": null,
-      "observation": "Composição promocional com auxílio de IA; não é registro documental nem comprovação de um modelo brasileiro. Homologação visual e divulgação pendentes."
+      "observation": "Direção confirma composição criada pela OT com auxílio de IA. Imagem do Rodrigo autorizada; liberação dos demais elementos e publicação OG continuam condicionadas à regularização específica.",
+      "creator": "OLEGARIO TECH",
+      "aiAssisted": true,
+      "rightsDependenciesApproved": false
     }
   ],
-  "authorizationUpdatedFor": "0.2.5-preview"
+  "authorizationUpdatedFor": "0.2.6"
 }
