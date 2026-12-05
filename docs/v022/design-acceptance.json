@@ -1,0 +1,269 @@
+{
+  "version": "0.2.2",
+  "base": "643d00fcadb2d8c7562ffead343a879b2ddfabd6",
+  "measuredAt": "2026-12-05T17:48:48.321Z",
+  "passed": 73,
+  "checks": [
+    "page identity",
+    "meaningful nonblank page",
+    "approved hero copy preserved",
+    "technical source progressive by default",
+    "master-pro technical panel follows selected model",
+    "master-pro progressive state and unapproved specs preserved",
+    "master-furgao technical panel follows selected model",
+    "master-furgao progressive state and unapproved specs preserved",
+    "master-vitre technical panel follows selected model",
+    "master-vitre progressive state and unapproved specs preserved",
+    "master-minibus technical panel follows selected model",
+    "master-minibus progressive state and unapproved specs preserved",
+    "master-chassi technical panel follows selected model",
+    "master-chassi progressive state and unapproved specs preserved",
+    "kangoo technical panel follows selected model",
+    "kangoo progressive state and unapproved specs preserved",
+    "kangoo-e-tech technical panel follows selected model",
+    "kangoo-e-tech progressive state and unapproved specs preserved",
+    "filter also refreshes technical component",
+    "electric filter uses matching technical source",
+    "expanded technical panel accessible",
+    "pending technical values cannot leak",
+    "shared renderer escapes content",
+    "approved unit fixture renders through same contract",
+    "delivery 02 publication block explicit",
+    "no page overflow 320",
+    "hero typography scale 320",
+    "section and body typography scale 320",
+    "portrait integrated without photo overlap 320",
+    "clear Garage surface 320",
+    "no decorative shadow or gradient 320",
+    "Manrope retained 320",
+    "delivery original proportions 320",
+    "no page overflow 390",
+    "hero typography scale 390",
+    "section and body typography scale 390",
+    "portrait integrated without photo overlap 390",
+    "clear Garage surface 390",
+    "no decorative shadow or gradient 390",
+    "Manrope retained 390",
+    "delivery original proportions 390",
+    "model rail reveals keyboard-focused model",
+    "keyboard selection updates technical panel",
+    "no page overflow 768",
+    "hero typography scale 768",
+    "section and body typography scale 768",
+    "portrait integrated without photo overlap 768",
+    "clear Garage surface 768",
+    "no decorative shadow or gradient 768",
+    "Manrope retained 768",
+    "delivery original proportions 768",
+    "no page overflow 1024",
+    "hero typography scale 1024",
+    "section and body typography scale 1024",
+    "portrait integrated without photo overlap 1024",
+    "clear Garage surface 1024",
+    "no decorative shadow or gradient 1024",
+    "Manrope retained 1024",
+    "photograph dominates Garage width 1024",
+    "delivery original proportions 1024",
+    "no page overflow 1440",
+    "hero typography scale 1440",
+    "section and body typography scale 1440",
+    "portrait integrated without photo overlap 1440",
+    "clear Garage surface 1440",
+    "no decorative shadow or gradient 1440",
+    "Manrope retained 1440",
+    "photograph dominates Garage width 1440",
+    "delivery original proportions 1440",
+    "contact dialog accessible after typography refinement",
+    "commercial channel still blocked",
+    "no JavaScript or console errors",
+    "no external resource or native app attempts"
+  ],
+  "technicalSequence": [
+    {
+      "selected": "Master Pro",
+      "technicalId": "master-pro",
+      "technicalName": "Master Pro",
+      "source": "https://www.renault.com.br/veiculos-utilitarios.html",
+      "expanded": true,
+      "dimensions": [
+        "Aguardando validação brasileira.",
+        "Aguardando validação por versão.",
+        "Consultar a fonte oficial brasileira antes da decisão."
+      ]
+    },
+    {
+      "selected": "Master Furgão",
+      "technicalId": "master-furgao",
+      "technicalName": "Master Furgão",
+      "source": "https://www.renault.com.br/veiculos-utilitarios/master-furgao/versoes-e-precos.html",
+      "expanded": true,
+      "dimensions": [
+        "Aguardando validação brasileira.",
+        "Aguardando validação por versão.",
+        "Consultar a fonte oficial brasileira antes da decisão."
+      ]
+    },
+    {
+      "selected": "Master Vitré",
+      "technicalId": "master-vitre",
+      "technicalName": "Master Vitré",
+      "source": "https://www.renault.com.br/veiculos-utilitarios/master-vitre/versoes-e-precos.html",
+      "expanded": true,
+      "dimensions": [
+        "Aguardando validação brasileira.",
+        "Aguardando validação por versão.",
+        "Consultar a fonte oficial brasileira antes da decisão."
+      ]
+    },
+    {
+      "selected": "Master Minibus",
+      "technicalId": "master-minibus",
+      "technicalName": "Master Minibus",
+      "source": "https://www.renault.com.br/veiculos-utilitarios/master-minibus/versoes-e-precos.html",
+      "expanded": true,
+      "dimensions": [
+        "Aguardando validação brasileira.",
+        "Aguardando validação por versão.",
+        "Consultar a fonte oficial brasileira antes da decisão."
+      ]
+    },
+    {
+      "selected": "Master Chassi Cabine",
+      "technicalId": "master-chassi",
+      "technicalName": "Master Chassi Cabine",
+      "source": "https://www.renault.com.br/veiculos-utilitarios.html",
+      "expanded": true,
+      "dimensions": [
+        "Aguardando validação brasileira.",
+        "Aguardando validação por versão.",
+        "Consultar a fonte oficial brasileira antes da decisão."
+      ]
+    },
+    {
+      "selected": "Kangoo",
+      "technicalId": "kangoo",
+      "technicalName": "Kangoo",
+      "source": "https://www.renault.com.br/veiculos-utilitarios.html",
+      "expanded": true,
+      "dimensions": [
+        "Aguardando validação brasileira.",
+        "Aguardando validação por versão.",
+        "Consultar a fonte oficial brasileira antes da decisão."
+      ]
+    },
+    {
+      "selected": "Kangoo E-Tech",
+      "technicalId": "kangoo-e-tech",
+      "technicalName": "Kangoo E-Tech",
+      "source": "https://www.renault.com.br/electric-vehicles/kangoo-e-tech.html",
+      "expanded": true,
+      "dimensions": [
+        "Aguardando validação brasileira.",
+        "Aguardando validação por versão.",
+        "Consultar a fonte oficial brasileira antes da decisão."
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "h1": 32,
+      "body": 16,
+      "portraitTop": 187.1875,
+      "portraitOverlap": false,
+      "garageBackground": "rgb(245, 245, 245)",
+      "garagePhotoWidth": 280,
+      "headings": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "shadow": false,
+      "gradient": false,
+      "font": "Manrope, Arial, sans-serif"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "h1": 36.27,
+      "body": 16,
+      "portraitTop": 187.1875,
+      "portraitOverlap": false,
+      "garageBackground": "rgb(245, 245, 245)",
+      "garagePhotoWidth": 350,
+      "headings": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "shadow": false,
+      "gradient": false,
+      "font": "Manrope, Arial, sans-serif"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "h1": 56,
+      "body": 16,
+      "portraitTop": 222.375,
+      "portraitOverlap": false,
+      "garageBackground": "rgb(245, 245, 245)",
+      "garagePhotoWidth": 413.53125,
+      "headings": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "shadow": false,
+      "gradient": false,
+      "font": "Manrope, Arial, sans-serif"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "h1": 56,
+      "body": 16,
+      "portraitTop": 222.375,
+      "portraitOverlap": false,
+      "garageBackground": "rgb(245, 245, 245)",
+      "garagePhotoWidth": 571.0625,
+      "headings": [
+        28,
+        33.792,
+        33.792,
+        33.792
+      ],
+      "shadow": false,
+      "gradient": false,
+      "font": "Manrope, Arial, sans-serif"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 76.32,
+      "body": 16,
+      "portraitTop": 251.875,
+      "portraitOverlap": false,
+      "garageBackground": "rgb(245, 245, 245)",
+      "garagePhotoWidth": 901.140625,
+      "headings": [
+        38.88,
+        47.52,
+        47.52,
+        47.52
+      ],
+      "shadow": false,
+      "gradient": false,
+      "font": "Manrope, Arial, sans-serif"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "external": [],
+  "browser": "158.0.8127.0",
+  "method": "Local controlled Chromium; connected Edge returned ERR_CONNECTION_REFUSED for loopback. No physical device validation. Synthetic unit values are not deployed. Lazy images eagerly decoded only for screenshots."
+}

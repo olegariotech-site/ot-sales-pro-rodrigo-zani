@@ -1,67 +1,169 @@
-import {profile,publication,steps,solutions,ot} from './config.js';
+import {profile,publication,steps,channels,ot} from './config.js';
+import {missions,missionById,contextDescription} from './data/missions.js';
+import {mediaViews,mediaCaption} from './data/media.js';
+import {authorizedChannel} from './data/contacts.js';
 import {catalog} from './catalog.js';
+import {technicalMarkup} from './technical.js';
 import {fleetSummary,validChoice} from './fleet.js';
-import {copyText,download,vcard,shareText,approvedUrl,whatsappUrl} from './share.js';
-const $=selector=>document.querySelector(selector);
-const announce=text=>{$('#announcement').textContent=text;};
-let answers={},step=0,selected=catalog.find(p=>p.id==='master-furgao'),category='Todos',lastFocus=null;
-function showStep(focus=false){
- $('#fleet-form').hidden=false;$('#fleet-result').hidden=true;$('#fleet-error').textContent='';
- const fieldset=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=steps[step].question;fieldset.append(legend);
- for(const [i,value] of steps[step].options.entries()){
-  const label=document.createElement('label');label.className='choice';const input=document.createElement('input');input.type='radio';input.name=steps[step].key;input.id=`fleet-${step}-${i}`;input.value=value;input.checked=answers[steps[step].key]===value;
-  input.addEventListener('change',()=>{answers[steps[step].key]=value;$('#fleet-error').textContent='';});label.append(input,document.createTextNode(value));fieldset.append(label);
- }
- $('#fleet-step').replaceChildren(fieldset);$('#fleet-back').hidden=step===0;$('#fleet-next').firstChild.textContent=step===3?'Gerar meu resumo':'Continuar';
- document.querySelectorAll('[data-progress]').forEach((el,i)=>{if(i===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
- if(focus){legend.tabIndex=-1;legend.focus();}
+import {mediaMarkup,installMediaFallback} from './media.js';
+import {copyText,download,vcard,shareText,approvedPublicUrl,approvedShareUrl,whatsappUrl} from './share.js';
+
+installMediaFallback();
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const announce = text => { $('#announcement').textContent = text; };
+// Demonstrations never navigate to external sites or URI handlers, even through dynamic technical links.
+if(publication.demo)document.addEventListener('click',event=>{
+ const a=event.target.closest?.('a[href]');if(!a)return;
+ const raw=a.getAttribute('href');if(raw.startsWith('#'))return;
+ const target=new URL(a.href,location.href);
+ const reviewLink=['http:','https:'].includes(target.protocol)&&target.origin===location.origin&&target.pathname.startsWith(publication.expectedBase);
+ const localPage=location.protocol==='file:'&&target.protocol==='file:'&&target.pathname.slice(0,target.pathname.lastIndexOf('/'))===location.pathname.slice(0,location.pathname.lastIndexOf('/'))&&['ABRIR_DEMO.html','CAPA_E_COMPARTILHAMENTO.html'].some(name=>target.pathname.endsWith('/'+name));
+ if(!reviewLink&&!localPage){event.preventDefault();announce('Abertura externa bloqueada nesta demonstração.');}
+},true);
+let answers = {}, context = {}, step = 0;
+let selected = catalog.find(product => product.id === 'master-furgao');
+let view = 'exterior', lastFocus = null;
+
+function contextText(value = context) {
+  const model = catalog.find(product => product.id === value.modelId);
+  return [contextDescription(value), model ? `Modelo de interesse: ${model.name}` : ''].filter(Boolean).join('\n');
 }
-$('#fleet-form').addEventListener('submit',event=>{
- event.preventDefault();if(!validChoice(step,answers[steps[step].key])){$('#fleet-error').textContent='Escolha uma opção para continuar.';$('#fleet-step input').focus();return;}
- if(step<3){step++;showStep(true);return;}
- const summary=fleetSummary(answers);if(!summary)return;
- $('#fleet-form').hidden=true;$('#fleet-result').hidden=false;$('#fleet-summary').value=summary;$('#result-title').focus();announce('Resumo gerado. Nada foi enviado.');
-});
-$('#fleet-back').addEventListener('click',()=>{step=Math.max(0,step-1);showStep(true);});
-$('#fleet-edit').addEventListener('click',()=>{step=0;showStep(true);});
-$('#fleet-reset').addEventListener('click',()=>{answers={};step=0;$('#fleet-summary').value='';showStep(true);announce('Escolhas apagadas.');});
-$('#copy-summary').addEventListener('click',async()=>{const ok=await copyText($('#fleet-summary').value,$('#fleet-summary'));announce(ok?'Resumo copiado.':'Selecione e copie o resumo manualmente.');});
-for(const el of document.querySelectorAll('[data-solution]'))el.addEventListener('click',()=>{
- const solution=solutions[Number(el.dataset.solution)];answers={};if(solution[2])answers.segment=solution[2];answers.need=solution[3];step=0;showStep(true);announce('Necessidade selecionada. Revise o segmento e continue.');
-});
-function updateModel(product){
- selected=product;$('#model-name').textContent=product.name;$('#model-family').textContent=product.family;$('#model-text').textContent=product.text;$('#model-note').textContent=product.note||'';$('#model-note').hidden=!product.note;$('#model-source').href=product.source;
- document.querySelectorAll('[data-model]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.model===product.id)));
+function updateContext() {
+  const text = contextText();
+  $('#fleet-context').hidden = !text;
+  $('#fleet-context-text').textContent = text;
+  $('#contact-context').textContent = text || 'Podemos começar pela sua operação.';
+  all('[data-mission]').forEach(link => link.classList.toggle('is-selected', link.dataset.mission === context.missionId));
+  if (!$('#fleet-result').hidden) $('#fleet-summary').value = fleetSummary(answers, context) || '';
 }
-for(const button of document.querySelectorAll('[data-model]'))button.addEventListener('click',()=>updateModel(catalog.find(p=>p.id===button.dataset.model)));
-for(const button of document.querySelectorAll('[data-filter]'))button.addEventListener('click',()=>{
- category=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- const visible=catalog.filter(p=>category==='Todos'||p.category===category);document.querySelectorAll('[data-model]').forEach(b=>b.hidden=!visible.some(p=>p.id===b.dataset.model));
- if(!visible.some(p=>p.id===selected.id))updateModel(visible[0]);announce(`${visible.length} ${visible.length===1?'modelo disponível':'modelos disponíveis'} no catálogo editorial.`);
-});
-function openDialog(dialog){lastFocus=document.activeElement;dialog.showModal();}
-function closeDialog(dialog){dialog.close();}
-for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',()=>{if(lastFocus instanceof HTMLElement)lastFocus.focus();});
-function contact(message,isOT=false){
- $('#dialog-title').textContent=isOT?'Seu próximo OT SALES PRO':`Conversa com ${profile.name}`;
- $('#dialog-description').textContent=isOT?'Canal comercial da OLEGARIO TECH, separado do atendimento automotivo. Módulo sujeito à aprovação do profissional.':'Revise sua mensagem. Contato e vínculo profissional aguardam confirmação final.';
- $('#contact-message').value=message;
- const allowed=isOT?ot.approved:(profile.confirmed&&profile.contact.approved);
- const url=allowed?whatsappUrl(isOT?ot.whatsapp:profile.contact.whatsapp,message):null;
- $('#dialog-whatsapp').hidden=!url;$('#dialog-whatsapp').removeAttribute('href');if(url)$('#dialog-whatsapp').href=url;
- $('#contact-gate').textContent=url?'Abrir o WhatsApp envia esta mensagem para a plataforma externa. Você decide se a envia ao destinatário.':'Envio externo bloqueado nesta demonstração. Nada é transmitido automaticamente.';
- openDialog($('#contact-dialog'));
+function showStep(focus = false) {
+  $('#fleet-form').hidden = false;
+  $('#fleet-result').hidden = true;
+  $('#fleet-error').textContent = '';
+  const fieldset = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = steps[step].question;
+  fieldset.setAttribute('aria-describedby', 'fleet-error');
+  fieldset.append(legend);
+  for (const [i, value] of steps[step].options.entries()) {
+    const label = document.createElement('label'); label.className = 'choice';
+    const input = document.createElement('input');
+    Object.assign(input, {type:'radio', name:steps[step].key, id:`fleet-${step}-${i}`, value, checked:answers[steps[step].key] === value});
+    input.addEventListener('change', () => { answers[steps[step].key] = value; $('#fleet-error').textContent = ''; });
+    label.append(input, document.createTextNode(value)); fieldset.append(label);
+  }
+  $('#fleet-step').replaceChildren(fieldset);
+  $('#fleet-back').hidden = step === 0;
+  $('#fleet-next').firstChild.textContent = step === 3 ? 'Gerar meu resumo' : 'Continuar';
+  all('[data-progress]').forEach((el,i) => {
+    if (i === step) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
+    el.dataset.complete = String(i < step);
+  });
+  updateContext();
+  if (focus) { legend.tabIndex = -1; legend.focus(); }
 }
-$('#direct-contact').addEventListener('click',()=>contact(`Olá, ${profile.name.split(' ')[0]}! Conheci seu perfil e quero conversar sobre utilitários e frotas para minha operação.`));
-$('#fleet-contact').addEventListener('click',()=>{const summary=fleetSummary(answers);if(summary)contact(summary);});
-$('#model-contact').addEventListener('click',()=>contact(`Olá, ${profile.name.split(' ')[0]}! Quero conhecer as possibilidades da linha ${selected.name} para minha operação. Podemos confirmar versões e disponibilidade?`));
+$('#fleet-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!validChoice(step,answers[steps[step].key])) {
+    $('#fleet-error').textContent = 'Escolha uma opção para continuar.';
+    $('#fleet-step input').focus(); return;
+  }
+  if (step < 3) { step++; showStep(true); return; }
+  const summary = fleetSummary(answers,context);
+  if (!summary) return;
+  $('#fleet-form').hidden = true; $('#fleet-result').hidden = false;
+  $('#fleet-summary').value = summary; $('#result-title').focus();
+  announce('Resumo gerado. Nada foi enviado.');
+});
+$('#fleet-back').addEventListener('click', () => { step = Math.max(0,step-1); showStep(true); });
+$('#fleet-edit').addEventListener('click', () => { step=0; showStep(true); });
+$('#fleet-reset').addEventListener('click', () => {
+  answers={}; context={}; step=0; $('#fleet-summary').value=''; showStep(true); announce('Escolhas e contexto apagados.');
+});
+$('#clear-context').addEventListener('click', () => { context={}; updateContext(); announce('Contexto retirado. Suas escolhas foram preservadas.'); });
+$('#copy-summary').addEventListener('click', async () => {
+  const ok=await copyText($('#fleet-summary').value,$('#fleet-summary'));
+  announce(ok?'Resumo copiado.':'Selecione e copie o resumo manualmente.');
+});
+for (const link of all('[data-mission]')) link.addEventListener('click', () => {
+  const mission=missionById(link.dataset.mission); if (!mission) return;
+  context={missionId:mission.id,source:link.dataset.origin}; answers={};
+  if (mission.segment) answers.segment=mission.segment;
+  answers.need=mission.need; step=0; showStep(true);
+  announce(`${mission.name} selecionada. Revise o segmento e continue.`);
+});
+
+function updateMedia() {
+  const current=mediaViews.find(item=>item.key===view);
+  $('#model-media').innerHTML=mediaMarkup(selected.media[view],{title:`${selected.name} · ${current.label}`});
+  $('#media-caption').textContent=`${selected.name} · ${current.label} · ${mediaCaption(selected.media[view])}.`;
+  all('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
+}
+function updateModel(product) {
+  selected=product; view='exterior';
+  $('#model-name').textContent=product.name;
+  $('#model-text').textContent=product.text;
+  $('#model-note').textContent=product.note||''; $('#model-note').hidden=!product.note;
+  const technicalOpen=$('#model-technical details')?.open||false;
+  $('#model-technical').innerHTML=technicalMarkup(product);
+  $('#model-technical details').open=technicalOpen;
+  all('[data-model]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.model===product.id)));
+  updateMedia(); announce(`${product.name} selecionado. ${mediaCaption(product.media.exterior)}.`);
+}
+for (const button of all('[data-model]')) button.addEventListener('click',()=>updateModel(catalog.find(product=>product.id===button.dataset.model)));
+for (const button of all('[data-view]')) button.addEventListener('click',()=>{view=button.dataset.view;updateMedia();announce(`${selected.name}: vista ${button.textContent} selecionada.`);});
+for (const button of all('[data-filter]')) button.addEventListener('click',()=>{
+  const category=button.dataset.filter;
+  all('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  const visible=catalog.filter(product=>category==='Todos'||product.category===category);
+  all('[data-model]').forEach(item=>{item.hidden=!visible.some(product=>product.id===item.dataset.model);});
+  if (!visible.some(product=>product.id===selected.id)) updateModel(visible[0]);
+  announce(`${visible.length} ${visible.length===1?'família':'famílias'} no catálogo editorial.`);
+});
+$('#model-diagnostic').addEventListener('click',()=>{context={...context,modelId:selected.id};step=0;showStep(true);});
+
+function openDialog(dialog) { lastFocus=document.activeElement;dialog.showModal(); }
+for (const dialog of all('dialog')) dialog.addEventListener('close',()=>{if(lastFocus instanceof HTMLElement)lastFocus.focus();});
+function contact(message,isOT=false) {
+  $('#dialog-title').textContent=isOT?'Seu próximo OT SALES PRO':`Conversa com ${profile.name}`;
+  $('#dialog-description').textContent=isOT?
+    'Canal comercial da OLEGARIO TECH, separado do atendimento automotivo. Módulo sujeito à aprovação do profissional.':
+    'Revise sua mensagem. Número comercial confirmado; divulgação e ativação aguardam autorização específica.';
+  $('#contact-message').value=message;
+  const key=isOT?'ot':'automotive';
+  const allowed=authorizedChannel(key,profile.confirmed)&&(!isOT||ot.approved);
+  const url=allowed?whatsappUrl(channels[key].whatsapp,message):null;
+  $('#dialog-whatsapp').hidden=!url;$('#dialog-whatsapp').removeAttribute('href');
+  if(url)$('#dialog-whatsapp').href=url;
+  $('#contact-gate').textContent=url?'Abrir o WhatsApp envia este texto para a plataforma externa. Você decide se o envia ao destinatário.':'Envio externo bloqueado nesta demonstração. Nada é transmitido automaticamente.';
+  openDialog($('#contact-dialog'));
+}
+function automotiveMessage(extra={}) {
+  const current={...context,...extra};
+  return fleetSummary(answers,current)||`Olá, ${profile.firstName}! Quero conversar sobre utilitários e frotas para minha operação.${contextText(current)?`\n\n${contextText(current)}`:''}\n\nPodemos avaliar possibilidades e confirmar disponibilidade?`;
+}
+$('#direct-contact').addEventListener('click',()=>contact(automotiveMessage()));
+for(const button of all('[data-connect-whatsapp]'))button.addEventListener('click',()=>contact(automotiveMessage()));
+$('#fleet-contact').addEventListener('click',()=>{const summary=fleetSummary(answers,context);if(summary)contact(summary);});
+$('#model-contact').addEventListener('click',()=>contact(automotiveMessage({modelId:selected.id})));
 $('#ot-contact').addEventListener('click',()=>contact(ot.message,true));
-$('#dialog-close').addEventListener('click',()=>closeDialog($('#contact-dialog')));
-$('#dialog-copy').addEventListener('click',async()=>{const ok=await copyText($('#contact-message').value,$('#contact-message'));announce(ok?'Mensagem copiada.':'Selecione e copie a mensagem manualmente.');});
-$('#save-contact').addEventListener('click',()=>{download(vcard(),'text/vcard;charset=utf-8','rodrigo-zani-demonstracao.vcf');announce('Cartão demonstrativo baixado. Telefone ainda não confirmado.');});
-$('#share-profile').addEventListener('click',async()=>{
- const text=shareText();if(navigator.share){try{const url=approvedUrl(publication.publicUrl);await navigator.share({title:profile.name,text,...(url?{url}:{})});announce('Apresentação compartilhada.');return;}catch(error){if(error.name==='AbortError'){announce('Compartilhamento cancelado.');return;}}}
- const ok=await copyText(text,$('#share-fallback'));announce(ok?'Apresentação copiada. Endereço definitivo ainda não aprovado.':'Copie a apresentação no campo exibido.');
+$('#dialog-close').addEventListener('click',()=>$('#contact-dialog').close());
+$('#dialog-copy').addEventListener('click',async()=>{
+  const ok=await copyText($('#contact-message').value,$('#contact-message'));
+  announce(ok?'Mensagem copiada.':'Selecione e copie a mensagem manualmente.');
 });
-$('#privacy-button').addEventListener('click',()=>openDialog($('#privacy-dialog')));$('#privacy-close').addEventListener('click',()=>closeDialog($('#privacy-dialog')));
+$('#save-contact').addEventListener('click',()=>{download(vcard(),'text/vcard;charset=utf-8',profile.downloadName);announce('Cartão demonstrativo baixado, sem número pendente de autorização.');});
+$('#share-profile').addEventListener('click',async()=>{
+  const text=shareText();
+  $('#share-fallback').value=text;$('#share-fallback').hidden=false;
+  if(!publication.demo&&approvedPublicUrl()&&navigator.share){try{const url=approvedPublicUrl();await navigator.share({title:profile.name,text,...(url?{url}:{})});announce('Apresentação compartilhada.');return;}catch(error){if(error.name==='AbortError'){announce('Compartilhamento cancelado.');return;}}}
+  const ok=await copyText(text,$('#share-fallback'));
+  announce(ok?(approvedShareUrl()?'Apresentação e link da prévia copiados.':'Apresentação copiada. Endereço definitivo ainda não aprovado.'):'Copie a apresentação no campo exibido.');
+});
+$('#privacy-button').addEventListener('click',()=>openDialog($('#privacy-dialog')));
+$('#privacy-close').addEventListener('click',()=>$('#privacy-dialog').close());
+const menu=$('.mobile-menu');
+for(const link of all('.mobile-menu a'))link.addEventListener('click',()=>{menu.open=false;});
+menu.addEventListener('keydown',event=>{if(event.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
 showStep();

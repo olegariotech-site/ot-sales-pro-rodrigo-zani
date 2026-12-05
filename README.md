@@ -1,12 +1,22 @@
 # OT SALES PRO · Signature Fleet
 
-V0.1 Genesis · Rodrigo Zani · case comercial 001.
+**V0.2.5 · Rodrigo Zani · Case 001 · European Signature.** Evolução incremental da V0.2.4, sem reconstrução do design ou V0.3.
 
-Experiência estática de autoridade profissional, qualificação de frotas e atendimento contextualizado. **Demonstração com informações em confirmação**, sem coleta automática, backend ou dependências no navegador. Sem merge, ativação de Pages ou publicação nesta entrega.
+Prévia demonstrativa autorizada pela direção OT: https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/
 
-## Desenvolvimento
+Referência de rollback: `0ee905a082879f6174bb8b2e51de2ed5728afd09`. Genesis (PR #1) integra a main antes da European Signature (PR #2), sem squash ou rebase. Publicação exclusivamente do build público em `gh-pages`; fonte, originais e histórico ficam preservados.
 
-Node 22.19+; medido com Node 24.22.3. A página publicada usa apenas HTML, CSS, JavaScript e fonte local.
+## Escopo da prévia pública
+
+A URL demonstrativa tem configuração própria em `assets/js/data/publication.js`, separada de `publicUrl`, ainda nula/não aprovada. Smart Share copia o link da prévia; vCard demonstrativo pode incluir esse endereço, sem telefone pendente. Compartilhamento nativo e QR definitivo continuam bloqueados. O domínio pretendido permanece somente na configuração privada, sem registro ou DNS.
+
+**Nenhum dos 35 ativos possui divulgação comprovada nesta base.** A prévia pública utiliza identidade textual, favicon neutro e estados de imagem em aprovação. Marca RZ, favicon personalizado, retratos, fotografias e capa social permanecem na apresentação local controlada. Não usar o build de revisão em hospedagem pública. O contrato de 13 campos OG/Twitter está preparado para HTTPS absoluto e a URL demonstrativa, mas não emite metadados enquanto capa/identidade/divulgação estiverem pendentes.
+
+WhatsApp, LinkedIn, Instagram e Facebook continuam sem ativação real; Threads é candidato não confirmado e não aparece no build público. Os endereços individuais ficam somente no arquivo privado ignorado `.local-review/connect-candidates.json`. Quatro estados independentes: identificação, homologação, divulgação e ativação. Funil OT com mensagem e configuração próprias; nenhum envio automático, SDK social ou rastreador.
+
+## Executar e gerar o build
+
+Node 22.19+ (validado com Node24), HTML/CSS/ESM, Manrope local/OFL e nenhuma dependência de runtime/backend/serviço pago.
 
 ```sh
 npm ci
@@ -14,48 +24,52 @@ npm run build
 npm start
 ```
 
-Abra `http://localhost:4173/ot-sales-pro-rodrigo-zani/`. O servidor local exige o subdiretório previsto para exercitar compatibilidade com Pages. Não abrir por `file://`.
+Abra `http://127.0.0.1:4173/ot-sales-pro-rodrigo-zani/`. `config/public-files.json` lista os 19 recursos centrais explicitamente; o build acrescenta somente HTML, robots e `.nojekyll`. Não copiar `assets/images/` ou o repositório inteiro para Pages. Nenhum workflow de deploy automático foi adicionado.
+
+## Apresentação privada e controlada
+
+Python3/Pillow geram variantes separadas, sem modificar os originais. Restaure `CONFIGURACAO_LOCAL.json` do pacote privado em `.local-review/connect-candidates.json` para reconstrução autorizada. O template público `config/connect-candidates.example.json` contém URLs nulas.
+
+```sh
+npm run build:review
+npm run package:demo
+npm run review
+```
+
+O servidor de revisão é exclusivamente loopback. O pacote autocontido fica em `.local-review/demo-v025/`: extraia o ZIP privado entregue e abra `ABRIR_DEMO.html` no Chrome/Edge atualizado. Não exige internet, ferramentas, extensões ou servidor no notebook. Inclui capa conceitual, roteiro, checklist e autorizações pendentes. Conferir fisicamente no notebook antes da reunião; não hospedar nem divulgar os arquivos.
+
+O Hero agora declara a largura realmente renderizada e oferece uma variante 768px, na mesma qualidade WebP. Somente ele recebe prioridade alta; retrato continua eager. Mantidas composição, variantes responsivas, fallback, dimensões e lazy loading. As cinco vistas bloqueadas por correspondência continuam reservadas, incluindo os três ângulos Pro e interiores Vitré/Minibus. A entrega 02 tem bloqueio adicional pela placa de terceiro.
+
+## Validar
 
 ```sh
 npm test
-npm run measure
+npm run test:release
+npm run measure:release -- --review
 ```
 
-Os testes iniciam seu próprio servidor, bloqueiam requisições externas e substituem o compartilhamento nativo por uma simulação. Nenhum teste envia mensagens, inicia chamadas ou abre aplicativos. Playwright usa Chromium instalado ou empacotado; `CHROME_PATH` permite indicar outro executável. São dependências somente de desenvolvimento.
+A V0.2.5 aprovou 110 regressões e 154 verificações locais da release, incluindo 35 hashes, lista explícita, ausência de endereços pendentes, estados dos canais, 21 vistas/ficha dinâmica e cinco larguras com zero violações axe/overflow. Uma asserção inicial de nome de arquivo foi corrigida para conferir a associação pelo inventário: a foto Hero é o exterior do Furgão homologado tecnicamente na base; o nome do arquivo não prova o modelo.
 
-## Arquitetura e inventário
+Fotografia local: Lighthouse97/100/100, LCP2.479,739ms, CLS0, TBT0ms. Uma rodada em Chromium158/Linux, sem teste físico; a pequena diferença em relação a 2.487,32ms anterior não demonstra ganho sustentado. Essa medição não descreve o build público sem fotos.
 
-| Camada | Arquivo | Responsabilidade |
-|---|---|---|
-| Perfil, contatos, tema, publicação e opções | `assets/js/config.js` | Dados centralizados; aprovações independentes; endereço permanente ainda nulo |
-| Catálogo | `assets/js/catalog.js` | Sete famílias, categorias, textos editoriais e fontes oficiais |
-| Motor de qualificação | `assets/js/fleet.js` | Validação das quatro escolhas e geração determinística do resumo |
-| Compartilhamento e contato | `assets/js/share.js` | vCard, cópia com alternativa manual, URL HTTPS e codificação do WhatsApp |
-| Componentes | `src/components/` | Hero Signature, autoridade, Smart Fleet, Smart Garage, soluções, processo, Smart Share, atendimento e assinatura OT |
-| Interações | `assets/js/app.js` | Estado volátil, filtros, seleção, navegação das etapas e diálogos nativos |
-| Identidade | `assets/css/` | Tokens gerados do tema, fonte local, estados, responsividade e movimento reduzido |
-| Build | `scripts/build.mjs` | Pré-renderiza `index.html` e monta `site/` somente com ativos públicos |
-| Validação | `tests/` e `scripts/measure.mjs` | Aceitação, axe e Lighthouse Mobile |
+Após publicar, validar a URL aprovada com:
 
-Não há framework nem biblioteca enviada ao visitante. Os componentes geram HTML semântico no build; identidade e catálogo continuam legíveis sem JavaScript. As seleções vivem apenas na memória e se perdem ao recarregar. Nenhum nome, telefone, documento ou identificação do visitante é solicitado.
+```sh
+npm run test:release -- --url=https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/
+npm run measure:release -- --url=https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/
+```
 
-O Smart Fleet tem quatro etapas, voltar, revisão, reinício e resumo copiável. As sete soluções preenchem a necessidade correspondente. Smart Garage tem quatro filtros, seleção acessível, fonte oficial e mensagem por produto. O CTA abre um diálogo local de revisão; não transmite dados. Abertura de WhatsApp depende simultaneamente de confirmação do perfil e aprovação do contato; o funil OT tem aprovação separada.
+Resultados, Lighthouse completo e capturas V0.2.5 ficam em `../v025-evidence/`, fora do Git. A extensão do navegador não alcançou o loopback (`net::ERR_CONNECTION_REFUSED`); a validação automatizada utiliza Chromium local. Não iniciar mensagens ou apps reais nos testes.
 
-## Replicação
+## Governança e evidências preservadas
 
-1. Confirmar autorização dos dados e fotos do novo profissional. Alterar `profile`, `theme`, soluções e etapas em `config.js`; substituir catálogo no módulo independente.
-2. Revisar copy editorial e textos de demonstração. Configuração não substitui a revisão de conteúdo. Trocar nome do arquivo vCard se aplicável.
-3. Adicionar retrato e fotos autorizados nos componentes. Gerar WebP em tamanhos adequados, `srcset`, `sizes`, `width`/`height`; preservar enquadramento e dimensão reservada. A V0.1 usa exclusivamente placeholders tipográficos identificados.
-4. Confirmar contato e vínculo antes de mudar `profile.confirmed` e `profile.contact.approved`. A integração OT só pode ser liberada com aprovação do profissional em `ot.approved`.
-5. Manter `publication.publicUrl: null` até aprovação do endereço permanente. Compartilhamento usa apenas texto e o cartão não inclui URL nem telefone pendente. Não há gerador de QR nesta entrega; preparar a geração somente após homologação do endereço.
-6. Executar build e validação novamente após qualquer mídia, alteração de dados ou liberação de canal. Não enviar `node_modules`, fontes de engenharia ou evidências como artefatos do site: publicar futuramente somente `site/`, após autorização independente.
+`noindex,nofollow` não controla acesso. CSP sem conexões/formulários, diagnóstico apenas em memória e ausência de trackers/storage persistente. Nenhum original, evidência anterior ou inventário foi alterado. Os 35 originais já existentes no repositório/histórico público continuam como **pendência de regularização de exposição**; excluí-los do Pages não torna esse histórico privado.
 
-## Privacidade e publicação
+- [V0.2.4: 173 verificações, arquitetura e autorizações](docs/v024/REVIEW.md)
+- [V0.2.3: 133 verificações e inventário independente de branding/social](docs/v023/REVIEW.md)
+- [V0.2.2: design, ficha dinâmica e evidências](docs/v022/REVIEW.md)
+- [Inventário dos 30 originais fotográficos](docs/v021/photography-inventory.csv)
+- [Inventário dos cinco originais branding/social](docs/v023/branding-social-inventory.csv)
+- [Arquitetura comercial V0.2](docs/v02/ARCHITECTURE.md)
 
-`noindex, nofollow` permanece em todas as versões geradas. Não restringe acesso ao repositório ou à página. `robots.txt` permite leitura para que o robô encontre a diretiva no HTML; não há sitemap, canonical ou URL pública inventada.
-
-CSP com scripts e estilos locais, `connect-src 'none'`, `form-action 'none'`, sem inline scripts, analytics, GTM, pixels, armazenamento persistente, fetch, APIs, serviços pagos ou backend. Links da Renault são saídas explícitas para fontes oficiais. Copiar/baixar/compartilhar requer clique. O servidor de hospedagem pode manter logs técnicos.
-
-O endereço previsto é `https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/`; ele não é tratado como endereço homologado. Não foi incluído workflow de publicação. `site/` é gerado e ignorado no Git. O README original foi substituído na branch; a base inicial e a main ficam preservadas.
-
-Veja [validação, referências e pendências](docs/VALIDATION.md), [captura desktop](docs/evidence/desktop-1440.png) e [captura mobile](docs/evidence/mobile-390.png).
+GO para prévia pública segura e apresentação local controlada. Divulgação integral das imagens e ativação comercial continuam dependentes de direitos, consentimentos e aprovação específica do Rodrigo. Não registrar domínio, alterar DNS, contratar serviços ou iniciar V0.3.

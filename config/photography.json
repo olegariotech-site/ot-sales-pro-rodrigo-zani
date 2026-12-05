@@ -1,0 +1,516 @@
+{
+  "version": "0.2.1",
+  "baseHead": "ae6e156bc851ec83990614f0845bfe534daaed06",
+  "reviewScope": "loopback-local-only",
+  "allCommercialRightsPending": true,
+  "assets": [
+    {
+      "path": "assets/images/applications/kangoo-business.webp",
+      "width": 2048,
+      "height": 3641,
+      "bytes": 251866,
+      "format": "WEBP",
+      "sha256": "e49cd949bc6cd31cec61b2f1c9da2053d3d284fc1795661cd8b6bff52b0b181b",
+      "status": "matched",
+      "slots": [
+        "application"
+      ],
+      "observation": "Kangoo em ambiente empresarial. Original vertical; recorte responsivo de fundo, sem alterar veículo.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Kangoo branca diante de uma instalação empresarial.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/conversions/master-special-conversion.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 451884,
+      "format": "WEBP",
+      "sha256": "b9d3a4ba1540bb214acc396bcf65a4fd99d68d135dddc9b1196046672c91311e",
+      "status": "conditional",
+      "slots": [
+        "conversion.especiais"
+      ],
+      "observation": "Master adaptada com acesso por cadeira de rodas. Exemplo de acessibilidade; não comprova implementador, homologação ou oferta.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Master adaptada com acesso lateral para pessoa em cadeira de rodas.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/deliveries/01-master-entrega.webp",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 161904,
+      "format": "WEBP",
+      "sha256": "b131bba442bd9f0f962d22127ef070ff0b24a3d3d25ecc7cc20ac1fedb355525",
+      "status": "delivery",
+      "slots": [
+        "delivery.01"
+      ],
+      "observation": "Entrega real informada pela direção. Pessoas identificáveis, consentimentos de divulgação pendentes. Sem nomes, datas, depoimentos ou resultados inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Fotografia de entrega com duas pessoas diante de uma Master.",
+      "source": "Material entregue pela direção OT.",
+      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento."
+    },
+    {
+      "path": "assets/images/deliveries/02-master-bau-entrega.webp",
+      "width": 1080,
+      "height": 1350,
+      "bytes": 207334,
+      "format": "WEBP",
+      "sha256": "a62a809312fddbaeb10ca98d9b1a98950e7e334f738dc9c10637b08ef96aa064",
+      "status": "delivery",
+      "slots": [
+        "delivery.02"
+      ],
+      "observation": "Entrega real informada pela direção. Pessoas identificáveis, consentimentos de divulgação pendentes. Sem nomes, datas, depoimentos ou resultados inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Fotografia de entrega com duas pessoas diante de uma Master com baú.",
+      "source": "Material entregue pela direção OT.",
+      "privacy": "Placa legível de veículo de terceiro na borda esquerda, pessoas identificáveis e etiqueta no para-brisa. Não confirmada ausência de dados pessoais indevidos; bloquear divulgação até saneamento e consentimentos, sem alterar o original.",
+      "publicationBlocks": [
+        "third-party-plate-pending-approved-treatment",
+        "people-disclosure-consent-pending"
+      ]
+    },
+    {
+      "path": "assets/images/deliveries/03-master-entrega-interna.webp",
+      "width": 1080,
+      "height": 885,
+      "bytes": 138320,
+      "format": "WEBP",
+      "sha256": "6aabf9d2ba386a8340d58f49f319e222316e4ec0f04824d18b9ef132fe6b7a04",
+      "status": "delivery",
+      "slots": [
+        "delivery.03"
+      ],
+      "observation": "Entrega real informada pela direção. Pessoas identificáveis, consentimentos de divulgação pendentes. Sem nomes, datas, depoimentos ou resultados inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Fotografia de entrega em ambiente coberto com duas pessoas e uma Master.",
+      "source": "Material entregue pela direção OT.",
+      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento."
+    },
+    {
+      "path": "assets/images/deliveries/04-master-entrega-historica.webp",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 121418,
+      "format": "WEBP",
+      "sha256": "46e68acf5b0e267a9a6344d287cb8e8350fa5cd662d511a4f8009df1cff2e15e",
+      "status": "delivery",
+      "slots": [
+        "delivery.04"
+      ],
+      "observation": "Entrega real informada pela direção. Pessoas identificáveis, consentimentos de divulgação pendentes. Sem nomes, datas, depoimentos ou resultados inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Registro histórico de entrega com duas pessoas diante de uma Master.",
+      "source": "Material entregue pela direção OT.",
+      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento."
+    },
+    {
+      "path": "assets/images/garage/kangoo-e-tech-exterior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 296362,
+      "format": "WEBP",
+      "sha256": "72ca6e2dcfd8c5e255232d12f1ad3425fdfc96f4a6645e2b3c3e3bdf3886b990",
+      "status": "matched",
+      "slots": [
+        "kangoo-e-tech.exterior"
+      ],
+      "observation": "Kangoo de geração distinta da Kangoo flex, coerente com a família E-Tech brasileira. Não prova acabamento ou ano.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Kangoo E-Tech branca vista de frente em perspectiva, em ambiente urbano.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/kangoo-e-tech-gallery.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 46892,
+      "format": "WEBP",
+      "sha256": "1e76b58a78b2a0636775621f3407ecd1a4b8a36c8e0fbfa514216c5bfd882ccc",
+      "status": "matched",
+      "slots": [
+        "kangoo-e-tech.gallery"
+      ],
+      "observation": "Perspectiva traseira do furgão Kangoo E-Tech. Sem alegação de versão, autonomia ou equipamentos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Kangoo E-Tech branca vista em perspectiva traseira, com portas fechadas.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/kangoo-e-tech-interior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 245682,
+      "format": "WEBP",
+      "sha256": "907c7fac6eb39ae9e30faf35e0a61114ec3968ad2545622ae925ca41c05a03c7",
+      "status": "matched",
+      "slots": [
+        "kangoo-e-tech.interior"
+      ],
+      "observation": "Cabine com motorista e multimídia. Pessoa em fotografia oficial: direitos também pendentes.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Cabine da Kangoo E-Tech com motorista ao volante e tela multimídia.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/kangoo-exterior.webp",
+      "width": 2560,
+      "height": 1920,
+      "bytes": 69356,
+      "format": "WEBP",
+      "sha256": "c3a5faf7a7266b8393c008beb96c3c3bd9aa2add35a5aaa28fee73edf03421b5",
+      "status": "matched",
+      "slots": [
+        "kangoo.exterior"
+      ],
+      "observation": "Carroceria e enquadramento visualmente coerentes com a família indicada. Ano, versão e equipamentos não inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Kangoo branca vista de frente em perspectiva, em fundo azul de estúdio.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/kangoo-gallery.webp",
+      "width": 2560,
+      "height": 1920,
+      "bytes": 194502,
+      "format": "WEBP",
+      "sha256": "467237eb293e014ce7154808dce4461476215231c7a6966f193a8cde14f7b654",
+      "status": "matched",
+      "slots": [
+        "kangoo.gallery"
+      ],
+      "observation": "Detalhe frontal e emblema Kangoo. Galeria de detalhe, não lateral ou traseira.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Detalhe da grade frontal da Kangoo, com emblema Renault e identificação do modelo.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/kangoo-interior.webp",
+      "width": 640,
+      "height": 853,
+      "bytes": 38330,
+      "format": "WEBP",
+      "sha256": "6e377b45833e0b326bcb3c50916124498b67b67937e59ecb543261b6cc627888",
+      "status": "matched",
+      "slots": [
+        "kangoo.interior"
+      ],
+      "observation": "Foto vertical dos comandos de climatização. Mantida inteira, sem fingir painel completo.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Detalhe vertical dos comandos de climatização e botões da cabine Kangoo.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-chassi-exterior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 41052,
+      "format": "WEBP",
+      "sha256": "b8df3a477985c92653b593ed549216e9df49103328a484a69719e8aaf76e62ff",
+      "status": "matched",
+      "slots": [
+        "master-chassi.exterior"
+      ],
+      "observation": "Carroceria e enquadramento visualmente coerentes com a família indicada. Ano, versão e equipamentos não inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Master Chassi Cabine branca vista de frente em perspectiva.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-chassi-gallery.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 38998,
+      "format": "WEBP",
+      "sha256": "f680392aaf77c6019e107dc345aff18d343267d38182a618e2e7f3253be30e17",
+      "status": "matched",
+      "slots": [
+        "master-chassi.gallery"
+      ],
+      "observation": "Carroceria e enquadramento visualmente coerentes com a família indicada. Ano, versão e equipamentos não inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Perfil lateral da Master Chassi Cabine, sem carroceria sobre o chassi.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-chassi-interior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 107832,
+      "format": "WEBP",
+      "sha256": "a74cbdd0eb77039c9479c6e4b6b675fd2a57f45baa273f9502f19b50ffc4b861",
+      "status": "matched",
+      "slots": [
+        "master-chassi.interior"
+      ],
+      "observation": "Carroceria e enquadramento visualmente coerentes com a família indicada. Ano, versão e equipamentos não inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Central multimídia e comandos da cabine de uma Master.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-furgao-exterior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 385430,
+      "format": "WEBP",
+      "sha256": "f756e8c21aae1d5942548ed76c2e771629bd54e041d338a66d92506aafbc9324",
+      "status": "remapped",
+      "slots": [
+        "master-furgao.gallery"
+      ],
+      "observation": "Arquivo nomeado exterior mostra cabine e painel. Usado na vista Galeria, nunca como exterior.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Cabine da Master com volante, painel e bancos vistos pela lateral.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-furgao-gallery.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 149360,
+      "format": "WEBP",
+      "sha256": "1f4f0200a59259f967070606256619927f8a20b21fc5638a10d2dbd77fb5b657",
+      "status": "alternate",
+      "slots": [],
+      "observation": "Detalhe da central multimídia Master. Alternativa de cabine para curadoria, sem substituição do exterior.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Detalhe da central multimídia e dos comandos da cabine Master.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-furgao-interior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 166814,
+      "format": "WEBP",
+      "sha256": "90851f906b7b2edce29921fe9ecc59f60c00e165a8282091c0a5b788cd959e11",
+      "status": "matched",
+      "slots": [
+        "master-furgao.interior"
+      ],
+      "observation": "Compartimento de carga de furgão Master. Não infere capacidade ou versão dimensional.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Compartimento de carga vazio de uma Master furgão, visto pelas portas traseiras.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-minibus-exterior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 97420,
+      "format": "WEBP",
+      "sha256": "e5db3d26419bdae791c0a717bbf4b74e6ad8d6d1578f7809142fe6fee6c91d78",
+      "status": "matched",
+      "slots": [
+        "master-minibus.exterior"
+      ],
+      "observation": "Carroceria e enquadramento visualmente coerentes com a família indicada. Ano, versão e equipamentos não inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Master com carroceria envidraçada de passageiros, vista de frente em perspectiva.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-minibus-gallery.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 73232,
+      "format": "WEBP",
+      "sha256": "39485fb39b934ae7064579c4562db40906c47222043d24ad6b96f20a2b50b418",
+      "status": "matched",
+      "slots": [
+        "master-minibus.gallery"
+      ],
+      "observation": "Carroceria e enquadramento visualmente coerentes com a família indicada. Ano, versão e equipamentos não inferidos.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Perfil lateral da Master de passageiros com portas fechadas.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-minibus-interior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 131220,
+      "format": "WEBP",
+      "sha256": "7e77c34d9a9cc30e8ea8c778a5873b8c30370ca2ca909ea51d06cc8f94363970",
+      "status": "blocked",
+      "slots": [],
+      "observation": "Mostra frente externa, não salão ou interior. Interior Minibus permanece reservado.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Detalhe da frente externa de uma Master de passageiros; não mostra o interior.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-pro-exterior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 154434,
+      "format": "WEBP",
+      "sha256": "665afe187235be85619a87b3991426533145974e6d19d34b1e208a51f397d821",
+      "status": "blocked",
+      "slots": [],
+      "observation": "Furgão Master em cenário empresarial, placa estrangeira. Não comprova a versão Pro brasileira.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Furgão Master branco em ambiente de carga; versão exata a confirmar.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-pro-gallery.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 111328,
+      "format": "WEBP",
+      "sha256": "06074c85088760381db06787b5075820819f589cff9a1af162dd26b80edea25c",
+      "status": "blocked",
+      "slots": [],
+      "observation": "Detalhe de farol e frente Master. Versão e equipamento Pro não demonstrados.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Detalhe de farol e grade dianteira de uma Master.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-pro-interior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 262796,
+      "format": "WEBP",
+      "sha256": "86e15596fcf177204ad7f9f5237b125aafe8564053228c3a1db354ffa1ce5802",
+      "status": "blocked",
+      "slots": [],
+      "observation": "Multimídia de cabine Master. Equipamento específico da Pro não comprovado.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Detalhe de multimídia e comandos da cabine de uma Master.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-vitre-exterior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 67288,
+      "format": "WEBP",
+      "sha256": "3974bf83204566eff8f970a753f804f7d25066c8769aff44c93af3db6066216e",
+      "status": "conditional",
+      "slots": [
+        "master-vitre.exterior"
+      ],
+      "observation": "Carroceria Master envidraçada. Configuração de assentos não inferida; Vitré/Minibus exigem homologação final.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Frente em perspectiva de uma Master com carroceria envidraçada.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-vitre-gallery.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 45148,
+      "format": "WEBP",
+      "sha256": "ec85baf5a3a1bd59a0ee726c5c3d3a291385871de46bf12f56e6b3ec252229ea",
+      "status": "conditional",
+      "slots": [
+        "master-vitre.gallery"
+      ],
+      "observation": "Master envidraçada em perspectiva frontal; não é lateral. Configuração exata Vitré/Minibus pendente.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Master com carroceria envidraçada em perspectiva frontal de estúdio.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/garage/master-vitre-interior.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 109256,
+      "format": "WEBP",
+      "sha256": "e7d09eb27ed8b090872c57daa2d52c20abd8efc8038b8354478f931468db54fc",
+      "status": "blocked",
+      "slots": [],
+      "observation": "Detalhe externo traseiro com inscrição Master. Não é imagem de interior.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Detalhe externo da traseira de uma Master, com inscrição do modelo.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/hero/renault-master-hero.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 50168,
+      "format": "WEBP",
+      "sha256": "1f9795d9cf89bccf5c8c3fb22852bdec0c194e4ecb458eab77464e0595770556",
+      "status": "matched",
+      "slots": [
+        "hero",
+        "master-furgao.exterior"
+      ],
+      "observation": "Master furgão em perspectiva frontal, fundo azul de estúdio. Preservar o veículo inteiro.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Renault Master furgão branca em perspectiva frontal, em estúdio azul.",
+      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+    },
+    {
+      "path": "assets/images/profile/rodrigo-zani-portrait-mobile.webp",
+      "width": 600,
+      "height": 800,
+      "bytes": 41068,
+      "format": "WEBP",
+      "sha256": "86e1d3cc6b8f7ccd80aee6b556f615665d24ee5627e08ddb29cf58a598306041",
+      "status": "identity",
+      "slots": [],
+      "observation": "Retrato aprovado produzido com auxílio de IA, informado pela direção. Não é registro documental; preservar aparência. Liberação comercial formal pendente.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Rodrigo zani portrait mobile.",
+      "source": "Material entregue pela direção OT.",
+      "provenance": "AI-assisted portrait, approved appearance; not documentary photography.",
+      "usedAsMobileFor": "portrait"
+    },
+    {
+      "path": "assets/images/profile/rodrigo-zani-portrait.webp",
+      "width": 900,
+      "height": 1200,
+      "bytes": 65396,
+      "format": "WEBP",
+      "sha256": "12c052e0a6b5a66597ed3a750c6d811d19789753c0de4edf735fb2c5a0022f96",
+      "status": "identity",
+      "slots": [
+        "portrait"
+      ],
+      "observation": "Retrato aprovado produzido com auxílio de IA, informado pela direção. Não é registro documental; preservar aparência. Liberação comercial formal pendente.",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "alt": "Retrato profissional aprovado de Rodrigo Zani.",
+      "source": "Material entregue pela direção OT.",
+      "provenance": "AI-assisted portrait, approved appearance; not documentary photography."
+    }
+  ]
+}
