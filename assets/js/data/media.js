@@ -8,6 +8,9 @@ export const mediaSlots = {
   portrait:slot('portrait','Retrato profissional','portrait',[900,1200],[600,800],'cover','top'),
   application:slot('application','Aplicação profissional','landscape',[1440,900],[960,600]),
 };
+// Only the isolated local build changes this constant. No runtime URL/storage switch.
+export const mediaPolicy = {localReview:false};
+for(const id of ['01','02','03','04']) mediaSlots[`delivery.${id}`]=slot(`delivery.${id}`,'Registro de entrega','delivery',[1080,1350],[600,750],'contain');
 for (const id of ['master-pro','master-furgao','master-vitre','master-minibus','master-chassi','kangoo','kangoo-e-tech']) {
   mediaSlots[`${id}.exterior`]=slot(`${id}.exterior`,'Exterior do veículo','landscape',[1800,1125],[960,600],'contain');
   mediaSlots[`${id}.gallery`]=slot(`${id}.gallery`,'Galeria do veículo','landscape',[1800,1125],[960,600]);
@@ -20,8 +23,15 @@ export const mediaViews = [
 export function localMediaPath(path) {
   return typeof path === 'string' && /^\.\/assets\/images\/[a-zA-Z0-9/_-]+\.(webp|avif|jpg|jpeg|png)$/.test(path) && !path.includes('..');
 }
-export function approvedAsset(asset) {
+function validAsset(asset) {
   const validSet = items => Array.isArray(items) && items.length > 0 && items.every(item => localMediaPath(item.src) && Number.isInteger(item.width) && item.width > 0);
-  return Boolean(asset?.approved && typeof asset.alt === 'string' && asset.alt.trim() &&
+  return Boolean(asset && typeof asset.alt === 'string' && asset.alt.trim() &&
     Number.isInteger(asset.width) && asset.width > 0 && Number.isInteger(asset.height) && asset.height > 0 && validSet(asset.desktop) && validSet(asset.mobile));
+}
+export const approvedAsset = asset => Boolean(asset?.approved===true && validAsset(asset));
+export const renderableAsset = asset => approvedAsset(asset) || Boolean(mediaPolicy.localReview && asset?.reviewOnly===true && asset?.publicationApproved===false && validAsset(asset));
+export function mediaCaption(key) {
+ const slot=mediaSlots[key];
+ if(renderableAsset(slot?.asset)) return slot.asset.reviewOnly ? 'prévia local · direitos pendentes' : 'fotografia autorizada';
+ return slot?.reviewNote || 'imagem em aprovação';
 }

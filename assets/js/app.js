@@ -1,12 +1,13 @@
 import {profile,publication,steps,channels,ot} from './config.js';
 import {missions,missionById,contextDescription} from './data/missions.js';
-import {mediaViews,mediaSlots,approvedAsset} from './data/media.js';
+import {mediaViews,mediaCaption} from './data/media.js';
 import {authorizedChannel} from './data/contacts.js';
 import {catalog} from './catalog.js';
 import {fleetSummary,validChoice} from './fleet.js';
-import {mediaMarkup} from './media.js';
+import {mediaMarkup,installMediaFallback} from './media.js';
 import {copyText,download,vcard,shareText,approvedUrl,whatsappUrl} from './share.js';
 
+installMediaFallback();
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const announce = text => { $('#announcement').textContent = text; };
@@ -86,7 +87,7 @@ for (const link of all('[data-mission]')) link.addEventListener('click', () => {
 function updateMedia() {
   const current=mediaViews.find(item=>item.key===view);
   $('#model-media').innerHTML=mediaMarkup(selected.media[view],{title:`${selected.name} · ${current.label}`});
-  $('#media-caption').textContent=`${selected.name} · ${current.label} · ${approvedAsset(mediaSlots[selected.media[view]].asset)?'fotografia autorizada':'imagem em aprovação'}.`;
+  $('#media-caption').textContent=`${selected.name} · ${current.label} · ${mediaCaption(selected.media[view])}.`;
   all('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
 }
 function updateModel(product) {
@@ -96,7 +97,7 @@ function updateModel(product) {
   $('#model-note').textContent=product.note||''; $('#model-note').hidden=!product.note;
   $('#model-source').href=product.source;
   all('[data-model]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.model===product.id)));
-  updateMedia(); announce(`${product.name} selecionado. Exterior, galeria e interior preparados para imagens autorizadas.`);
+  updateMedia(); announce(`${product.name} selecionado. ${mediaCaption(product.media.exterior)}.`);
 }
 for (const button of all('[data-model]')) button.addEventListener('click',()=>updateModel(catalog.find(product=>product.id===button.dataset.model)));
 for (const button of all('[data-view]')) button.addEventListener('click',()=>{view=button.dataset.view;updateMedia();announce(`${selected.name}: vista ${button.textContent} selecionada.`);});
