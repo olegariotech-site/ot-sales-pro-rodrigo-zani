@@ -38,7 +38,7 @@ npm run package:demo
 npm start
 ```
 
-Abra http://127.0.0.1:4173/ot-sales-pro-rodrigo-zani/ . A revisão completa exige a configuração ignorada `.local-review/connect-candidates.json`. O pacote offline fica em `.local-review/demo-v026/`; extrair e abrir ABRIR_DEMO.html no Edge/Chrome atualizado, sem instalar ferramentas, servidor ou internet. O pacote completo é privado e mantém saídas externas bloqueadas, inclusive para os canais autorizados na versão online. Confirme seu funcionamento no notebook antes da reunião.
+Abra http://127.0.0.1:4173/ot-sales-pro-rodrigo-zani/ . A revisão completa exige a configuração ignorada `.local-review/connect-candidates.json`. O pacote offline fica em `.local-review/demo-v026/`; extrair e abrir ABRIR_DEMO.html no Edge/Chrome atualizado, sem instalar ferramentas, servidor ou internet. O pacote completo é privado. Fotografias/diagnóstico funcionam offline; os links profissionais já autorizados também funcionam por clique quando há internet, com a mesma revisão manual de mensagem. Nenhum destino externo abre automaticamente. Confirme seu funcionamento no notebook antes da reunião.
 
 A cópia privada da entrega02 fica em `.local-review/privacy/`, fora do Git. O original é incorporado intacto numa composição SVG com uma máscara opaca sobre a placa; uma cópia rasterizada usa o mesmo enquadramento/tamanho. Comparação com a referência renderizada confirma alteração apenas na área da máscara. A tentativa generativa foi rejeitada por alterar outros detalhes. Apenas a cópia achatada deve acompanhar a revisão; não publicar o SVG que incorpora o original.
 

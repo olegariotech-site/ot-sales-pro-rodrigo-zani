@@ -13,7 +13,6 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const announce = text => { $('#announcement').textContent = text; };
 // Only explicitly approved profiles, official catalog sources and reviewed WhatsApp drafts may leave this page.
-const offline=location.protocol==='file:';
 document.addEventListener('click',event=>{
  const a=event.target.closest?.('a[href]');if(!a)return;
  const raw=a.getAttribute('href');if(raw.startsWith('#'))return;
@@ -23,7 +22,7 @@ document.addEventListener('click',event=>{
  const social=Object.values(connectChannels).some(c=>c.id!=='whatsapp'&&authorizedNavigation(c)&&new URL(c.url).href===target.href);
  const whatsapp=a.id==='dialog-whatsapp'&&authorizedManualWhatsApp()&&target.href===whatsappUrl(channels.automotive.whatsapp,$('#contact-message').value);
  const source=catalog.some(model=>model.source===target.href);
- if(!reviewLink&&!localPage&&(offline||!(social||whatsapp||source))){event.preventDefault();announce('Este destino não está disponível nesta prévia.');}
+ if(!reviewLink&&!localPage&&!(social||whatsapp||source)){event.preventDefault();announce('Este destino não está disponível nesta prévia.');}
 },true);
 let answers = {}, context = {}, step = 0;
 let selected = catalog.find(product => product.id === 'master-furgao');
@@ -136,11 +135,11 @@ function contact(message,isOT=false) {
     'Seu resumo está pronto. Revise o texto antes de abrir o WhatsApp; o envio ao Rodrigo depende de você.';
   $('#contact-message').value=message;
   const key=isOT?'ot':'automotive';
-  const allowed=!offline&&(isOT?authorizedChannel(key)&&ot.approved:authorizedManualWhatsApp());
+  const allowed=isOT?authorizedChannel(key)&&ot.approved:authorizedManualWhatsApp();
   const url=allowed?whatsappUrl(channels[key].whatsapp,message):null;
   $('#dialog-whatsapp').hidden=!url;$('#dialog-whatsapp').removeAttribute('href');
   if(url)$('#dialog-whatsapp').href=url;
-  $('#contact-gate').textContent=url?'Abrir o WhatsApp envia este texto para a plataforma externa. Você decide se o envia ao destinatário.':offline?'Demonstração offline: você pode revisar e copiar. A abertura externa está desativada.':'Você pode copiar este resumo. Nenhuma mensagem é enviada automaticamente.';
+  $('#contact-gate').textContent=url?'Abrir o WhatsApp envia este texto para a plataforma externa. Você decide se o envia ao destinatário.':'Você pode copiar este resumo. Nenhuma mensagem é enviada automaticamente.';
   openDialog($('#contact-dialog'));
 }
 function automotiveMessage(extra={}) {
