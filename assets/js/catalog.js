@@ -9,3 +9,9 @@ export const catalog = [
  {id:'kangoo',name:'Kangoo',family:'KANGOO',category:'Carga',text:'Entregas e rotina urbana para explorar em uma conversa consultiva.',source:'https://www.renault.com.br/veiculos-utilitarios.html'},
  {id:'kangoo-e-tech',name:'Kangoo E-Tech',family:'KANGOO',category:'Elétrico',text:'Mobilidade elétrica começa pela análise de rotas, operação e possibilidade de recarga.',source:'https://www.renault.com.br/electric-vehicles/kangoo-e-tech.html'},
 ];
+
+// Technical fields remain empty until a Brazilian official source and content approval are available.
+for (const model of catalog) {
+  model.media = {exterior:`${model.id}.exterior`,gallery:`${model.id}.gallery`,interior:`${model.id}.interior`};
+  model.technical = {dimensions:null,capacity:null,sheet:null,approved:false};
+}
