@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-04T22:35:26.062Z",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "assets/css/styles.css",
+      "bytes": 17618,
+      "sha256": "5c9cb1c19304b1e877179a031052a807785e47a97492707ffa39d13074ab8170"
+    },
+    {
+      "path": "assets/css/theme.css",
+      "bytes": 95,
+      "sha256": "762d72a3aa209046a7c0d799d9b1c0aa0df3ed59a9c5f18c5f59d6437028e2e9"
+    },
+    {
+      "path": "assets/favicon.svg",
+      "bytes": 155,
+      "sha256": "293843b3b1cb4e4f3d4c211111653d97794cc2cbd3fc749a6e2381f925a9621c"
+    },
+    {
+      "path": "assets/fonts/Manrope-OFL.txt",
+      "bytes": 4386,
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    {
+      "path": "assets/fonts/manrope-latin.woff2",
+      "bytes": 22984,
+      "sha256": "21f8f6552c2d49aef1a038564d72dad66c3f3334e39c01d18425858e9649ea39"
+    },
+    {
+      "path": "assets/js/app.js",
+      "bytes": 7245,
+      "sha256": "a8a40da5b3572071715a54f62c5f9dc0dcec8da510bac75b0196a8d196353d04"
+    },
+    {
+      "path": "assets/js/catalog.js",
+      "bytes": 2000,
+      "sha256": "eb2af9258d6a4a353b5b01d567071808c95900191ba87f300b1ac45c3452589b"
+    },
+    {
+      "path": "assets/js/config.js",
+      "bytes": 2772,
+      "sha256": "69af19bf44302d528a329cb5691ec6db6e47ad9d88ca4280b01f4533e3f949a9"
+    },
+    {
+      "path": "assets/js/fleet.js",
+      "bytes": 563,
+      "sha256": "3b20068e2f7a5cfb6d65b0b7f48c32be3db08d84c56eb0aa9d0610067edcfc30"
+    },
+    {
+      "path": "assets/js/share.js",
+      "bytes": 1808,
+      "sha256": "b9bb3e1350fa8f2846d3e1867e9c9cd1a9cbb9bfb053eeba08080f11a7009416"
+    },
+    {
+      "path": "index.html",
+      "bytes": 18099,
+      "sha256": "5b37d85ac2d161e55b7bca18aa67e0f92cceedaee0bcd197ba41ffaf5dea3d49"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 24,
+      "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
+    }
+  ]
+}
