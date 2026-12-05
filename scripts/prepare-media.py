@@ -19,7 +19,7 @@ for item in manifest['assets']:
         continue
     targets = [240, 480, 900] if 'profile' in item['path'] else [480, 960, 1600]
     if source.stem == 'renault-master-hero':
-        targets.append(1920)
+        targets.extend([768, 1920])
     widths = sorted(set(min(image.width, w) for w in targets))
     entries = []
     for width in widths:

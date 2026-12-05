@@ -1,12 +1,22 @@
-# OT SALES PRO · European Signature
+# OT SALES PRO · Signature Fleet
 
-**V0.2.4 · Signature Fleet · Rodrigo Zani · Case 001.** Experiência estática de autoridade profissional, atividades empresariais e diagnóstico comercial contextualizado. Seu nome. Sua marca. Sua performance.
+**V0.2.5 · Rodrigo Zani · Case 001 · European Signature.** Evolução incremental da V0.2.4, sem reconstrução do design ou V0.3.
 
-Evolução incremental sobre a [V0.2.3, preservada para rollback](https://github.com/olegariotech-site/ot-sales-pro-rodrigo-zani/tree/1ba2e78353cf7ec35f0cf647849625130f0da718). Mesma branch `feat/v02-european-signature` e PR #2 draft, direcionada à branch V0.1. Sem merge, Pages ou publicação.
+Prévia demonstrativa autorizada pela direção OT: https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/
 
-## Executar
+Referência de rollback: `0ee905a082879f6174bb8b2e51de2ed5728afd09`. Genesis (PR #1) integra a main antes da European Signature (PR #2), sem squash ou rebase. Publicação exclusivamente do build público em `gh-pages`; fonte, originais e histórico ficam preservados.
 
-Node 22.19+; ambiente validado com Node 24.22.3. HTML, CSS, módulos JavaScript e Manrope local/OFL, sem dependências de runtime, backend ou serviços pagos.
+## Escopo da prévia pública
+
+A URL demonstrativa tem configuração própria em `assets/js/data/publication.js`, separada de `publicUrl`, ainda nula/não aprovada. Smart Share copia o link da prévia; vCard demonstrativo pode incluir esse endereço, sem telefone pendente. Compartilhamento nativo e QR definitivo continuam bloqueados. O domínio pretendido permanece somente na configuração privada, sem registro ou DNS.
+
+**Nenhum dos 35 ativos possui divulgação comprovada nesta base.** A prévia pública utiliza identidade textual, favicon neutro e estados de imagem em aprovação. Marca RZ, favicon personalizado, retratos, fotografias e capa social permanecem na apresentação local controlada. Não usar o build de revisão em hospedagem pública. O contrato de 13 campos OG/Twitter está preparado para HTTPS absoluto e a URL demonstrativa, mas não emite metadados enquanto capa/identidade/divulgação estiverem pendentes.
+
+WhatsApp, LinkedIn, Instagram e Facebook continuam sem ativação real; Threads é candidato não confirmado e não aparece no build público. Os endereços individuais ficam somente no arquivo privado ignorado `.local-review/connect-candidates.json`. Quatro estados independentes: identificação, homologação, divulgação e ativação. Funil OT com mensagem e configuração próprias; nenhum envio automático, SDK social ou rastreador.
+
+## Executar e gerar o build
+
+Node 22.19+ (validado com Node24), HTML/CSS/ESM, Manrope local/OFL e nenhuma dependência de runtime/backend/serviço pago.
 
 ```sh
 npm ci
@@ -14,83 +24,52 @@ npm run build
 npm start
 ```
 
-Abra `http://127.0.0.1:4173/ot-sales-pro-rodrigo-zani/`. O build padrão `site/` **exclui os 35 candidatos fotográficos, de branding/social e seus derivados**, manifestos e evidências. Só poderá ser publicado após autorização independente. Nenhum workflow de deploy foi adicionado.
+Abra `http://127.0.0.1:4173/ot-sales-pro-rodrigo-zani/`. `config/public-files.json` lista os 19 recursos centrais explicitamente; o build acrescenta somente HTML, robots e `.nojekyll`. Não copiar `assets/images/` ou o repositório inteiro para Pages. Nenhum workflow de deploy automático foi adicionado.
 
-## Homologação fotográfica local
+## Apresentação privada e controlada
 
-Python 3 e Pillow, presentes no ambiente validado, são usados somente para gerar variantes separadas, sem modificar originais.
+Python3/Pillow geram variantes separadas, sem modificar os originais. Restaure `CONFIGURACAO_LOCAL.json` do pacote privado em `.local-review/connect-candidates.json` para reconstrução autorizada. O template público `config/connect-candidates.example.json` contém URLs nulas.
 
 ```sh
 npm run build:review
+npm run package:demo
 npm run review
 ```
 
-`.local-review/site` é ignorado pelo Git e servido exclusivamente em `127.0.0.1`. Não publicar essa saída, capturas ou Lighthouse completo. Não existe parâmetro de URL ou interface que ative fotos no build público. O inventário `config/photography.json` continua sem autorizações comerciais; a entrega 02 tem bloqueio adicional pela placa de terceiro.
+O servidor de revisão é exclusivamente loopback. O pacote autocontido fica em `.local-review/demo-v025/`: extraia o ZIP privado entregue e abra `ABRIR_DEMO.html` no Chrome/Edge atualizado. Não exige internet, ferramentas, extensões ou servidor no notebook. Inclui capa conceitual, roteiro, checklist e autorizações pendentes. Conferir fisicamente no notebook antes da reunião; não hospedar nem divulgar os arquivos.
+
+O Hero agora declara a largura realmente renderizada e oferece uma variante 768px, na mesma qualidade WebP. Somente ele recebe prioridade alta; retrato continua eager. Mantidas composição, variantes responsivas, fallback, dimensões e lazy loading. As cinco vistas bloqueadas por correspondência continuam reservadas, incluindo os três ângulos Pro e interiores Vitré/Minibus. A entrega 02 tem bloqueio adicional pela placa de terceiro.
 
 ## Validar
 
-V0.2.4: restaure a configuração privada antes do build local e construa as duas saídas antes dos testes afetados:
-
 ```sh
-npm run build:review
-npm run build
-npm run package:demo
-npm run test:connect
-npm run measure:photography
+npm test
+npm run test:release
+npm run measure:release -- --review
 ```
 
-V0.2.4: **173 verificações passaram**. 320/390/768/1024/1440px, zero violações axe e overflow, menu/teclado, quatro estados por canal, exclusão de endereços pendentes do payload público, dois funis, 21 vistas do Garage e ficha dinâmica no pacote offline. Os cinco bloqueios e 35 hashes originais permanecem intactos. Nenhum erro JavaScript, pop-up ou transmissão externa observado. As 133 verificações V0.2.3 e evidências anteriores permanecem arquivadas, sem repetição integral.
+A V0.2.5 aprovou 110 regressões e 154 verificações locais da release, incluindo 35 hashes, lista explícita, ausência de endereços pendentes, estados dos canais, 21 vistas/ficha dinâmica e cinco larguras com zero violações axe/overflow. Uma asserção inicial de nome de arquivo foi corrigida para conferir a associação pelo inventário: a foto Hero é o exterior do Furgão homologado tecnicamente na base; o nome do arquivo não prova o modelo.
 
-Lighthouse Mobile com fotos: **97/100/100, LCP 2.487,32ms (2,487s), CLS 0, TBT 0ms**. Uma rodada local na versão servida; não mede o HTML offline autocontido nem produção. LCP abaixo de 2,5s por apenas 12,68ms: margem estreita, sem garantia em outros equipamentos. Chromium158/Linux; o navegador conectado não alcançou o loopback. Notebook da direção ainda requer conferência física.
+Fotografia local: Lighthouse97/100/100, LCP2.479,739ms, CLS0, TBT0ms. Uma rodada em Chromium158/Linux, sem teste físico; a pequena diferença em relação a 2.487,32ms anterior não demonstra ganho sustentado. Essa medição não descreve o build público sem fotos.
 
-Relatórios de execução passam a usar diretórios por versão. Originais e evidências históricas não foram alterados. Capturas com fotografias ficam fora do repositório, para revisão controlada. `CHROME_PATH` permite indicar um Chromium instalado; há alternativa empacotada para Linux.
-
-## Smart Connect e apresentação offline
-
-Configuração pública em `assets/js/data/contacts.js`: identificação, homologação, divulgação e ativação independentes; todos os canais inativos e sem endereço. WhatsApp é prioritário; LinkedIn, Instagram e Facebook aparecem como controles de inspeção de autorizações na central/rodapé. Threads só aparece na revisão local enquanto candidato. Ícones SVG locais, sem SDKs ou widgets. OT mantém mensagem e configuração próprias.
-
-Os endereços reais e o domínio pretendido são dados privados de homologação em `.local-review/connect-candidates.json`, ignorado pelo Git. O modelo seguro `config/connect-candidates.example.json` contém somente valores nulos. Restaure `CONFIGURACAO_LOCAL.json` do pacote privado nesse caminho para reconstruir a demonstração. Nunca envie esse arquivo ao Git. `publication.publicUrl` continua nula/não aprovada; OG público, QR definitivo e compartilhamento nativo continuam bloqueados.
-
-`npm run package:demo` produz `.local-review/demo-v024/` após o build de revisão. Para a direção OT, **extraia o pacote entregue e abra `ABRIR_DEMO.html` no Chrome ou Edge atualizado**. Não precisa instalar ferramentas, iniciar servidor ou conectar à internet. Fonte, CSS, módulos nativos e imagens otimizadas são incorporados; os originais não são copiados. Capa conceitual, roteiro, checklist e relação de canais acompanham o pacote. Apenas WhatsApp contextual sem envio, vCard sem telefone/URL e Smart Share por texto local; saídas externas bloqueadas.
-
-O pacote é exclusivo para apresentação local controlada, com ativos ainda pendentes; não hospedar, subir ao Git ou divulgar. Validado via `file://` em Chromium158/Linux; testar no notebook antes da reunião.
-
-- [Relatório V0.2.4 e autorizações](docs/v024/REVIEW.md)
-- [173 verificações afetadas](docs/v024/acceptance.json)
-- [Lighthouse Mobile com fotografias](docs/v024/lighthouse-summary.json)
-
-## Brand Signature & Social Experience
-
-Marca RZ responsiva no cabeçalho/rodapé da prévia, favicon PNG/ICO, destaque amarelo em “mais longe” e engine de Open Graph estático. Os cinco ativos têm inventário separado em `config/branding-social.json`; originais preservados. Aprovação da identidade, divulgação, capa e endereço continuam pendentes.
-
-O HTML público não emite OG/Twitter e não copia os novos candidatos ou derivados. `config/public-files.json` lista explicitamente cada arquivo central do build. Na revisão local, `social-preview.html` contém cards ilustrativos para WhatsApp/Facebook/LinkedIn; `social-metadata-fixture.html` testa os 13 campos com endereço reservado `example.invalid`, sem definir domínio de produção. Não houve envio ou validação efetiva nas plataformas.
+Após publicar, validar a URL aprovada com:
 
 ```sh
-npm run test:branding
+npm run test:release -- --url=https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/
+npm run measure:release -- --url=https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/
 ```
 
-- [Integração e validação V0.2.3](docs/v023/REVIEW.md)
-- [Inventário independente dos cinco ativos](docs/v023/branding-social-inventory.csv)
-- [Verificações relevantes](docs/v023/acceptance.json)
-- [Lighthouse V0.2.3](docs/v023/lighthouse-summary.json)
+Resultados, Lighthouse completo e capturas V0.2.5 ficam em `../v025-evidence/`, fora do Git. A extensão do navegador não alcançou o loopback (`net::ERR_CONNECTION_REFUSED`); a validação automatizada utiliza Chromium local. Não iniciar mensagens ou apps reais nos testes.
 
-## Referências anteriores preservadas
+## Governança e evidências preservadas
 
-- [Design, correção técnica e validação V0.2.2](docs/v022/REVIEW.md)
-- [Sequência real de atualização da ficha e checks de design](docs/v022/design-acceptance.json)
-- [Verificações fotográficas](docs/v022/photography-acceptance.json)
-- [Regressões](docs/v022/regression-summary.json)
-- [Lighthouse com fotos](docs/v022/lighthouse-summary.json)
-- [Inventário aferido dos 30 originais](docs/v021/photography-inventory.csv)
-- [Arquitetura comercial preservada](docs/v02/ARCHITECTURE.md)
-- [Validação V0.2.1](docs/v021/REVIEW.md)
+`noindex,nofollow` não controla acesso. CSP sem conexões/formulários, diagnóstico apenas em memória e ausência de trackers/storage persistente. Nenhum original, evidência anterior ou inventário foi alterado. Os 35 originais já existentes no repositório/histórico público continuam como **pendência de regularização de exposição**; excluí-los do Pages não torna esse histórico privado.
 
-## Governança
+- [V0.2.4: 173 verificações, arquitetura e autorizações](docs/v024/REVIEW.md)
+- [V0.2.3: 133 verificações e inventário independente de branding/social](docs/v023/REVIEW.md)
+- [V0.2.2: design, ficha dinâmica e evidências](docs/v022/REVIEW.md)
+- [Inventário dos 30 originais fotográficos](docs/v021/photography-inventory.csv)
+- [Inventário dos cinco originais branding/social](docs/v023/branding-social-inventory.csv)
+- [Arquitetura comercial V0.2](docs/v02/ARCHITECTURE.md)
 
-Mantidos `noindex,nofollow`, CSP, ausência de trackers, coleta automática, storage persistente e APIs externas. O diagnóstico funciona em memória. Testes bloqueiam origens externas e simulam compartilhamento/clipboard, sem chamadas, mensagens ou apps reais. Fonte de mídia, perfil, catálogo, perguntas, missões, canais, compartilhamento e publicação continuam separados.
-
-Número comercial confirmado não equivale a permissão para divulgar ou ativar o canal. Automotivo e OT continuam independentes, com valores nulos e gates fechados. QR definitivo e endereço continuam pendentes. Retrato com auxílio de IA registrado internamente, aparência preservada, sem uso como registro documental. Sem qualificações ou dados comerciais inventados.
-
-Os 35 originais já estavam no repositório público na base V0.2.3 recebida. A exclusão do build não torna o fonte ou histórico privado. Esta missão preserva os arquivos e não reescreve o Git.
-
-**GO para revisão local; NO-GO para publicação.** Aguardar homologação independente, direitos das fotos, consentimentos, saneamento aprovado da placa, correspondências pendentes, perfil, módulo OT, endereço e ativação dos canais.
+GO para prévia pública segura e apresentação local controlada. Divulgação integral das imagens e ativação comercial continuam dependentes de direitos, consentimentos e aprovação específica do Rodrigo. Não registrar domínio, alterar DNS, contratar serviços ou iniciar V0.3.

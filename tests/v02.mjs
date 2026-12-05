@@ -10,7 +10,7 @@ import {mediaSlots,approvedAsset} from '../assets/js/data/media.js';
 import {mediaMarkup} from '../assets/js/media.js';
 import {authorizedChannel} from '../assets/js/data/contacts.js';
 import {fleetSummary} from '../assets/js/fleet.js';
-import {approvedUrl,vcard,whatsappUrl} from '../assets/js/share.js';
+import {approvedUrl,approvedShareUrl,vcard,whatsappUrl} from '../assets/js/share.js';
 const evidence=process.env.EVIDENCE_DIR||`.local-review/v${publication.version.replaceAll('.','')}/regression`;
 await (await import('node:fs/promises')).mkdir(evidence,{recursive:true});
 const results=[],errors=[],blocked=[],requests=[];const check=(name,condition)=>{assert.ok(condition,name);results.push(name);};
@@ -44,7 +44,7 @@ try{
  await page.locator('#model-contact').click();check('model context preserved',(await page.locator('#contact-message').inputValue()).includes('Master Minibus'));await page.keyboard.press('Escape');
  await page.locator('#direct-contact').click();check('direct automotive dialog',await page.locator('#dialog-title').innerText()==='Conversa com Rodrigo Zani');await page.keyboard.press('Tab');check('modal traps focus',await page.evaluate(()=>document.querySelector('#contact-dialog').contains(document.activeElement)));await page.keyboard.press('Escape');
  await page.locator('#ot-contact').click();check('OT funnel independent',(await page.locator('#contact-message').inputValue())===ot.message&&!((await page.locator('#contact-message').inputValue()).includes('Master')));check('OT approval gate closed',await page.locator('#dialog-whatsapp').getAttribute('href')===null);await page.keyboard.press('Escape');
- const downloadEvent=page.waitForEvent('download');await page.locator('#save-contact').click();const download=await downloadEvent;check('vCard downloaded',download.suggestedFilename()==='rodrigo-zani-demonstracao.vcf');const card=await readFile(await download.path(),'utf8');check('vCard has no unconfirmed phone or URL',card.includes('BEGIN:VCARD')&&!card.includes('TEL;')&&!card.includes('URL:'));
+ const downloadEvent=page.waitForEvent('download');await page.locator('#save-contact').click();const download=await downloadEvent;check('vCard downloaded',download.suggestedFilename()==='rodrigo-zani-demonstracao.vcf');const card=await readFile(await download.path(),'utf8');check('vCard has no pending phone and only approved preview URL',card.includes('BEGIN:VCARD')&&!card.includes('TEL;')&&(approvedShareUrl()?card.includes('URL:'+approvedShareUrl()):!card.includes('URL:')));
  await page.locator('#share-profile').click();check('native share blocked without approved publication URL',await page.evaluate(()=>window.__share.length===0));
  await page.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:undefined}));await page.locator('#share-profile').click();check('share clipboard fallback',await page.evaluate(()=>window.__copies.at(-1).includes('Rodrigo Zani')));
  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('permission denied')}}}));await page.locator('#share-profile').click();check('manual copy after permission failure',await page.locator('#share-fallback').isVisible());

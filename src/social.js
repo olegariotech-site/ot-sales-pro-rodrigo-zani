@@ -10,9 +10,10 @@ export function publicationURL(value) {
 }
 export function socialMetadata(manifest,publication) {
  const cover=manifest.assets.find(a=>a.id==='social-cover');
- const url=publicationURL(publication.publicUrl);
+ const addressApproved=publication.publicUrlApproved||publication.previewUrlApproved;
+ const url=publicationURL(publication.publicUrlApproved?publication.publicUrl:publication.previewUrlApproved?publication.previewUrl:null);
  if(!manifest.identity.disclosureApproved||!manifest.identity.authorizationEvidence||!manifest.social.metadataApproved||
-    !cover?.publicationApproved||!cover.authorizationEvidence||!publication.publicUrlApproved||!url)return '';
+    !cover?.publicationApproved||!cover.authorizationEvidence||!addressApproved||!url)return '';
  if(cover.format!=='JPEG'||cover.width!==1200||cover.height!==630||!/^assets\/images\/social\/[a-z0-9-]+\.jpg$/.test(cover.path))throw Error('Invalid social cover contract');
  const s=manifest.social,image=new URL(cover.path,url).href;
  const og={'og:title':s.title,'og:description':s.description,'og:type':s.type,'og:url':url.href,'og:image':image,'og:image:width':String(cover.width),'og:image:height':String(cover.height),'og:image:alt':s.imageAlt,'og:locale':s.locale};

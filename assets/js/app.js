@@ -6,7 +6,7 @@ import {catalog} from './catalog.js';
 import {technicalMarkup} from './technical.js';
 import {fleetSummary,validChoice} from './fleet.js';
 import {mediaMarkup,installMediaFallback} from './media.js';
-import {copyText,download,vcard,shareText,approvedPublicUrl,whatsappUrl} from './share.js';
+import {copyText,download,vcard,shareText,approvedPublicUrl,approvedShareUrl,whatsappUrl} from './share.js';
 
 installMediaFallback();
 const $ = selector => document.querySelector(selector);
@@ -159,7 +159,7 @@ $('#share-profile').addEventListener('click',async()=>{
   $('#share-fallback').value=text;$('#share-fallback').hidden=false;
   if(!publication.demo&&approvedPublicUrl()&&navigator.share){try{const url=approvedPublicUrl();await navigator.share({title:profile.name,text,...(url?{url}:{})});announce('Apresentação compartilhada.');return;}catch(error){if(error.name==='AbortError'){announce('Compartilhamento cancelado.');return;}}}
   const ok=await copyText(text,$('#share-fallback'));
-  announce(ok?'Apresentação copiada. Endereço definitivo ainda não aprovado.':'Copie a apresentação no campo exibido.');
+  announce(ok?(approvedShareUrl()?'Apresentação e link da prévia copiados.':'Apresentação copiada. Endereço definitivo ainda não aprovado.'):'Copie a apresentação no campo exibido.');
 });
 $('#privacy-button').addEventListener('click',()=>openDialog($('#privacy-dialog')));
 $('#privacy-close').addEventListener('click',()=>$('#privacy-dialog').close());

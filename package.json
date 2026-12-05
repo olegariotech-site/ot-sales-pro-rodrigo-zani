@@ -1,6 +1,6 @@
 {
   "name": "ot-sales-pro-rodrigo-zani",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,7 +15,9 @@
     "test:design": "node tests/v022.mjs",
     "test:branding": "node tests/v023.mjs",
     "package:demo": "node scripts/package-demo.mjs",
-    "test:connect": "node tests/v024.mjs"
+    "test:connect": "node tests/v024.mjs",
+    "test:release": "node tests/v025.mjs",
+    "measure:release": "node scripts/measure-release.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.11.0",
