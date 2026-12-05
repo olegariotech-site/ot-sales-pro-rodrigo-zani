@@ -3,6 +3,7 @@ import {missions,missionById,contextDescription} from './data/missions.js';
 import {mediaViews,mediaCaption} from './data/media.js';
 import {authorizedChannel} from './data/contacts.js';
 import {catalog} from './catalog.js';
+import {technicalMarkup} from './technical.js';
 import {fleetSummary,validChoice} from './fleet.js';
 import {mediaMarkup,installMediaFallback} from './media.js';
 import {copyText,download,vcard,shareText,approvedUrl,whatsappUrl} from './share.js';
@@ -95,7 +96,9 @@ function updateModel(product) {
   $('#model-name').textContent=product.name;
   $('#model-text').textContent=product.text;
   $('#model-note').textContent=product.note||''; $('#model-note').hidden=!product.note;
-  $('#model-source').href=product.source;
+  const technicalOpen=$('#model-technical details')?.open||false;
+  $('#model-technical').innerHTML=technicalMarkup(product);
+  $('#model-technical details').open=technicalOpen;
   all('[data-model]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.model===product.id)));
   updateMedia(); announce(`${product.name} selecionado. ${mediaCaption(product.media.exterior)}.`);
 }

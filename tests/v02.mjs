@@ -11,7 +11,7 @@ import {mediaMarkup} from '../assets/js/media.js';
 import {authorizedChannel} from '../assets/js/data/contacts.js';
 import {fleetSummary} from '../assets/js/fleet.js';
 import {approvedUrl,vcard,whatsappUrl} from '../assets/js/share.js';
-const evidence=process.env.EVIDENCE_DIR||'docs/v02/evidence';
+const evidence=process.env.EVIDENCE_DIR||`.local-review/v${publication.version.replaceAll('.','')}/regression`;
 await (await import('node:fs/promises')).mkdir(evidence,{recursive:true});
 const results=[],errors=[],blocked=[],requests=[];const check=(name,condition)=>{assert.ok(condition,name);results.push(name);};
 const {server,url}=await startServer();const browser=await chromium.launch(await launchOptions());

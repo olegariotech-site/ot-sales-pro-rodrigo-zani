@@ -17,7 +17,10 @@ for item in manifest['assets']:
         raise RuntimeError('Metadata differs: ' + item['path'])
     if not item['slots'] and not source.stem.endswith('portrait-mobile'):
         continue
-    widths = sorted(set(min(image.width, w) for w in ([240, 480, 900] if 'profile' in item['path'] else [480, 960, 1600])))
+    targets = [240, 480, 900] if 'profile' in item['path'] else [480, 960, 1600]
+    if source.stem == 'renault-master-hero':
+        targets.append(1920)
+    widths = sorted(set(min(image.width, w) for w in targets))
     entries = []
     for width in widths:
         height = round(image.height * width / image.width)

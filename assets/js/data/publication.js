@@ -1,6 +1,6 @@
 export const publication = {
   demo: true, publicUrl: null, expectedBase: '/ot-sales-pro-rodrigo-zani/',
-  robots: 'noindex, nofollow', version: '0.2.1', edition: 'European Signature',
+  robots: 'noindex, nofollow', version: '0.2.2', edition: 'European Signature',
 };
 export const theme = {
   carbon: '#101114', graphite: '#27292D', white: '#F5F5F5', accent: '#FFCC00', titanium: '#A7ADB5',

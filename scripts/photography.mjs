@@ -31,7 +31,7 @@ export async function photography({reviewLocal=false}={}) {
   if(!approvedAsset(slot.asset))throw Error(`Non-public asset in public slot: ${slot.key}`);
   for(const variant of [...slot.asset.desktop,...slot.asset.mobile]) {
    const record=inventory.assets.find(a=>a.path===variant.src.replace(/^\.\//,''));
-   if(!record?.publicationApproved||!record.authorizationEvidence)throw Error(`Missing publication authorization: ${variant.src}`);
+   if(!record?.publicationApproved||!record.authorizationEvidence||record.publicationBlocks?.length)throw Error(`Missing publication authorization: ${variant.src}`);
    publicFiles.add(variant.src.replace(/^\.\//,''));
   }
  }

@@ -6,7 +6,9 @@ import AxeBuilder from '@axe-core/playwright';
 import {startServer} from '../scripts/serve.mjs';
 import {launchOptions} from './browser.mjs';
 import {catalog} from '../assets/js/catalog.js';
-const out='.local-review/evidence';await mkdir(out,{recursive:true});
+import {publication} from '../assets/js/config.js';
+const release=publication.version.replaceAll('.','');
+const out=process.env.PHOTO_EVIDENCE_DIR||`.local-review/v${release}/evidence`;await mkdir(out,{recursive:true});
 const checks=[],errors=[],external=[];const check=(name,ok)=>{assert.ok(ok,name);checks.push(name);};
 const inventory=JSON.parse(await readFile('config/photography.json','utf8')).assets;
 check('30 original photographs inventoried',inventory.length===30);
@@ -84,6 +86,6 @@ try {
  await page.locator('[data-view="exterior"]').click();await page.locator('#model-media img').evaluate(i=>i.decode());check('valid view recovers after image failure',await page.locator('#model-media img').count()===1);
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});await nojs.route('**/*',r=>new URL(r.request().url()).origin===new URL(local.url).origin?r.continue():r.abort());const staticPage=await nojs.newPage();await staticPage.goto(local.url);check('static photographs and identity without JS',await staticPage.locator('h1').isVisible()&&await staticPage.locator('[data-media-slot="hero"] img').isVisible());await nojs.close();
  check('no unexpected JavaScript errors',errors.length===0);check('no external requests or apps',external.length===0);
- const result={version:'0.2.1',mode:'local-review',passed:checks.length,checks,layouts,errors,external,measuredAt:new Date().toISOString(),browser:await browser.version(),limitations:'Automated Chromium Linux. No physical devices. Local browser extension could not reach container loopback. Native share mocked; external requests blocked. One intentional image 404 exercises recovery.'};
- await writeFile(`${out}/acceptance.json`,JSON.stringify(result,null,2));await writeFile('docs/v021/acceptance.json',JSON.stringify(result,null,2));console.log(JSON.stringify({passed:checks.length,layouts,errors,external}));
+ const result={version:publication.version,mode:'local-review',passed:checks.length,checks,layouts,errors,external,measuredAt:new Date().toISOString(),browser:await browser.version(),limitations:'Automated Chromium Linux. No physical devices. Local browser extension could not reach container loopback. Native share mocked; external requests blocked. One intentional image 404 exercises recovery.'};
+ await writeFile(`${out}/acceptance.json`,JSON.stringify(result,null,2));await mkdir(`docs/v${release}`,{recursive:true});await writeFile(`docs/v${release}/photography-acceptance.json`,JSON.stringify(result,null,2));console.log(JSON.stringify({passed:checks.length,layouts,errors,external}));
 }finally{await browser.close();pub.server.close();local.server.close();}

@@ -72,7 +72,11 @@
       "authorizationEvidence": null,
       "alt": "Fotografia de entrega com duas pessoas diante de uma Master com baú.",
       "source": "Material entregue pela direção OT.",
-      "privacy": "Placa legível de veículo de terceiro na borda esquerda, pessoas identificáveis e etiqueta no para-brisa. Não confirmada ausência de dados pessoais indevidos; bloquear divulgação até saneamento e consentimentos, sem alterar o original."
+      "privacy": "Placa legível de veículo de terceiro na borda esquerda, pessoas identificáveis e etiqueta no para-brisa. Não confirmada ausência de dados pessoais indevidos; bloquear divulgação até saneamento e consentimentos, sem alterar o original.",
+      "publicationBlocks": [
+        "third-party-plate-pending-approved-treatment",
+        "people-disclosure-consent-pending"
+      ]
     },
     {
       "path": "assets/images/deliveries/03-master-entrega-interna.webp",
