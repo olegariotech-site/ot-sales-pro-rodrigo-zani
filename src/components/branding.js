@@ -1,8 +1,0 @@
-import {branding} from '../data/branding.js';
-import {profile} from '../../assets/js/config.js';
-import {esc} from './ui.js';
-export function brandMarkup({footer=false}={}) {
- const logo=branding.logo;
- if(!logo)return `<span class="brand-text">${esc(profile.name)}</span>`;
- return `<span class="brand-mark" data-brand="${esc(profile.name)}"><img src="${esc(logo.sources[0].src)}" srcset="${logo.sources.map(s=>`${esc(s.src)} ${s.width}w`).join(', ')}" sizes="(max-width:760px) 176px, 208px" width="${logo.width}" height="${logo.height}" alt="${esc(profile.name)} — Utilitários e Frotas" loading="${footer?'lazy':'eager'}" decoding="async"></span>`;
-}
