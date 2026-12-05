@@ -1,0 +1,129 @@
+{
+  "version": "0.2.3",
+  "sourceHead": "6053f2129795672c953a179b4a9f7c27a6de99e1",
+  "identity": {
+    "disclosureApproved": false,
+    "authorizationEvidence": null
+  },
+  "social": {
+    "metadataApproved": false,
+    "title": "Rodrigo Zani | Especialista em Utilitários e Frotas",
+    "description": "Seu negócio precisa ir mais longe. Atendimento consultivo para utilitários, operações empresariais e frotas.",
+    "type": "website",
+    "locale": "pt_BR",
+    "card": "summary_large_image",
+    "imageAlt": "Composição promocional com marca RZ, retrato de Rodrigo Zani e utilitário ao fundo, produzida com auxílio de IA.",
+    "aiAssisted": true,
+    "documentary": false
+  },
+  "assets": [
+    {
+      "path": "assets/images/branding/rodrigo-zani-favicon.ico",
+      "format": "ICO",
+      "mode": "RGB",
+      "width": 256,
+      "height": 256,
+      "bytes": 75399,
+      "sha256": "b3890a4fc8ccc932ce520d135660f1fc45994ace48207445e681f75bc2a2b182",
+      "signature": "000001000600101000000000",
+      "icoSizes": [
+        [
+          16,
+          16
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "id": "favicon-ico",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "observation": "Identidade fornecida pela direção OT; homologação pelo Rodrigo e divulgação pendentes."
+    },
+    {
+      "path": "assets/images/branding/rodrigo-zani-favicon.png",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 512,
+      "height": 512,
+      "bytes": 167304,
+      "sha256": "431eae3a2988a7662a2ce6491b4c253c3b996977740a4ae735c37dce98d03ef0",
+      "signature": "89504e470d0a1a0a0000000d",
+      "id": "favicon-png",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "observation": "Identidade fornecida pela direção OT; homologação pelo Rodrigo e divulgação pendentes."
+    },
+    {
+      "path": "assets/images/branding/rodrigo-zani-logo-transparent.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1146,
+      "height": 580,
+      "bytes": 48010,
+      "sha256": "2c9a4afd82cebe94868e79600e0eb970a6ee3bd9cc5f25860211808657feb024",
+      "signature": "89504e470d0a1a0a0000000d",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundingBox": [
+        12,
+        12,
+        1134,
+        568
+      ],
+      "transparentPixels": 467506,
+      "partiallyTransparentPixels": 14422,
+      "id": "logo-transparent",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "observation": "Identidade fornecida pela direção OT; homologação pelo Rodrigo e divulgação pendentes."
+    },
+    {
+      "path": "assets/images/branding/rodrigo-zani-logo.png",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1728197,
+      "sha256": "975b67d108c8521986303189493a616801b662d893fcd07d14a2587c3155fe6d",
+      "signature": "89504e470d0a1a0a0000000d",
+      "id": "logo-original",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "observation": "Identidade fornecida pela direção OT; homologação pelo Rodrigo e divulgação pendentes."
+    },
+    {
+      "path": "assets/images/social/rodrigo-zani-og-cover.jpg",
+      "format": "JPEG",
+      "mode": "RGB",
+      "width": 1200,
+      "height": 630,
+      "bytes": 176672,
+      "sha256": "4e548907c704008295ff38751a61cb5c697e1a4b0d7d96f8833933017f431fda",
+      "signature": "ffd8ffe000104a4649460001",
+      "id": "social-cover",
+      "publicationApproved": false,
+      "authorizationEvidence": null,
+      "observation": "Composição promocional com auxílio de IA; não é registro documental nem comprovação de um modelo brasileiro. Homologação visual e divulgação pendentes."
+    }
+  ]
+}

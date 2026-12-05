@@ -18,6 +18,8 @@ export function mediaMarkup(key,{title='',priority=false,assetOverride,unavailab
 export function installMediaFallback(root=document) {
  const recover=img=>{
   if(!(img instanceof HTMLImageElement))return;
+  const brand=img.closest('[data-brand]');
+  if(brand){brand.textContent=brand.dataset.brand;brand.classList.add('brand-fallback');return;}
   const figure=img.closest('[data-media-slot]');if(!figure)return;
   const garage=figure.closest('#model-media');
   figure.outerHTML=mediaMarkup(figure.dataset.mediaSlot,{assetOverride:null,unavailable:true});
@@ -25,5 +27,5 @@ export function installMediaFallback(root=document) {
   if(caption && garage)caption.textContent='Imagem indisponível. Selecione outra vista para continuar.';
  };
  root.addEventListener('error',event=>recover(event.target),true);
- for(const img of root.querySelectorAll('.media-frame img'))if(img.complete&&!img.naturalWidth)recover(img);
+ for(const img of root.querySelectorAll('.media-frame img,[data-brand] img'))if(img.complete&&!img.naturalWidth)recover(img);
 }
