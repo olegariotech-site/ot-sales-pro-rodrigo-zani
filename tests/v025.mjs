@@ -10,6 +10,7 @@ import {channels,connectChannels,authorizedConnect,ot} from '../assets/js/data/c
 import {catalog} from '../assets/js/catalog.js';
 import {vcard,shareText,approvedPublicUrl,approvedShareUrl} from '../assets/js/share.js';
 import {socialMetadata} from '../src/social.js';
+import {disclosureScopeAllows} from '../scripts/branding.mjs';
 const remote=process.argv.find(a=>a.startsWith('--url='))?.slice(6);
 if(remote&&remote!==publication.previewUrl)throw Error('Only the approved public preview may be tested.');
 const out=`../v025-evidence/${remote?'published':'local'}`;await mkdir(out,{recursive:true});
@@ -21,7 +22,8 @@ const photography=JSON.parse(await readFile('config/photography.json','utf8'));
 const branding=JSON.parse(await readFile('config/branding-social.json','utf8'));
 check('35 original assets remain intact',[...photography.assets,...branding.assets].every(a=>a.sha256)&&photography.assets.length+branding.assets.length===35);
 for(const a of [...photography.assets,...branding.assets])check(`source SHA-256 ${a.path}`,digest(await readFile(a.path))===a.sha256);
-check('all source disclosure gates remain closed',photography.assets.every(a=>!a.publicationApproved)&&branding.assets.every(a=>!a.publicationApproved)&&!branding.identity.disclosureApproved);
+check('only four OT branding assets are approved for this preview',photography.assets.every(a=>!a.publicationApproved)&&branding.assets.filter(a=>a.publicationApproved).length===4&&branding.assets.filter(a=>a.publicationApproved).every(a=>a.id!=='social-cover'&&a.creator==='OLEGARIO TECH'&&a.aiAssisted&&a.authorizationEvidence&&a.authorizationScope==='public-preview-only'));
+check('preview authorization cannot authorize a final commercial release',disclosureScopeAllows(branding.identity,publication)&&!disclosureScopeAllows(branding.identity,{...publication,demo:false}));
 check('five correspondence views remain blocked',photography.assets.filter(a=>a.status==='blocked').length===5);
 check('all commercial channels remain inactive',Object.values(connectChannels).every(c=>!authorizedConnect(c)&&c.url===null)&&!channels.automotive.whatsapp&&!channels.ot.whatsapp&&!channels.ot.activationApproved);
 check('preview URL is approved separately from definitive URL',publication.previewUrlApproved&&publication.previewUrl==='https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/'&&publication.publicUrl===null&&!publication.publicUrlApproved&&!approvedPublicUrl());
@@ -30,14 +32,16 @@ check('OG remains blocked without rights',socialMetadata(branding,publication)==
 const fixture=structuredClone(branding);fixture.identity={disclosureApproved:true,authorizationEvidence:'Synthetic unit fixture only'};fixture.social.metadataApproved=true;const cover=fixture.assets.find(a=>a.id==='social-cover');cover.publicationApproved=true;cover.authorizationEvidence='Synthetic unit fixture only';
 const metadata=socialMetadata(fixture,publication);
 check('13 static OG/Twitter fields prepared for approved preview',(metadata.match(/<meta /g)||[]).length===13&&metadata.includes('content="'+publication.previewUrl+'"')&&metadata.includes('https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/assets/images/social/rodrigo-zani-og-cover.jpg'));
+const scopedFixture=structuredClone(fixture);scopedFixture.identity.authorizationScope='public-preview-only';check('preview-only identity cannot release commercial Open Graph',socialMetadata(scopedFixture,{...publication,demo:false,publicUrl:'https://example.invalid/',publicUrlApproved:true})==='');
 check('cover contract remains JPEG 1200x630',cover.format==='JPEG'&&cover.width===1200&&cover.height===630);
 const core=JSON.parse(await readFile('config/public-files.json','utf8'));const files=await list('site');
-check('public output is the explicit allowlist',JSON.stringify(files.map(p=>p.slice(5)))===JSON.stringify([...core,'index.html','robots.txt','.nojekyll'].sort()));
-const allText=(await Promise.all(files.filter(p=>!p.endsWith('.woff2')).map(p=>readFile(p,'utf8')))).join('\n');
+const brandFiles=[...(JSON.parse(await readFile('.local-review/branding-generated/variants.json','utf8'))).map(v=>v.src.slice(2)),'assets/images/branding/review/rodrigo-zani-favicon-64.png','assets/images/branding/review/rodrigo-zani-favicon.ico'];
+check('public output is the explicit allowlist',JSON.stringify(files.map(p=>p.slice(5)))===JSON.stringify([...core,...brandFiles,'index.html','robots.txt','.nojekyll'].sort()));
+const allText=(await Promise.all(files.filter(p=>!/\.(woff2|png|ico|webp)$/.test(p)).map(p=>readFile(p,'utf8')))).join('\n');
 const privateConfig=JSON.parse(await readFile('.local-review/connect-candidates.json','utf8'));
 for(const[id,url]of Object.entries(privateConfig.channels))check(`candidate ${id} excluded from public payload`,!allText.includes(url)&&!allText.includes(new URL(url).pathname));
 check('intended domain remains private',!allText.includes(new URL(privateConfig.domainIntent.url).hostname));
-check('no unapproved visual or private material in public output',!files.some(p=>p.includes('/images/')||p.includes('.local-review')||p.includes('/docs/')));
+check('no unapproved visual or private material in public output',files.filter(p=>p.includes('/images/')).every(p=>brandFiles.includes(p.slice(5)))&&!files.some(p=>p.includes('.local-review')||p.includes('/docs/')));
 const local=remote?null:await startServer();const review=remote?null:await startServer(0,{reviewLocal:true});
 const url=remote||local.url;const browser=await chromium.launch(await launchOptions());
 try{
@@ -52,7 +56,10 @@ try{
  check('correct public page identity',p.url()===url&&(await p.title()).includes('Rodrigo Zani')&&await p.locator('body').getAttribute('data-build')==='public');
  check('noindex and nofollow retained',await p.locator('meta[name=robots]').getAttribute('content')==='noindex, nofollow');
  check('static OG/Twitter absent while cover pending',await p.locator('meta[property^="og:"],meta[name^="twitter:"]').count()===0);
- check('public presentation has no blocked photographs',await p.locator('img').count()===0);
+ check('public presentation has no blocked photographs',await p.locator('.media-frame img').count()===0);
+check('authorized RZ mark in header and footer',await p.locator('[data-brand] img').count()===2);
+for(const img of await p.locator('[data-brand] img').all())await img.evaluate(i=>{i.loading='eager';return i.decode();});
+check('personalized PNG and ICO icons present',await p.locator('link[rel=icon][type=\"image/png\"]').count()===1&&await p.locator('link[rel=icon][type=\"image/x-icon\"]').count()===1);
  for(const model of catalog){await p.locator('[data-filter="Todos"]').click();await p.locator(`[data-model="${model.id}"]`).click();check(`technical panel tracks ${model.id}`,await p.locator('#model-technical details').getAttribute('data-technical-model')===model.id);for(const view of['exterior','gallery','interior']){await p.locator(`[data-view="${view}"]`).click();check(`safe public view ${model.id}.${view}`,await p.locator('#model-media [data-media-slot]').getAttribute('data-media-slot')===model.id+'.'+view&&await p.locator('#model-media img').count()===0);}}
  for(const[filter,count]of[['Carga',5],['Passageiros',1],['Elétrico',1],['Todos',7]]){await p.locator(`[data-filter="${filter}"]`).click();check(`filter ${filter}`,await p.locator('[data-model]:visible').count()===count);}
  await p.locator('#solucoes [data-mission="logistica"]').click();for(let i=0;i<4;i++){if(!(await p.locator('#fleet-step input:checked').count()))await p.locator('#fleet-step input').first().check();await p.locator('#fleet-next').click();}

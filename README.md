@@ -10,7 +10,7 @@ Referência de rollback: `0ee905a082879f6174bb8b2e51de2ed5728afd09`. Genesis (PR
 
 A URL demonstrativa tem configuração própria em `assets/js/data/publication.js`, separada de `publicUrl`, ainda nula/não aprovada. Smart Share copia o link da prévia; vCard demonstrativo pode incluir esse endereço, sem telefone pendente. Compartilhamento nativo e QR definitivo continuam bloqueados. O domínio pretendido permanece somente na configuração privada, sem registro ou DNS.
 
-**Nenhum dos 35 ativos possui divulgação comprovada nesta base.** A prévia pública utiliza identidade textual, favicon neutro e estados de imagem em aprovação. Marca RZ, favicon personalizado, retratos, fotografias e capa social permanecem na apresentação local controlada. Não usar o build de revisão em hospedagem pública. O contrato de 13 campos OG/Twitter está preparado para HTTPS absoluto e a URL demonstrativa, mas não emite metadados enquanto capa/identidade/divulgação estiverem pendentes.
+**Quatro originais de logotipos/favicons RZ foram confirmados como criação própria OT com auxílio de IA e autorizados pela direção exclusivamente para a prévia pública.** Marca responsiva e favicons são publicados em derivados otimizados, com proporções preservadas. Os outros 31 ativos (fotografias, retratos e capa social) permanecem na apresentação local controlada, sem divulgação pública comprovada. A identidade continua sujeita à homologação definitiva do Rodrigo. Não usar o build de revisão em hospedagem pública. O contrato de 13 campos OG/Twitter está preparado para HTTPS absoluto e a URL demonstrativa, mas não emite metadados enquanto capa/identidade/divulgação estiverem pendentes.
 
 WhatsApp, LinkedIn, Instagram e Facebook continuam sem ativação real; Threads é candidato não confirmado e não aparece no build público. Os endereços individuais ficam somente no arquivo privado ignorado `.local-review/connect-candidates.json`. Quatro estados independentes: identificação, homologação, divulgação e ativação. Funil OT com mensagem e configuração próprias; nenhum envio automático, SDK social ou rastreador.
 
@@ -24,7 +24,7 @@ npm run build
 npm start
 ```
 
-Abra `http://127.0.0.1:4173/ot-sales-pro-rodrigo-zani/`. `config/public-files.json` lista os 19 recursos centrais explicitamente; o build acrescenta somente HTML, robots e `.nojekyll`. Não copiar `assets/images/` ou o repositório inteiro para Pages. Nenhum workflow de deploy automático foi adicionado.
+Abra `http://127.0.0.1:4173/ot-sales-pro-rodrigo-zani/`. `config/public-files.json` lista os 19 recursos centrais explicitamente; o build acrescenta HTML, robots, `.nojekyll` e somente os cinco derivados de branding individualmente autorizados. Não copiar `assets/images/` ou o repositório inteiro para Pages. Nenhum workflow de deploy automático foi adicionado.
 
 ## Apresentação privada e controlada
 
@@ -48,7 +48,7 @@ npm run test:release
 npm run measure:release -- --review
 ```
 
-A V0.2.5 aprovou 110 regressões e 154 verificações locais da release, incluindo 35 hashes, lista explícita, ausência de endereços pendentes, estados dos canais, 21 vistas/ficha dinâmica e cinco larguras com zero violações axe/overflow. Uma asserção inicial de nome de arquivo foi corrigida para conferir a associação pelo inventário: a foto Hero é o exterior do Furgão homologado tecnicamente na base; o nome do arquivo não prova o modelo.
+A V0.2.5 aprovou 110 regressões e 163 verificações locais da release, incluindo 35 hashes, lista explícita, ausência de endereços pendentes, estados dos canais, 21 vistas/ficha dinâmica e cinco larguras com zero violações axe/overflow. Uma asserção inicial de nome de arquivo foi corrigida para conferir a associação pelo inventário: a foto Hero é o exterior do Furgão homologado tecnicamente na base; o nome do arquivo não prova o modelo.
 
 Fotografia local: Lighthouse97/100/100, LCP2.479,739ms, CLS0, TBT0ms. Uma rodada em Chromium158/Linux, sem teste físico; a pequena diferença em relação a 2.487,32ms anterior não demonstra ganho sustentado. Essa medição não descreve o build público sem fotos.
 

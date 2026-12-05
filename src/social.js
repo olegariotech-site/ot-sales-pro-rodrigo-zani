@@ -12,7 +12,8 @@ export function socialMetadata(manifest,publication) {
  const cover=manifest.assets.find(a=>a.id==='social-cover');
  const addressApproved=publication.publicUrlApproved||publication.previewUrlApproved;
  const url=publicationURL(publication.publicUrlApproved?publication.publicUrl:publication.previewUrlApproved?publication.previewUrl:null);
- if(!manifest.identity.disclosureApproved||!manifest.identity.authorizationEvidence||!manifest.social.metadataApproved||
+ const scopeAllows=item=>item?.authorizationScope!=='public-preview-only'||Boolean(publication.demo&&publication.previewUrlApproved);
+ if(!scopeAllows(manifest.identity)||!scopeAllows(cover)||!manifest.identity.disclosureApproved||!manifest.identity.authorizationEvidence||!manifest.social.metadataApproved||
     !cover?.publicationApproved||!cover.authorizationEvidence||!addressApproved||!url)return '';
  if(cover.format!=='JPEG'||cover.width!==1200||cover.height!==630||!/^assets\/images\/social\/[a-z0-9-]+\.jpg$/.test(cover.path))throw Error('Invalid social cover contract');
  const s=manifest.social,image=new URL(cover.path,url).href;

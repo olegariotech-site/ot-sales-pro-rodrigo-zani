@@ -3,13 +3,14 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {branding} from '../src/data/branding.js';
 import {socialMetadata} from '../src/social.js';
+export const disclosureScopeAllows=(item,publication)=>item.authorizationScope!=='public-preview-only'||Boolean(publication.demo&&publication.previewUrlApproved);
 
 export async function prepareBranding({reviewLocal,output,publication}) {
  branding.logo=null;
  const manifest=JSON.parse(await readFile('config/branding-social.json','utf8'));
  for(const asset of manifest.assets)if(createHash('sha256').update(await readFile(asset.path)).digest('hex')!==asset.sha256)throw Error(`Source changed: ${asset.path}`);
- const identity=manifest.identity.disclosureApproved&&Boolean(manifest.identity.authorizationEvidence);
- const permitted=id=>reviewLocal||Boolean(identity&&manifest.assets.find(a=>a.id===id)?.publicationApproved&&manifest.assets.find(a=>a.id===id)?.authorizationEvidence);
+ const identity=manifest.identity.disclosureApproved&&Boolean(manifest.identity.authorizationEvidence)&&disclosureScopeAllows(manifest.identity,publication);
+ const permitted=id=>{const asset=manifest.assets.find(a=>a.id===id);return reviewLocal||Boolean(identity&&asset?.publicationApproved&&asset.authorizationEvidence&&disclosureScopeAllows(asset,publication));};
  const files=[];
  let icons='<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">';
  if(reviewLocal||identity) {

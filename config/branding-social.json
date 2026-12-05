@@ -2,8 +2,10 @@
   "version": "0.2.3",
   "sourceHead": "6053f2129795672c953a179b4a9f7c27a6de99e1",
   "identity": {
-    "disclosureApproved": false,
-    "authorizationEvidence": null
+    "disclosureApproved": true,
+    "authorizationEvidence": "Direção OLEGARIO TECH: autorização expressa no chat de 05/12/2026 para os quatro logotipos/favicons RZ, limitada à prévia pública GitHub Pages. Homologação definitiva pelo Rodrigo pendente.",
+    "authorizationScope": "public-preview-only",
+    "professionalHomologated": false
   },
   "social": {
     "metadataApproved": false,
@@ -53,9 +55,12 @@
         ]
       ],
       "id": "favicon-ico",
-      "publicationApproved": false,
-      "authorizationEvidence": null,
-      "observation": "Identidade fornecida pela direção OT; homologação pelo Rodrigo e divulgação pendentes."
+      "publicationApproved": true,
+      "authorizationEvidence": "Direção OLEGARIO TECH: autorização expressa no chat de 05/12/2026 para os quatro logotipos/favicons RZ, limitada à prévia pública GitHub Pages. Homologação definitiva pelo Rodrigo pendente.",
+      "observation": "Criação própria OT com auxílio de IA, confirmada pela direção. Autorizada somente nesta prévia pública; homologação definitiva do Rodrigo pendente.",
+      "authorizationScope": "public-preview-only",
+      "creator": "OLEGARIO TECH",
+      "aiAssisted": true
     },
     {
       "path": "assets/images/branding/rodrigo-zani-favicon.png",
@@ -67,9 +72,12 @@
       "sha256": "431eae3a2988a7662a2ce6491b4c253c3b996977740a4ae735c37dce98d03ef0",
       "signature": "89504e470d0a1a0a0000000d",
       "id": "favicon-png",
-      "publicationApproved": false,
-      "authorizationEvidence": null,
-      "observation": "Identidade fornecida pela direção OT; homologação pelo Rodrigo e divulgação pendentes."
+      "publicationApproved": true,
+      "authorizationEvidence": "Direção OLEGARIO TECH: autorização expressa no chat de 05/12/2026 para os quatro logotipos/favicons RZ, limitada à prévia pública GitHub Pages. Homologação definitiva pelo Rodrigo pendente.",
+      "observation": "Criação própria OT com auxílio de IA, confirmada pela direção. Autorizada somente nesta prévia pública; homologação definitiva do Rodrigo pendente.",
+      "authorizationScope": "public-preview-only",
+      "creator": "OLEGARIO TECH",
+      "aiAssisted": true
     },
     {
       "path": "assets/images/branding/rodrigo-zani-logo-transparent.png",
@@ -93,9 +101,12 @@
       "transparentPixels": 467506,
       "partiallyTransparentPixels": 14422,
       "id": "logo-transparent",
-      "publicationApproved": false,
-      "authorizationEvidence": null,
-      "observation": "Identidade fornecida pela direção OT; homologação pelo Rodrigo e divulgação pendentes."
+      "publicationApproved": true,
+      "authorizationEvidence": "Direção OLEGARIO TECH: autorização expressa no chat de 05/12/2026 para os quatro logotipos/favicons RZ, limitada à prévia pública GitHub Pages. Homologação definitiva pelo Rodrigo pendente.",
+      "observation": "Criação própria OT com auxílio de IA, confirmada pela direção. Autorizada somente nesta prévia pública; homologação definitiva do Rodrigo pendente.",
+      "authorizationScope": "public-preview-only",
+      "creator": "OLEGARIO TECH",
+      "aiAssisted": true
     },
     {
       "path": "assets/images/branding/rodrigo-zani-logo.png",
@@ -107,9 +118,12 @@
       "sha256": "975b67d108c8521986303189493a616801b662d893fcd07d14a2587c3155fe6d",
       "signature": "89504e470d0a1a0a0000000d",
       "id": "logo-original",
-      "publicationApproved": false,
-      "authorizationEvidence": null,
-      "observation": "Identidade fornecida pela direção OT; homologação pelo Rodrigo e divulgação pendentes."
+      "publicationApproved": true,
+      "authorizationEvidence": "Direção OLEGARIO TECH: autorização expressa no chat de 05/12/2026 para os quatro logotipos/favicons RZ, limitada à prévia pública GitHub Pages. Homologação definitiva pelo Rodrigo pendente.",
+      "observation": "Criação própria OT com auxílio de IA, confirmada pela direção. Autorizada somente nesta prévia pública; homologação definitiva do Rodrigo pendente.",
+      "authorizationScope": "public-preview-only",
+      "creator": "OLEGARIO TECH",
+      "aiAssisted": true
     },
     {
       "path": "assets/images/social/rodrigo-zani-og-cover.jpg",
@@ -125,5 +139,6 @@
       "authorizationEvidence": null,
       "observation": "Composição promocional com auxílio de IA; não é registro documental nem comprovação de um modelo brasileiro. Homologação visual e divulgação pendentes."
     }
-  ]
+  ],
+  "authorizationUpdatedFor": "0.2.5-preview"
 }
