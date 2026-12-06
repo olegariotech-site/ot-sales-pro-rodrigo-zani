@@ -9,6 +9,7 @@ import {deliveries} from '../src/components/deliveries.js';
 import {prepareBranding} from './branding.mjs';
 import {writeSocialPreview} from './social-preview.mjs';
 import {prepareConnect} from './connect.mjs';
+import {signatureIntro} from '../src/components/signature.js';
 const reviewLocal=process.argv.includes('--review-local');
 const coreFiles=JSON.parse(await readFile('config/public-files.json','utf8'));
 const moduleHints=coreFiles.filter(p=>p.endsWith('.js')).map(p=>`<link rel="modulepreload" href="./${p}">`).join('');
@@ -27,7 +28,7 @@ for(const slot of Object.values(mediaSlots)) {
   for(const item of [...slot.asset.desktop,...slot.asset.mobile]) await access(item.src.startsWith('./assets/images/authorized/')?`.local-review/public-generated/${item.src.split('/').at(-1)}`:item.src);
  }
 }
-let html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${publication.robots}"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>${esc(profile.name)} | Utilitários &amp; Frotas</title><meta name="description" content="${esc(profile.name)}. Consultoria automotiva empresarial, utilitários e frotas."><meta name="theme-color" content="${theme.carbon}">${brand.icons}${brand.metadata}<link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>${moduleHints}<link rel="stylesheet" href="./assets/css/styles.css"><script type="module" src="./assets/js/app.js"></script></head><body data-build="${reviewLocal?'local-review':'public'}"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>${hero()}${deliveries()}${mission()}${fleet()}${garage()}${conversion()}${lower()}</body></html>`;
+let html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${publication.robots}"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>${esc(profile.name)} | Utilitários &amp; Frotas</title><meta name="description" content="${esc(profile.name)}. Consultoria automotiva empresarial, utilitários e frotas."><meta name="theme-color" content="${theme.carbon}">${brand.icons}${brand.metadata}<link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>${moduleHints}<link rel="stylesheet" href="./assets/css/styles.css"><script type="module" src="./assets/js/app.js"></script></head><body data-build="${reviewLocal?'local-review':'public'}"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>${signatureIntro()}${hero()}${deliveries()}${mission()}${fleet()}${garage()}${conversion()}${lower()}</body></html>`;
 
 await writeFile('assets/css/theme.css',`:root{${Object.entries(theme).map(([k,v])=>`--${k}:${v}`).join(';')}}\n`);
 if(!reviewLocal)await writeFile('index.html',html);

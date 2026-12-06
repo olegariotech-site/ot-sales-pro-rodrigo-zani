@@ -1,7 +1,8 @@
-import {profile,publication,steps,channels,ot} from './config.js';
+import {profile,publication,steps,channels} from './config.js';
+import {installSignature} from './signature.js';
 import {missions,missionById,contextDescription} from './data/missions.js';
 import {mediaViews,mediaCaption} from './data/media.js';
-import {authorizedChannel,authorizedManualWhatsApp,authorizedNavigation,connectChannels} from './data/contacts.js';
+import {authorizedManualWhatsApp,authorizedNavigation,connectChannels} from './data/contacts.js';
 import {catalog} from './catalog.js';
 import {technicalMarkup} from './technical.js';
 import {fleetSummary,validChoice} from './fleet.js';
@@ -9,6 +10,7 @@ import {mediaMarkup,installMediaFallback} from './media.js';
 import {copyText,download,vcard,shareText,approvedPublicUrl,approvedShareUrl,whatsappUrl} from './share.js';
 
 installMediaFallback();
+installSignature();
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const announce = text => { $('#announcement').textContent = text; };
@@ -20,7 +22,7 @@ document.addEventListener('click',event=>{
  const reviewLink=['http:','https:'].includes(target.protocol)&&target.origin===location.origin&&target.pathname.startsWith(publication.expectedBase);
  const localPage=location.protocol==='file:'&&target.protocol==='file:'&&target.pathname.slice(0,target.pathname.lastIndexOf('/'))===location.pathname.slice(0,location.pathname.lastIndexOf('/'))&&['ABRIR_DEMO.html','CAPA_E_COMPARTILHAMENTO.html'].some(name=>target.pathname.endsWith('/'+name));
  const social=Object.values(connectChannels).some(c=>c.id!=='whatsapp'&&authorizedNavigation(c)&&new URL(c.url).href===target.href);
- const whatsapp=authorizedManualWhatsApp()&&((a.id==='dialog-whatsapp'&&target.href===whatsappUrl(channels.automotive.whatsapp,$('#contact-message').value))||(a.id==='floating-whatsapp'&&target.href===new URL(channels.automotive.url).href));
+ const whatsapp=authorizedManualWhatsApp()&&((a.id==='dialog-whatsapp'&&target.href===whatsappUrl(channels.automotive.whatsapp,$('#contact-message').value))||(a.id==='floating-whatsapp'&&[new URL(channels.automotive.url).href,whatsappUrl(channels.automotive.whatsapp,automotiveMessage())].includes(target.href)));
  const otCredit=a.id==='ot-brand-credit'&&target.href==='https://olegariotech.com.br/';
  const source=catalog.some(model=>model.source===target.href);
  if(!reviewLink&&!localPage&&!(social||whatsapp||source||otCredit)){event.preventDefault();announce('Este destino não está disponível nesta prévia.');}
@@ -40,6 +42,11 @@ function updateContext() {
   $('#contact-context').textContent = text || 'Podemos começar pela sua operação.';
   all('[data-mission]').forEach(link => link.classList.toggle('is-selected', link.dataset.mission === context.missionId));
   if (!$('#fleet-result').hidden) $('#fleet-summary').value = fleetSummary(answers, context) || '';
+  updateFloatingContact();
+}
+function updateFloatingContact(){
+ const link=$('#floating-whatsapp');
+ if(link&&authorizedManualWhatsApp())link.href=whatsappUrl(channels.automotive.whatsapp,automotiveMessage());
 }
 function showStep(focus = false) {
   $('#fleet-form').hidden = false;
@@ -54,7 +61,7 @@ function showStep(focus = false) {
     const label = document.createElement('label'); label.className = 'choice';
     const input = document.createElement('input');
     Object.assign(input, {type:'radio', name:steps[step].key, id:`fleet-${step}-${i}`, value, checked:answers[steps[step].key] === value});
-    input.addEventListener('change', () => { answers[steps[step].key] = value; $('#fleet-error').textContent = ''; });
+    input.addEventListener('change', () => { answers[steps[step].key] = value; $('#fleet-error').textContent = ''; updateFloatingContact(); });
     label.append(input, document.createTextNode(value)); fieldset.append(label);
   }
   $('#fleet-step').replaceChildren(fieldset);
@@ -78,6 +85,7 @@ $('#fleet-form').addEventListener('submit', event => {
   if (!summary) return;
   $('#fleet-form').hidden = true; $('#fleet-result').hidden = false;
   $('#fleet-summary').value = summary; $('#result-title').focus();
+  updateFloatingContact();
   announce('Resumo gerado. Nada foi enviado.');
 });
 $('#fleet-back').addEventListener('click', () => { step = Math.max(0,step-1); showStep(true); });
@@ -129,15 +137,11 @@ $('#model-diagnostic').addEventListener('click',()=>{context={...context,modelId
 
 function openDialog(dialog) { lastFocus=document.activeElement;dialog.showModal(); }
 for (const dialog of all('dialog')) dialog.addEventListener('close',()=>{if(lastFocus instanceof HTMLElement)lastFocus.focus();});
-function contact(message,isOT=false) {
-  $('#dialog-title').textContent=isOT?'Seu próximo OT SALES PRO':`Conversa com ${profile.name}`;
-  $('#dialog-description').textContent=isOT?
-    'Conheça as soluções digitais da OLEGARIO TECH para profissionais de vendas.':
-    'Seu resumo está pronto. Revise o texto antes de abrir o WhatsApp; o envio ao Rodrigo depende de você.';
+function contact(message) {
+  $('#dialog-title').textContent=`Conversa com ${profile.name}`;
+  $('#dialog-description').textContent='Seu resumo está pronto. Revise o texto antes de abrir o WhatsApp; o envio ao Rodrigo depende de você.';
   $('#contact-message').value=message;
-  const key=isOT?'ot':'automotive';
-  const allowed=isOT?authorizedChannel(key)&&ot.approved:authorizedManualWhatsApp();
-  const url=allowed?whatsappUrl(channels[key].whatsapp,message):null;
+  const url=authorizedManualWhatsApp()?whatsappUrl(channels.automotive.whatsapp,message):null;
   $('#dialog-whatsapp').hidden=!url;$('#dialog-whatsapp').removeAttribute('href');
   if(url)$('#dialog-whatsapp').href=url;
   $('#contact-gate').textContent=url?'Abrir o WhatsApp envia este texto para a plataforma externa. Você decide se o envia ao destinatário.':'Você pode copiar este resumo. Nenhuma mensagem é enviada automaticamente.';
@@ -151,7 +155,6 @@ $('#direct-contact').addEventListener('click',()=>contact(automotiveMessage()));
 for(const button of all('[data-connect-whatsapp]'))button.addEventListener('click',()=>contact(automotiveMessage()));
 $('#fleet-contact').addEventListener('click',()=>{const summary=fleetSummary(answers,context);if(summary)contact(summary);});
 $('#model-contact').addEventListener('click',()=>contact(automotiveMessage({modelId:selected.id})));
-$('#ot-contact').addEventListener('click',()=>contact(ot.message,true));
 $('#dialog-close').addEventListener('click',()=>$('#contact-dialog').close());
 $('#dialog-copy').addEventListener('click',async()=>{
   const ok=await copyText($('#contact-message').value,$('#contact-message'));
