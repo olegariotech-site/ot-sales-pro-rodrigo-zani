@@ -41,8 +41,8 @@ export async function photography({reviewLocal=false}={}){
    if(!reviewLocal)for(const v of [...desktop,...mobile])publicFiles.add(v.src.slice(2));
   }
  }
- for(const key of ['master-pro.exterior','master-pro.gallery','master-pro.interior'])mediaSlots[key].reviewNote='Vista em atualização';
- for(const key of ['master-minibus.interior','master-vitre.interior'])mediaSlots[key].reviewNote='Vista em atualização';
+
+
  if(!reviewLocal)for(const view of inventory.referenceViews||[]){const slot=mediaSlots[view.slot];if(slot&&!slot.asset&&mediaSlots[view.reference]?.asset){slot.referenceKey=view.reference;slot.reviewNote=view.note;}}
  const browserModule=`\n// Generated from validated source records; no URL/storage activation switch.\nmediaPolicy.localReview=${reviewLocal};\nObject.assign(mediaSlots,${JSON.stringify(mediaSlots)});\n`;
  return {publicFiles,browserModule,inventory};

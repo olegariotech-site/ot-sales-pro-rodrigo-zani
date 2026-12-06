@@ -1,5 +1,5 @@
 {
-  "version": "0.2.8",
+  "version": "0.2.9",
   "baseHead": "ae6e156bc851ec83990614f0845bfe534daaed06",
   "reviewScope": "authorized-public-preview-and-controlled-local",
   "assets": [
@@ -454,15 +454,17 @@
       "sha256": "f756e8c21aae1d5942548ed76c2e771629bd54e041d338a66d92506aafbc9324",
       "status": "remapped",
       "slots": [
-        "master-furgao.gallery"
+        "master-furgao.gallery",
+        "master-vitre.interior",
+        "master-minibus.interior"
       ],
-      "observation": "Arquivo nomeado exterior mostra cabine e painel. Usado na vista Galeria, nunca como exterior.",
+      "observation": "Fotografia da cabine dianteira da família Master, exibida também nas páginas oficiais brasileiras Vitré e Minibus. Não mostra salão de passageiros nem compartimento traseiro.",
       "publicationApproved": false,
       "authorizationEvidence": null,
       "alt": "Cabine da Master com volante, painel e bancos vistos pela lateral.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente. Correspondência visual com as galerias brasileiras Vitré e Minibus confirmada em 06/12/2026.",
       "previewRelease": {
         "scope": "public-preview-only",
         "kind": "manufacturer-reference",
@@ -471,8 +473,13 @@
         "height": 1440,
         "bytes": 385430,
         "sha256": "f756e8c21aae1d5942548ed76c2e771629bd54e041d338a66d92506aafbc9324",
-        "caption": "Imagem de referência do acervo fornecido."
-      }
+        "caption": "Cabine dianteira ilustrativa da linha Master, presente nas galerias oficiais; equipamentos podem variar."
+      },
+      "sourceImage": "https://cdn.group.renault.com/ren/br/renault-new-cars/product-plans/2025/master/RMA000325_ajuste_master.jpg.ximg.small.webp/eca1a279a6.webp",
+      "sourcePages": [
+        "https://www.renault.com.br/veiculos-utilitarios/master-vitre/design-e-equipamentos.html",
+        "https://www.renault.com.br/veiculos-utilitarios/master-minibus.html"
+      ]
     },
     {
       "path": "assets/images/garage/master-furgao-gallery.webp",
@@ -598,13 +605,29 @@
       "bytes": 154434,
       "format": "WEBP",
       "sha256": "665afe187235be85619a87b3991426533145974e6d19d34b1e208a51f397d821",
-      "status": "blocked",
-      "slots": [],
-      "observation": "Furgão Master em cenário empresarial, placa estrangeira. Não comprova a versão Pro brasileira.",
+      "status": "conditional",
+      "slots": [
+        "master-pro.exterior"
+      ],
+      "observation": "Foto ilustrativa publicada na galeria oficial brasileira da Master Pro.",
       "publicationApproved": false,
       "authorizationEvidence": null,
-      "alt": "Furgão Master branco em ambiente de carga; versão exata a confirmar.",
-      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+      "alt": "Furgão Master branco em cenário de trabalho.",
+      "source": "Renault Brasil — galeria oficial; correspondência visual confirmada.",
+      "sourcePage": "https://www.renault.com.br/veiculos-utilitarios/master-pro.html",
+      "sourceImage": "https://cdn.group.renault.com/ren/br/renault-new-cars/product-plans/2022/janeiro/master-pack/6.jpg.ximg.small.webp/82f5cc462d.webp",
+      "directionPreviewApproved": true,
+      "directionApprovalEvidence": "Direção OT autorizou o acervo de referência Renault na prévia. Em 06/12/2026 foi confirmada visualmente a correspondência da fotografia existente com imagem publicada na página oficial brasileira da Master Pro. A galeria da Renault informa que imagens são ilustrativas e equipamentos/versões podem variar; licença independente não verificada.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-pro-exterior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 154434,
+        "sha256": "665afe187235be85619a87b3991426533145974e6d19d34b1e208a51f397d821",
+        "caption": "Foto ilustrativa publicada na galeria oficial brasileira da Master Pro."
+      }
     },
     {
       "path": "assets/images/garage/master-pro-gallery.webp",
@@ -613,13 +636,29 @@
       "bytes": 111328,
       "format": "WEBP",
       "sha256": "06074c85088760381db06787b5075820819f589cff9a1af162dd26b80edea25c",
-      "status": "blocked",
-      "slots": [],
-      "observation": "Detalhe de farol e frente Master. Versão e equipamento Pro não demonstrados.",
+      "status": "conditional",
+      "slots": [
+        "master-pro.gallery"
+      ],
+      "observation": "Detalhe de design publicado na galeria oficial brasileira da Master Pro.",
       "publicationApproved": false,
       "authorizationEvidence": null,
-      "alt": "Detalhe de farol e grade dianteira de uma Master.",
-      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+      "alt": "Detalhe da grade e do farol dianteiro da Master.",
+      "source": "Renault Brasil — galeria oficial; correspondência visual confirmada.",
+      "sourcePage": "https://www.renault.com.br/veiculos-utilitarios/master-pro.html",
+      "sourceImage": "https://cdn.group.renault.com/ren/br/renault-new-cars/product-plans/2022/janeiro/master-pack/7.jpg.ximg.small.webp/b1cc5c4574.webp",
+      "directionPreviewApproved": true,
+      "directionApprovalEvidence": "Direção OT autorizou o acervo de referência Renault na prévia. Em 06/12/2026 foi confirmada visualmente a correspondência da fotografia existente com imagem publicada na página oficial brasileira da Master Pro. A galeria da Renault informa que imagens são ilustrativas e equipamentos/versões podem variar; licença independente não verificada.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-pro-gallery.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 111328,
+        "sha256": "06074c85088760381db06787b5075820819f589cff9a1af162dd26b80edea25c",
+        "caption": "Detalhe de design publicado na galeria oficial brasileira da Master Pro."
+      }
     },
     {
       "path": "assets/images/garage/master-pro-interior.webp",
@@ -628,13 +667,29 @@
       "bytes": 262796,
       "format": "WEBP",
       "sha256": "86e15596fcf177204ad7f9f5237b125aafe8564053228c3a1db354ffa1ce5802",
-      "status": "blocked",
-      "slots": [],
-      "observation": "Multimídia de cabine Master. Equipamento específico da Pro não comprovado.",
+      "status": "conditional",
+      "slots": [
+        "master-pro.interior"
+      ],
+      "observation": "Cabine ilustrativa apresentada no catálogo brasileiro da Master Pro; equipamentos variam por versão.",
       "publicationApproved": false,
       "authorizationEvidence": null,
-      "alt": "Detalhe de multimídia e comandos da cabine de uma Master.",
-      "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP."
+      "alt": "Central multimídia e comandos da cabine da Master.",
+      "source": "Renault Brasil — galeria oficial; correspondência visual confirmada.",
+      "sourcePage": "https://www.renault.com.br/veiculos-utilitarios/master-pro/design-e-equipamentos.html",
+      "sourceImage": "https://cdn.group.renault.com/ren/br/renault-new-cars/product-plans/2025/master/painel-master.jpg.ximg.small.webp/a6dd22e29f.webp",
+      "directionPreviewApproved": true,
+      "directionApprovalEvidence": "Direção OT autorizou o acervo de referência Renault na prévia. Em 06/12/2026 foi confirmada visualmente a correspondência da fotografia existente com imagem publicada na página oficial brasileira da Master Pro. A galeria da Renault informa que imagens são ilustrativas e equipamentos/versões podem variar; licença independente não verificada.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-pro-interior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 262796,
+        "sha256": "86e15596fcf177204ad7f9f5237b125aafe8564053228c3a1db354ffa1ce5802",
+        "caption": "Cabine ilustrativa apresentada no catálogo brasileiro da Master Pro; equipamentos variam por versão."
+      }
     },
     {
       "path": "assets/images/garage/master-vitre-exterior.webp",
@@ -789,41 +844,17 @@
   "releasePreparation": {
     "status": "direction-approved-preview",
     "scope": "public-preview-only",
-    "manufacturerAssets": 18,
+    "manufacturerAssets": 21,
     "privacyDerivatives": 1,
     "formalRenaultAuthorizationVerified": false,
     "thirdPartyConsentVerified": false,
     "originalApprovalFlagsPreserved": true,
-    "excluded": "Five incorrect/unconfirmed views and one unused alternate; original of delivery 02 and four face-masked versions excluded from public build.",
+    "excluded": "Two incorrect interior images excluded (Minibus and Vitré); one unused alternative. Cabine dianteira oficial usada nas duas vistas internas; fotos do salão e do compartimento traseiro ainda não disponíveis no acervo.",
     "directionEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
     "deliveryFacesAuthorizedByDirection": 4,
-    "deliveryConsentEvidence": "Direção OLEGARIO TECH, 06/12/2026: declara que Rodrigo Zani e seus clientes antigos autorizaram a divulgação dos registros de entrega com rostos visíveis; autoriza expressamente a atualização pública da prévia. Declaração recebida da direção, consentimentos individuais e direitos do fotógrafo não verificados independentemente."
+    "deliveryConsentEvidence": "Direção OLEGARIO TECH, 06/12/2026: declara que Rodrigo Zani e seus clientes antigos autorizaram a divulgação dos registros de entrega com rostos visíveis; autoriza expressamente a atualização pública da prévia. Declaração recebida da direção, consentimentos individuais e direitos do fotógrafo não verificados independentemente.",
+    "garageSlots": 21,
+    "sourceVerification": "Correspondência visual com páginas oficiais Renault Brasil confirmada. Não constitui autorização de licença independente."
   },
-  "referenceViews": [
-    {
-      "slot": "master-pro.exterior",
-      "reference": "master-furgao.exterior",
-      "note": "Referência da família Master — não representa a versão Pro."
-    },
-    {
-      "slot": "master-pro.gallery",
-      "reference": "master-furgao.gallery",
-      "note": "Referência da família Master — não representa a versão Pro."
-    },
-    {
-      "slot": "master-pro.interior",
-      "reference": "master-furgao.gallery",
-      "note": "Referência da família Master — interior específico da Pro a confirmar."
-    },
-    {
-      "slot": "master-minibus.interior",
-      "reference": "master-minibus.exterior",
-      "note": "Interior ainda não disponível; exibindo a vista exterior do Minibus."
-    },
-    {
-      "slot": "master-vitre.interior",
-      "reference": "master-vitre.exterior",
-      "note": "Interior ainda não disponível; exibindo a vista exterior da Vitré."
-    }
-  ]
+  "referenceViews": []
 }
