@@ -1,5 +1,5 @@
 {
-  "version": "0.2.7",
+  "version": "0.2.8",
   "baseHead": "ae6e156bc851ec83990614f0845bfe534daaed06",
   "reviewScope": "authorized-public-preview-and-controlled-local",
   "assets": [
@@ -72,23 +72,23 @@
       "slots": [
         "delivery.01"
       ],
-      "observation": "Entrega real informada pela direção. Pessoas identificáveis, consentimentos de divulgação pendentes. Sem nomes, datas, depoimentos ou resultados inferidos.",
+      "observation": "Registro real de entrega. A direção declara autorização de divulgação dos retratados; sem nomes, depoimentos ou resultados inferidos.",
       "publicationApproved": false,
       "authorizationEvidence": null,
       "alt": "Fotografia de entrega com duas pessoas diante de uma Master.",
       "source": "Material entregue pela direção OT.",
-      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento.",
+      "privacy": "Rostos visíveis conforme autorização informada; não identificada placa legível na revisão visual.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OT forneceu os registros e solicitou a publicação das imagens para apresentação ao Rodrigo. Consentimento individual dos demais retratados e licença do fotógrafo não verificados. Exibir somente cópia tratada com rostos e placa identificada protegidos, sem nomes ou depoimentos.",
+      "directionApprovalEvidence": "Direção OLEGARIO TECH, 06/12/2026: declara que Rodrigo Zani e seus clientes antigos autorizaram a divulgação dos registros de entrega com rostos visíveis; autoriza expressamente a atualização pública da prévia. Declaração recebida da direção, consentimentos individuais e direitos do fotógrafo não verificados independentemente.",
       "previewRelease": {
         "scope": "public-preview-only",
-        "kind": "privacy-derivative",
-        "path": "assets/images/preview/01-master-entrega-privacy.webp",
-        "width": 840,
-        "height": 840,
-        "bytes": 86770,
-        "sha256": "ba1a894814a0ef3214271ba999c960ce3453e738fdd81f2fab6ce9b08ab79c2e",
-        "caption": "Registro de acervo com tratamento de privacidade."
+        "kind": "delivery-authorized",
+        "path": "assets/images/preview/01-master-entrega-autorizada.webp",
+        "width": 1080,
+        "height": 1080,
+        "bytes": 161904,
+        "sha256": "b131bba442bd9f0f962d22127ef070ff0b24a3d3d25ecc7cc20ac1fedb355525",
+        "caption": "Registro real de entrega."
       }
     },
     {
@@ -102,27 +102,26 @@
       "slots": [
         "delivery.02"
       ],
-      "observation": "Entrega real informada pela direção. Pessoas identificáveis, consentimentos de divulgação pendentes. Sem nomes, datas, depoimentos ou resultados inferidos.",
+      "observation": "Registro real de entrega. A direção declara autorização de divulgação dos retratados; sem nomes, depoimentos ou resultados inferidos.",
       "publicationApproved": false,
       "authorizationEvidence": null,
       "alt": "Fotografia de entrega com duas pessoas diante de uma Master com baú.",
       "source": "Material entregue pela direção OT.",
-      "privacy": "Placa legível de veículo de terceiro na borda esquerda, pessoas identificáveis e etiqueta no para-brisa. Não confirmada ausência de dados pessoais indevidos; bloquear divulgação até saneamento e consentimentos, sem alterar o original.",
+      "privacy": "Rostos visíveis conforme autorização informada; placa de terceiro protegida na cópia derivada. Original preservado.",
       "publicationBlocks": [
-        "third-party-plate-pending-approved-treatment",
-        "people-disclosure-consent-pending"
+        "photographer-rights-not-independently-verified"
       ],
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OT forneceu os registros e solicitou a publicação das imagens para apresentação ao Rodrigo. Consentimento individual dos demais retratados e licença do fotógrafo não verificados. Exibir somente cópia tratada com rostos e placa identificada protegidos, sem nomes ou depoimentos.",
+      "directionApprovalEvidence": "Direção OLEGARIO TECH, 06/12/2026: declara que Rodrigo Zani e seus clientes antigos autorizaram a divulgação dos registros de entrega com rostos visíveis; autoriza expressamente a atualização pública da prévia. Declaração recebida da direção, consentimentos individuais e direitos do fotógrafo não verificados independentemente.",
       "previewRelease": {
         "scope": "public-preview-only",
-        "kind": "privacy-derivative",
-        "path": "assets/images/preview/02-master-bau-entrega-privacy.webp",
-        "width": 840,
-        "height": 1050,
-        "bytes": 126830,
-        "sha256": "e25f65e45ea93f727a15aa17166937d30b2973e4653f5f82c98fc50225cb4ae2",
-        "caption": "Registro de acervo com tratamento de privacidade."
+        "kind": "delivery-authorized",
+        "path": "assets/images/preview/02-master-bau-entrega-placa.webp",
+        "width": 1080,
+        "height": 1350,
+        "bytes": 176208,
+        "sha256": "5027fd1e49aa34db0b61bb79723f4f6f708043425c3193ab286e03ffb3797010",
+        "caption": "Registro real de entrega; placa protegida."
       }
     },
     {
@@ -136,23 +135,23 @@
       "slots": [
         "delivery.03"
       ],
-      "observation": "Entrega real informada pela direção. Pessoas identificáveis, consentimentos de divulgação pendentes. Sem nomes, datas, depoimentos ou resultados inferidos.",
+      "observation": "Registro real de entrega. A direção declara autorização de divulgação dos retratados; sem nomes, depoimentos ou resultados inferidos.",
       "publicationApproved": false,
       "authorizationEvidence": null,
       "alt": "Fotografia de entrega em ambiente coberto com duas pessoas e uma Master.",
       "source": "Material entregue pela direção OT.",
-      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento.",
+      "privacy": "Rostos visíveis conforme autorização informada; não identificada placa legível na revisão visual.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OT forneceu os registros e solicitou a publicação das imagens para apresentação ao Rodrigo. Consentimento individual dos demais retratados e licença do fotógrafo não verificados. Exibir somente cópia tratada com rostos e placa identificada protegidos, sem nomes ou depoimentos.",
+      "directionApprovalEvidence": "Direção OLEGARIO TECH, 06/12/2026: declara que Rodrigo Zani e seus clientes antigos autorizaram a divulgação dos registros de entrega com rostos visíveis; autoriza expressamente a atualização pública da prévia. Declaração recebida da direção, consentimentos individuais e direitos do fotógrafo não verificados independentemente.",
       "previewRelease": {
         "scope": "public-preview-only",
-        "kind": "privacy-derivative",
-        "path": "assets/images/preview/03-master-entrega-interna-privacy.webp",
-        "width": 840,
-        "height": 688,
-        "bytes": 75918,
-        "sha256": "5ee8b306036ea3d8349e38d9ac4d78c174a3952d0dc1322210ed1f1fabb42206",
-        "caption": "Registro de acervo com tratamento de privacidade."
+        "kind": "delivery-authorized",
+        "path": "assets/images/preview/03-master-entrega-interna-autorizada.webp",
+        "width": 1080,
+        "height": 885,
+        "bytes": 138320,
+        "sha256": "6aabf9d2ba386a8340d58f49f319e222316e4ec0f04824d18b9ef132fe6b7a04",
+        "caption": "Registro real de entrega."
       }
     },
     {
@@ -166,23 +165,23 @@
       "slots": [
         "delivery.04"
       ],
-      "observation": "Entrega real informada pela direção. Pessoas identificáveis, consentimentos de divulgação pendentes. Sem nomes, datas, depoimentos ou resultados inferidos.",
+      "observation": "Registro real de entrega. A direção declara autorização de divulgação dos retratados; sem nomes, depoimentos ou resultados inferidos.",
       "publicationApproved": false,
       "authorizationEvidence": null,
       "alt": "Registro histórico de entrega com duas pessoas diante de uma Master.",
       "source": "Material entregue pela direção OT.",
-      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento.",
+      "privacy": "Rostos visíveis conforme autorização informada; não identificada placa legível na revisão visual.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OT forneceu os registros e solicitou a publicação das imagens para apresentação ao Rodrigo. Consentimento individual dos demais retratados e licença do fotógrafo não verificados. Exibir somente cópia tratada com rostos e placa identificada protegidos, sem nomes ou depoimentos.",
+      "directionApprovalEvidence": "Direção OLEGARIO TECH, 06/12/2026: declara que Rodrigo Zani e seus clientes antigos autorizaram a divulgação dos registros de entrega com rostos visíveis; autoriza expressamente a atualização pública da prévia. Declaração recebida da direção, consentimentos individuais e direitos do fotógrafo não verificados independentemente.",
       "previewRelease": {
         "scope": "public-preview-only",
-        "kind": "privacy-derivative",
-        "path": "assets/images/preview/04-master-entrega-historica-privacy.webp",
-        "width": 840,
-        "height": 840,
-        "bytes": 58548,
-        "sha256": "b7a0d0e5b8d004691c586f714fb63f1658d0249254ff505d4c95bba0afae8ce2",
-        "caption": "Registro de acervo com tratamento de privacidade."
+        "kind": "delivery-authorized",
+        "path": "assets/images/preview/04-master-entrega-historica-autorizada.webp",
+        "width": 1080,
+        "height": 1080,
+        "bytes": 121418,
+        "sha256": "46e68acf5b0e267a9a6344d287cb8e8350fa5cd662d511a4f8009df1cff2e15e",
+        "caption": "Registro real de entrega."
       }
     },
     {
@@ -791,12 +790,14 @@
     "status": "direction-approved-preview",
     "scope": "public-preview-only",
     "manufacturerAssets": 18,
-    "privacyDerivatives": 4,
+    "privacyDerivatives": 1,
     "formalRenaultAuthorizationVerified": false,
     "thirdPartyConsentVerified": false,
     "originalApprovalFlagsPreserved": true,
-    "excluded": "Five incorrect/unconfirmed views and one unused alternate; raw delivery records excluded from public build.",
-    "directionEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente."
+    "excluded": "Five incorrect/unconfirmed views and one unused alternate; original of delivery 02 and four face-masked versions excluded from public build.",
+    "directionEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+    "deliveryFacesAuthorizedByDirection": 4,
+    "deliveryConsentEvidence": "Direção OLEGARIO TECH, 06/12/2026: declara que Rodrigo Zani e seus clientes antigos autorizaram a divulgação dos registros de entrega com rostos visíveis; autoriza expressamente a atualização pública da prévia. Declaração recebida da direção, consentimentos individuais e direitos do fotógrafo não verificados independentemente."
   },
   "referenceViews": [
     {

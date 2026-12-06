@@ -7,7 +7,7 @@ const directionRelease=a=>{
  const p=a?.previewRelease;
  if(!a?.directionPreviewApproved||!a.directionApprovalEvidence||p?.scope!=='public-preview-only'||a.status==='blocked')return false;
  if(p.kind==='manufacturer-reference')return a.status!=='delivery'&&p.path===a.path&&p.sha256===a.sha256;
- return p.kind==='privacy-derivative'&&a.status==='delivery'&&/^assets\/images\/preview\/[0-9a-z-]+-privacy\.webp$/.test(p.path)&&p.path!==a.path;
+ return p.kind==='delivery-authorized'&&a.status==='delivery'&&/^assets\/images\/preview\/[0-9a-z-]+-(autorizada|placa)\.webp$/.test(p.path)&&p.path!==a.path&&(a.slots.includes('delivery.02')?p.path.endsWith('-placa.webp'):p.sha256===a.sha256);
 };
 export const photographApproved=a=>Boolean(publication.demo&&publication.previewUrlApproved&&a?.status!=='blocked'&&((a?.publicationApproved&&a.authorizationEvidence&&a.authorizationScope==='public-preview-only'&&!a.publicationBlocks?.length)||directionRelease(a)));
 export async function photography({reviewLocal=false}={}){
@@ -29,7 +29,7 @@ export async function photography({reviewLocal=false}={}){
     if(bytes.length!==release.bytes||createHash('sha256').update(bytes).digest('hex')!==release.sha256)throw Error('Preview asset changed: '+release.path);
     width=release.width;height=release.height;sourceNote=release.caption;
     desktop=[{src:'./'+release.path,width,height,bytes:bytes.length}];
-    if(release.kind==='privacy-derivative')alt+=' Rostos e placa identificada protegidos conforme o registro.';
+    if(release.kind==='delivery-authorized'&&key==='delivery.02')alt+=' Placa de terceiro protegida.';
    }else desktop=variants[item.path];
    let mobile=desktop?.filter(v=>v.width<=960)||[];
    if(release)mobile=desktop;

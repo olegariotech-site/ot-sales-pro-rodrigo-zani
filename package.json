@@ -1,12 +1,12 @@
 {
   "name": "ot-sales-pro-rodrigo-zani",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
-    "test": "node tests/v027.mjs",
+    "test": "node tests/v028.mjs",
     "measure": "node scripts/measure-v02.mjs",
     "build:review": "node scripts/build.mjs --review-local",
     "review": "node scripts/serve.mjs --review-local",
@@ -16,7 +16,7 @@
     "test:branding": "node tests/v023.mjs",
     "package:demo": "node scripts/package-demo.mjs",
     "test:connect": "node tests/v024.mjs",
-    "test:release": "node tests/v027.mjs",
+    "test:release": "node tests/v028.mjs",
     "measure:release": "node scripts/measure-release.mjs",
     "test:legacy:v02": "node tests/v02.mjs"
   },
