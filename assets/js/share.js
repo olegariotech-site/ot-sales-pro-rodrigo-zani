@@ -3,10 +3,10 @@ import {authorizedChannel} from './data/contacts.js';
 export function approvedUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
 export const approvedPublicUrl=()=>publication.publicUrlApproved&&!publication.demo?approvedUrl(publication.publicUrl):null;
 export const approvedShareUrl=()=>publication.demo?(publication.previewUrlApproved?approvedUrl(publication.previewUrl):null):approvedPublicUrl();
-export function shareText(){return `${profile.name} — ${profile.specialty}. Perfil demonstrativo OT SALES PRO. Informações em confirmação.${approvedShareUrl()?`\nPrévia demonstrativa: ${approvedShareUrl()}`:''}`;}
+export function shareText(){return `${profile.name} — ${profile.specialty}. Consultoria em utilitários e frotas.${approvedShareUrl()?`\nConheça meu perfil: ${approvedShareUrl()}`:''}`;}
 export function vcard(){
  const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
- const lines=['BEGIN:VCARD','VERSION:3.0',`N:;${esc(profile.name)};;;`,`FN:${esc(profile.name)}`,`TITLE:${esc(profile.specialty)}`,'NOTE:Perfil profissional de Rodrigo Zani. Prévia de homologação OT SALES PRO.'];
+ const lines=['BEGIN:VCARD','VERSION:3.0',`N:;${esc(profile.name)};;;`,`FN:${esc(profile.name)}`,`TITLE:${esc(profile.specialty)}`,'NOTE:Consultoria em utilitários e frotas.'];
  if(authorizedChannel('automotive')) lines.push(`TEL;TYPE=CELL:+${channels.automotive.whatsapp}`);
  const url=approvedShareUrl();if(url)lines.push(`URL:${url}`);
  lines.push('END:VCARD');
