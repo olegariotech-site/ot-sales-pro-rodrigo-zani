@@ -158,8 +158,8 @@ function automotiveMessage(extra={}) {
 }
 $('#direct-contact').addEventListener('click',()=>contact(automotiveMessage()));
 $('#header-contact').addEventListener('click',event=>{event.preventDefault();contact(automotiveMessage());});
-$('#mobile-header-contact').addEventListener('click',event=>{event.preventDefault();contact(automotiveMessage());});
-$('#hero-contact').addEventListener('click',()=>contact(automotiveMessage()));
+$('#mobile-header-contact').addEventListener('click',event=>{event.preventDefault();const menu=$('.mobile-menu');menu.open=false;menu.querySelector('summary').focus();contact(automotiveMessage());});
+$('#hero-contact').addEventListener('click',event=>{event.preventDefault();contact(automotiveMessage());});
 $('#fleet-quick-contact').addEventListener('click',()=>contact(automotiveMessage()));
 for(const button of all('[data-connect-whatsapp]'))button.addEventListener('click',()=>contact(automotiveMessage()));
 $('#fleet-contact').addEventListener('click',()=>{const summary=fleetSummary(answers,context);if(summary)contact(summary);});
