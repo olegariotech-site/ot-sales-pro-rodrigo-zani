@@ -43,3 +43,9 @@ body{font-size:16px;line-height:1.6}.wrap{width:min(1440px,calc(100% - 64px))}.s
 
 /* V0.2.7 — distinct labels for reference views. */
 .media-reference-note{font-size:12px;line-height:1.5;margin:8px 0 0;color:inherit}.garage-media .is-reference .media-frame{border:1px solid #9da1a8}.delivery-note{font-size:12px;line-height:1.5}
+
+/* V0.3.0 — professional-first presentation, no internal edition strip. */
+.site-header{height:92px;border-bottom:1px solid #50545c}.site-header .brand-mark{width:160px}.hero{padding-block:32px 64px}.professional-signature{gap:24px;margin-bottom:28px}.hero-portrait{position:static;width:184px;flex:0 0 184px;max-width:45%}.hero-portrait .media-frame{border:0;aspect-ratio:3/4}.hero-portrait img{object-fit:cover;object-position:50% 25%}.identity{min-width:0}.identity strong{font-size:clamp(24px,2.6vw,34px);line-height:1.15;overflow-wrap:normal}.hero-copy .hero-subtitle{margin-bottom:24px}.ot-conversion{padding-block:24px}.footer-bottom{padding-block:16px}
+@media(max-width:1100px){.hero-portrait{width:152px;flex-basis:152px}.professional-signature{gap:16px}.identity strong{font-size:26px}}
+@media(max-width:760px){.site-header{height:76px}.site-header .brand-mark{width:124px}.mobile-menu nav{top:75px}.hero{padding-block:24px 40px;gap:24px}.professional-signature{gap:16px;margin-bottom:24px;align-items:center}.hero-portrait{width:44%;flex:0 0 44%;max-width:168px}.identity{font-size:13px;line-height:1.5;gap:6px}.identity strong{font-size:clamp(21px,6.2vw,27px)}.hero h1{margin-bottom:14px}.hero-copy .hero-subtitle{margin-bottom:20px}.hero-art .media-frame{aspect-ratio:8/5}.hero-art .has-image img{object-fit:contain;transform:none}.ot-conversion{gap:16px;padding-block:24px}}
+@media(max-width:350px){.professional-signature{gap:12px}.identity{font-size:12px}.identity strong{font-size:21px}}
