@@ -1,4 +1,5 @@
-// Historical professional facts supplied by the project owner; final profile approval pending.
+// Experience indicators confirmed by the direction in the V0.3 mission (06/12/2026).
+// Other profile facts retain their independent final-approval state.
 export const profile = {
   name: 'Rodrigo Zani', initials: 'RZ', firstName: 'Rodrigo',
   role: 'Consultor Comercial Renault', company: 'Grupo Sinal',

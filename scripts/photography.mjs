@@ -16,6 +16,11 @@ export async function photography({reviewLocal=false}={}){
  mediaPolicy.localReview=reviewLocal;
  for(const slot of Object.values(mediaSlots)){slot.asset=null;delete slot.reviewNote;}
  const selected=reviewLocal?inventory.assets:inventory.assets.filter(photographApproved);
+ let heroVariants;
+ if(!reviewLocal&&selected.some(a=>a.path==='assets/images/hero/renault-master-hero.webp'&&directionRelease(a))){
+  execFileSync('python3',['scripts/prepare-hero.py'],{stdio:'inherit'});
+  heroVariants=JSON.parse(await readFile('.local-review/hero-variants.json','utf8'));
+ }
  const publicFiles=new Set();
  if(selected.length){
   execFileSync('python3',['scripts/prepare-media.py',...(reviewLocal?[]:['--public-authorized'])],{stdio:'inherit'});
@@ -28,11 +33,11 @@ export async function photography({reviewLocal=false}={}){
     const bytes=await readFile(release.path);
     if(bytes.length!==release.bytes||createHash('sha256').update(bytes).digest('hex')!==release.sha256)throw Error('Preview asset changed: '+release.path);
     width=release.width;height=release.height;sourceNote=release.caption;
-    desktop=[{src:'./'+release.path,width,height,bytes:bytes.length}];
+    desktop=heroVariants&&release.path==='assets/images/hero/renault-master-hero.webp'?heroVariants:[{src:'./'+release.path,width,height,bytes:bytes.length}];
     if(release.kind==='delivery-authorized'&&key==='delivery.02')alt+=' Placa de terceiro protegida.';
    }else desktop=variants[item.path];
    let mobile=desktop?.filter(v=>v.width<=960)||[];
-   if(release)mobile=desktop;
+   if(release&&!heroVariants?.includes(desktop[0]))mobile=desktop;
    const mobilePortrait=inventory.assets.find(a=>a.path==='assets/images/profile/rodrigo-zani-portrait-mobile.webp');
    if(key==='portrait'&&(reviewLocal||photographApproved(mobilePortrait)))mobile=variants[mobilePortrait.path];
    if(!desktop?.length||!mobile?.length)throw Error(`Missing authorized derivatives: ${key}`);

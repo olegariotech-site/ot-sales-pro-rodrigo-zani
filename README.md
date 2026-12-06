@@ -1,55 +1,45 @@
-# OT SALES PRO - Signature Fleet
+# OT SALES PRO — Signature Fleet | Rodrigo Zani
 
-**V0.2.6 - Complete Customer Experience - Rodrigo Zani.** Evolução incremental da identidade/arquitetura aprovada, sem V0.3.
+**V0.3.0 — Cinematic Signature Experience.** Evolução incremental da V0.2.11, preparada para revisão em PR draft. Sem merge ou publicação nesta missão.
 
-Prévia: https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/
+Base fonte: `5f56128b73e801cc6498e74841531e1923c46266`. Base publicada/rollback: `8f475c761f7efe760803ce7d1cbb2d4b21985532`. A URL estável continua https://olegariotech-site.github.io/ot-sales-pro-rodrigo-zani/ até autorização específica de publicação.
 
-Rollback fonte: `653c02a92fbdcc8c8941d4db745c76667ca144b5`. Rollback publicado: `8bb564d0f7d2f9c81f20795f8728aecc406c6484`. Preservar ambos como ancestrais, sem reescrever histórico.
+## Alterações desta versão
 
-## Experiência do cliente
+- Contadores 0→25+, 0→8 e 0→4 acionados quando a seção fica visível, uma vez por sessão da aba. Valores finais estáticos para leitores de tela, sem JavaScript e com movimento reduzido.
+- Legendas da fotografia Hero reorganizadas no mobile em duas linhas alinhadas à largura do quadro. Composição desktop preservada.
+- WhatsApp flutuante global com símbolo local já utilizado, alvo de 56px e safe areas; texto contextual acompanha o diagnóstico, com clique manual e sem envio automático. Sem JavaScript permanece o endereço direto autorizado.
+- Oferta comercial OT removida da página do Rodrigo. Logotipo institucional, crédito de desenvolvimento e privacidade mantidos; configuração histórica do canal OT não é ativada.
+- Abertura RZ de 1,6s com luz e quatro partículas CSS, pular por botão/Escape e retorno ao conteúdo. Sem vídeo, canvas, nova biblioteca ou requisição externa. Bypass em movimento reduzido, dispositivos limitados e links diretos de seção.
 
-RZ Performance, favicons e os dois retratos autorizados pela direção, com consentimento do Rodrigo. Imagens originais preservadas; retratos com auxílio de IA registrados no inventário como não documentais. Links LinkedIn/Instagram/Facebook funcionais em nova aba, com rel=noopener/noreferrer e rótulos acessíveis. Navegação de perfil tem aprovação própria e não exige ativação comercial. Threads continua pendente e não é publicado.
+`assets/js/signature.js` usa somente duas marcações de sessão (abertura e contadores), sem dados pessoais ou respostas. Sem armazenamento disponível, a experiência continua funcional, mas pode repetir ao recarregar. O diagnóstico permanece apenas em memória. A política de privacidade informa essas marcações funcionais.
 
-WhatsApp contextual por ação do visitante: primeiro revisar o resumo, depois abrir o link externo. O envio final é uma ação do usuário no WhatsApp. Número autorizado incluído no vCard. Nenhuma transmissão automática, rastreador, SDK, embed ou backend. Funil OT mantém configuração e mensagem independentes, sem liberar seu canal pendente.
+## Arquitetura preservada
 
-Estados administrativos saíram da apresentação do cliente; ficam em configurações/inventários e relação privada. Não renderizar quatro cartões vazios de entregas. Fotos liberadas entram por lista validada; indisponíveis usam aviso breve. Cinco vistas por correspondência insuficiente continuam reservadas. Diagnóstico, filtros, sete modelos e ficha técnica dinâmica preservados, sem especificações inventadas.
+Dados profissionais/contato/publicação em `assets/js/data/`; catálogo e ficha técnica dinâmica; motor de qualificação; componentes em `src/components/`; pipeline com lista explícita em `config/public-files.json`. HTML/CSS/ESM, Manrope local, sem backend ou dependências novas. O módulo de abertura tem fallback estático e não desbloqueia mídias.
 
-## Autorizações e limites
+Preservados a fotografia principal, retratos, quatro entregas, as 21 associações do Garage, aplicações, capa e OG existentes na base. Os dois originais de interiores incorretos continuam excluídos; as associações oficiais substitutas seguem o inventário anterior. Nenhuma autorização de imagem foi ampliada nesta missão. As declarações e ressalvas de licenciamento em `config/photography.json` e `config/branding-social.json` permanecem intactas; a declaração da direção não é reclassificada como licença formal da Renault.
 
-- Autorizados: quatro arquivos RZ e dois retratos, segundo declarações da direção no chat de05/12/2026; quatro canais do Rodrigo por navegação/contato manual.
-- Renault:24 originais de fonte oficial declarada. A direção relatou prática de mercado e experiência de8,5 anos; isso foi registrado sem equivaler a licença da montadora. Os termos públicos remetidos pelo banco de materiais exigem acordo prévio. Nenhuma licença específica para este site pessoal foi demonstrada; manter esses arquivos somente na revisão local.
-- Entregas: consentimento do Rodrigo confirmado; direitos fotográficos e consentimentos das outras pessoas permanecem pendentes. A placa02 foi protegida em cópia privada derivada, sem mudar o original ou os demais elementos da cena.
-- Capa: criação OT com IA declarada; OG/Twitter públicos continuam condicionados à liberação dos elementos restantes. Contrato estático preparado para HTTPS absoluto da prévia, sem fingir homologação em redes.
+Facebook, Instagram e LinkedIn continuam em nova aba com `noopener noreferrer`. WhatsApp e vCard usam o telefone aprovado. Threads segue pendente. Share copia a URL pública configurada; não publica arquivos. A assinatura institucional OT tem destino próprio, sem oferta de aquisição ou mensagem ao seu canal.
 
-`config/photography.json` controla direitos e mapeamento; `config/branding-social.json`, branding/capa; `assets/js/data/contacts.js`, divulgação, navegação e contato. O build deriva somente arquivos autorizados, sem mecanismo por URL/storage para desbloquear fotos. Domínio definitivo fica apenas na configuração privada. URL da prévia é separada e aprovada; QR definitivo pendente.
+## Executar e homologar
 
-Fontes consultadas para o escopo Renault: https://contato.renault.com.br/concessionarias/material-produtos ; https://www.renault.com.br/politica-de-privacidade/informacoes-legais.html ; https://media.renault.com/legal-information/?lang=eng . Não confundir orientação visual de rede com concessão comprovada de direitos ao consultor/agência neste site.
-
-## Executar e testar
-
-Node22.19+ (ambienteNode24), Python3/Pillow somente para variantes. Manrope local/OFL, HTML/CSS/ESM, sem dependências novas de runtime.
+Node 22.19+ e Python 3/Pillow para gerar variantes (ambiente de validação: Node24 e Chromium158/Linux).
 
 ```sh
 npm ci
-npm run build:review
 npm run build
 npm test
-npm run package:demo
+npm run measure:release
 npm start
 ```
 
-Abra http://127.0.0.1:4173/ot-sales-pro-rodrigo-zani/ . A revisão completa exige a configuração ignorada `.local-review/connect-candidates.json`. O pacote offline fica em `.local-review/demo-v026/`; extrair e abrir ABRIR_DEMO.html no Edge/Chrome atualizado, sem instalar ferramentas, servidor ou internet. O pacote completo é privado. Fotografias/diagnóstico funcionam offline; os links profissionais já autorizados também funcionam por clique quando há internet, com a mesma revisão manual de mensagem. Nenhum destino externo abre automaticamente. Confirme seu funcionamento no notebook antes da reunião.
+Abra http://127.0.0.1:4173/ot-sales-pro-rodrigo-zani/ . Teste a primeira visita em aba nova; recarregue na mesma aba para conferir a ausência de repetição. Feche a aba para encerrar a sessão. Para inspecionar efeitos e acessibilidade isoladamente: `npm run test:signature`.
 
-A cópia privada da entrega02 fica em `.local-review/privacy/`, fora do Git. O original é incorporado intacto numa composição SVG com uma máscara opaca sobre a placa; uma cópia rasterizada usa o mesmo enquadramento/tamanho. Comparação com a referência renderizada confirma alteração apenas na área da máscara. A tentativa generativa foi rejeitada por alterar outros detalhes. Apenas a cópia achatada deve acompanhar a revisão; não publicar o SVG que incorpora o original.
+Os testes de saída cancelam a navegação antes de abrir perfis, aplicativos ou conversas. Nenhuma mensagem real é enviada. A suíte valida o build candidato, incluindo fotografias, em larguras de 320 a1440px e movimento normal/reduzido. Evidências e relatórios novos ficam fora do Git em `../v030-evidence/`; resultados de versões anteriores permanecem históricos. O Edge conectado não acessou o loopback do ambiente (`net::ERR_CONNECTION_REFUSED`); os testes locais usam Playwright, autorizado pelo escopo da missão. Não substitui conferência física em Windows/Android/iOS.
 
-Os testes cancelam cliques de saída depois de verificar a política, antes da navegação nativa. Não iniciar perfis externos, apps ou mensagens reais. `test:legacy:v02` e arquivos de versões anteriores ficam preservados para os respectivos commits; suas asserções antigas de bloqueio não representam as autorizações novas.
+## Publicação e governança
 
-## Performance e publicação
+Somente após revisão independente e autorização específica de merge/publicação. Não alterar domínio, DNS, Pages, Analytics ou pixels. Manter `noindex,nofollow`, que não controla acesso. O build não copia o repositório, configurações privadas ou evidências. Os 35 originais e as cópias existentes são preservados por hash; sua exposição histórica no repositório público e a regularização de direitos seguem as ressalvas da base.
 
-CSS centralizado continua na origem; o build reúne tema e estilos em uma resposta e antecipa os14 módulos ESM usados imediatamente pela interface. Variantes responsivas, dimensões, lazy loading, prioridades e movimento reduzido preservados. Não simplificar as fotografias para obter nota.
-
-Investigação da nota93 V0.2.5: no trajeto de teste houve4,6s até concluir o documento contra188ms no servidor, e SI7,57s. Medição independente PSI Mobile da mesma publicação:100/100/100, LCP/SI0,9s, CLS0. São ambientes diferentes; a medição final V0.2.6 deve ser reportada separadamente. Não tratar o número antigo como resultado da nova versão.
-
-Publicar somente o tree do build validado em gh-pages, nunca o repositório ou a revisão local. A lista explícita central em `config/public-files.json` e os arquivos individuais aprovados formam o pacote. Comparar todos os recursos servidos por SHA-256 após o deploy. Nenhum workflow novo, serviço pago, domínio ou DNS.
-
-Manter noindex,nofollow, que não limita acesso. As35 fontes já expostas no Git/histórico público continuam pendentes de regularização; excluí-las do Pages não torna o histórico privado. Originais e evidências anteriores intactos. Relatórios/capturas novos ficam fora do Git em `../v026-evidence/`.
+Metas: Performance ≥95, Acessibilidade100, Boas práticas100; medir LCP, CLS e TBT sem ignorar a primeira abertura. Resultados efetivamente obtidos constam no relatório da entrega, separadamente da versão estável. Não usar parâmetros de URL, estado preparado ou detecção de Lighthouse para suprimir efeitos na medição.
