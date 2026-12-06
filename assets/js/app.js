@@ -12,7 +12,7 @@ installMediaFallback();
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const announce = text => { $('#announcement').textContent = text; };
-// Only explicitly approved profiles, official catalog sources and reviewed WhatsApp drafts may leave this page.
+// Only explicitly approved profiles, official catalog sources, OT credit and user-initiated WhatsApp may leave this page.
 document.addEventListener('click',event=>{
  const a=event.target.closest?.('a[href]');if(!a)return;
  const raw=a.getAttribute('href');if(raw.startsWith('#'))return;
@@ -20,9 +20,10 @@ document.addEventListener('click',event=>{
  const reviewLink=['http:','https:'].includes(target.protocol)&&target.origin===location.origin&&target.pathname.startsWith(publication.expectedBase);
  const localPage=location.protocol==='file:'&&target.protocol==='file:'&&target.pathname.slice(0,target.pathname.lastIndexOf('/'))===location.pathname.slice(0,location.pathname.lastIndexOf('/'))&&['ABRIR_DEMO.html','CAPA_E_COMPARTILHAMENTO.html'].some(name=>target.pathname.endsWith('/'+name));
  const social=Object.values(connectChannels).some(c=>c.id!=='whatsapp'&&authorizedNavigation(c)&&new URL(c.url).href===target.href);
- const whatsapp=a.id==='dialog-whatsapp'&&authorizedManualWhatsApp()&&target.href===whatsappUrl(channels.automotive.whatsapp,$('#contact-message').value);
+ const whatsapp=authorizedManualWhatsApp()&&((a.id==='dialog-whatsapp'&&target.href===whatsappUrl(channels.automotive.whatsapp,$('#contact-message').value))||(a.id==='floating-whatsapp'&&target.href===new URL(channels.automotive.url).href));
+ const otCredit=a.id==='ot-brand-credit'&&target.href==='https://olegariotech.com.br/';
  const source=catalog.some(model=>model.source===target.href);
- if(!reviewLink&&!localPage&&!(social||whatsapp||source)){event.preventDefault();announce('Este destino não está disponível nesta prévia.');}
+ if(!reviewLink&&!localPage&&!(social||whatsapp||source||otCredit)){event.preventDefault();announce('Este destino não está disponível nesta prévia.');}
 },true);
 let answers = {}, context = {}, step = 0;
 let selected = catalog.find(product => product.id === 'master-furgao');
