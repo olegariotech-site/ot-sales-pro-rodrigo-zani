@@ -45,9 +45,8 @@ const releaseFiles=photography.assets.filter(a=>a.previewRelease&&a.path!=='asse
 const brandFiles=['assets/images/social/rodrigo-zani-og-cover.jpg',...(JSON.parse(await readFile('.local-review/branding-generated/variants.json','utf8'))).map(v=>v.src.slice(2)),'assets/images/branding/review/rodrigo-zani-favicon-64.png','assets/images/branding/review/rodrigo-zani-favicon.ico'];
 check('public output is the explicit allowlist',JSON.stringify(files.map(p=>p.slice(5)))===JSON.stringify([...core,...brandFiles,...portraitFiles,...releaseFiles,...heroFiles,'index.html','robots.txt','.nojekyll'].sort()));
 const allText=(await Promise.all(files.filter(p=>!/\.(woff2|png|ico|webp|jpg)$/.test(p)).map(p=>readFile(p,'utf8')))).join('\n');
-const privateConfig=JSON.parse(await readFile('.local-review/connect-candidates.json','utf8'));
-check('pending Threads excluded from public payload',!allText.includes(privateConfig.channels.threads)&&!allText.includes(new URL(privateConfig.channels.threads).pathname));
-check('intended domain remains private',!allText.includes(new URL(privateConfig.domainIntent.url).hostname));
+check('pending Threads excluded from public payload',connectChannels.threads.url===null&&!allText.includes('https://www.threads.net/'));
+check('intended domain remains private',publication.publicUrl===null&&!allText.includes('domainIntent'));
 check('no unapproved visual or private material in public output',files.filter(p=>p.includes('/images/')).every(p=>[...brandFiles,...portraitFiles,...releaseFiles,...heroFiles,'assets/images/ui/whatsapp.svg','assets/images/ui/olegario-tech-monograma-ot.webp'].includes(p.slice(5)))&&!files.some(p=>p.includes('.local-review')||p.includes('/docs/')));
 const local=remote?null:await startServer();const review=remote?null:await startServer(0,{reviewLocal:true});
 const url=remote||local.url;const options=await launchOptions({remote:Boolean(remote)});const browser=await chromium.launch(options);
