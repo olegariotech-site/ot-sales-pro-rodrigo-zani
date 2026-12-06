@@ -131,7 +131,7 @@ for (const dialog of all('dialog')) dialog.addEventListener('close',()=>{if(last
 function contact(message,isOT=false) {
   $('#dialog-title').textContent=isOT?'Seu próximo OT SALES PRO':`Conversa com ${profile.name}`;
   $('#dialog-description').textContent=isOT?
-    'Canal comercial da OLEGARIO TECH, separado do atendimento automotivo. Módulo sujeito à aprovação do profissional.':
+    'Conheça as soluções digitais da OLEGARIO TECH para profissionais de vendas.':
     'Seu resumo está pronto. Revise o texto antes de abrir o WhatsApp; o envio ao Rodrigo depende de você.';
   $('#contact-message').value=message;
   const key=isOT?'ot':'automotive';
@@ -162,7 +162,7 @@ $('#share-profile').addEventListener('click',async()=>{
   $('#share-fallback').value=text;$('#share-fallback').hidden=false;
   if(!publication.demo&&approvedPublicUrl()&&navigator.share){try{const url=approvedPublicUrl();await navigator.share({title:profile.name,text,...(url?{url}:{})});announce('Apresentação compartilhada.');return;}catch(error){if(error.name==='AbortError'){announce('Compartilhamento cancelado.');return;}}}
   const ok=await copyText(text,$('#share-fallback'));
-  announce(ok?(approvedShareUrl()?'Apresentação e link da prévia copiados.':'Apresentação copiada. Endereço definitivo ainda não aprovado.'):'Copie a apresentação no campo exibido.');
+  announce(ok?(approvedShareUrl()?'Apresentação e link copiados.':'Apresentação copiada.'):'Copie a apresentação no campo exibido.');
 });
 $('#privacy-button').addEventListener('click',()=>openDialog($('#privacy-dialog')));
 $('#privacy-close').addEventListener('click',()=>$('#privacy-dialog').close());
