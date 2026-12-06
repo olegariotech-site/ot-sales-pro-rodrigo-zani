@@ -12,11 +12,10 @@ export function installSignature(){
   const before=document.activeElement;
   const finish=()=>{clearTimeout(timer);if(intro.open)intro.close();};
   const timer=setTimeout(finish,1600);
-  intro.querySelector('button').addEventListener('click',finish,{once:true});
   intro.addEventListener('close',()=>{
    clearTimeout(timer);
-   // Skip/Escape leads straight to content; automatic completion preserves the visitor's focus.
-   if(document.activeElement===intro.querySelector('button')||document.activeElement===document.body){
+   // Automatic completion or Escape returns to content without a visible control.
+   if(document.activeElement===intro||document.activeElement===document.body){
     if(before instanceof HTMLElement&&before!==document.body)before.focus({preventScroll:true});
     else document.querySelector('#conteudo').focus({preventScroll:true});
    }
