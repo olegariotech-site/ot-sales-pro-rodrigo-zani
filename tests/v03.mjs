@@ -87,6 +87,8 @@ check('personalized PNG and ICO icons present',await p.locator('link[rel=icon][t
  await p.locator('#solucoes [data-mission="logistica"]').click();await p.locator('#fleet-quick-contact').click();
  const quickDraft=new URL(await p.locator('#dialog-whatsapp').getAttribute('href'));
  check('fleet quick-contact bypasses all four questions and preserves mission context',await p.locator('#contact-dialog').isVisible()&&decodeURIComponent(quickDraft.searchParams.get('text')).includes('Logística e distribuição'));
+ const quickMessage=decodeURIComponent(quickDraft.searchParams.get('text'));
+ check('quick-contact preserves partial answers already selected',quickMessage.includes('Segmento: Logística e distribuição')&&quickMessage.includes('Necessidade: Transportar cargas'));
  check('fleet quick-contact prepares the approved Rodrigo number',quickDraft.hostname==='wa.me'&&quickDraft.pathname==='/'+channels.automotive.whatsapp);
  await p.keyboard.press('Escape');
  await p.locator('#solucoes [data-mission="logistica"]').click();for(let i=0;i<4;i++){if(!(await p.locator('#fleet-step input:checked').count()))await p.locator('#fleet-step input').first().check();await p.locator('#fleet-next').click();}
