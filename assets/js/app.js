@@ -66,7 +66,7 @@ function showStep(focus = false) {
   }
   $('#fleet-step').replaceChildren(fieldset);
   $('#fleet-back').hidden = step === 0;
-  $('#fleet-next').firstChild.textContent = step === 3 ? 'Gerar meu resumo' : 'Continuar';
+  $('#fleet-next').firstChild.textContent = step === 3 ? 'Preparar minha conversa' : 'Continuar';
   all('[data-progress]').forEach((el,i) => {
     if (i === step) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
     el.dataset.complete = String(i < step);
@@ -115,6 +115,7 @@ function updateMedia() {
 function updateModel(product) {
   selected=product; view='exterior';
   $('#model-name').textContent=product.name;
+  $('#model-contact-label').textContent=`Conversar sobre ${product.name}`;
   $('#model-text').textContent=product.text;
   $('#model-note').textContent=product.note||''; $('#model-note').hidden=!product.note;
   const technicalOpen=$('#model-technical details')?.open||false;
@@ -149,9 +150,17 @@ function contact(message) {
 }
 function automotiveMessage(extra={}) {
   const current={...context,...extra};
-  return fleetSummary(answers,current)||`Olá, ${profile.firstName}! Quero conversar sobre utilitários e frotas para minha operação.${contextText(current)?`\n\n${contextText(current)}`:''}\n\nPodemos avaliar possibilidades e confirmar disponibilidade?`;
+  const complete=fleetSummary(answers,current);
+  if(complete)return complete;
+  const selectedAnswers=steps.map(item=>({label:item.short,value:answers[item.key]})).filter(item=>item.value).map(item=>`${item.label}: ${item.value}`).join('\n');
+  const details=[contextText(current),selectedAnswers?`Informações que já selecionei:\n${selectedAnswers}`:''].filter(Boolean).join('\n\n');
+  return `Olá, ${profile.firstName}! Quero conversar sobre utilitários e frotas para minha operação.${details?`\n\n${details}`:''}\n\nPodemos avaliar as opções para a minha operação?`;
 }
 $('#direct-contact').addEventListener('click',()=>contact(automotiveMessage()));
+$('#header-contact').addEventListener('click',event=>{event.preventDefault();contact(automotiveMessage());});
+$('#mobile-header-contact').addEventListener('click',event=>{event.preventDefault();contact(automotiveMessage());});
+$('#hero-contact').addEventListener('click',()=>contact(automotiveMessage()));
+$('#fleet-quick-contact').addEventListener('click',()=>contact(automotiveMessage()));
 for(const button of all('[data-connect-whatsapp]'))button.addEventListener('click',()=>contact(automotiveMessage()));
 $('#fleet-contact').addEventListener('click',()=>{const summary=fleetSummary(answers,context);if(summary)contact(summary);});
 $('#model-contact').addEventListener('click',()=>contact(automotiveMessage({modelId:selected.id})));
