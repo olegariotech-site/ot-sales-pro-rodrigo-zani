@@ -6,7 +6,7 @@ Base fonte: `5f56128b73e801cc6498e74841531e1923c46266`. Base publicada/rollback:
 
 ## Alterações desta versão
 
-- Contadores 0→25+, 0→8 e 0→4 acionados quando a seção fica visível, uma vez por sessão da aba. Valores finais estáticos para leitores de tela, sem JavaScript e com movimento reduzido.
+- Contadores 0→25+, 0→16 e 0→16 acionados quando a seção fica visível, uma vez por sessão da aba. Valores finais estáticos para leitores de tela, sem JavaScript e com movimento reduzido.
 - Legendas da fotografia Hero reorganizadas no mobile em duas linhas alinhadas à largura do quadro. Composição desktop preservada.
 - WhatsApp flutuante global com símbolo local já utilizado, alvo de 56px e safe areas; texto contextual acompanha o diagnóstico, com clique manual e sem envio automático. Sem JavaScript permanece o endereço direto autorizado.
 - Oferta comercial OT removida da página do Rodrigo. Logotipo institucional, crédito de desenvolvimento e privacidade mantidos; configuração histórica do canal OT não é ativada.
