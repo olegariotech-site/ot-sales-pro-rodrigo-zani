@@ -41,3 +41,6 @@ body{font-size:16px;line-height:1.6}.wrap{width:min(1440px,calc(100% - 64px))}.s
 @media(max-width:760px){.professional-footer{grid-template-columns:1fr;gap:24px}.professional-footer>.smart-connect{grid-column:auto}.connect-list{gap:8px 16px}.connect-detail{padding-left:12px}.connect-detail dl>div{grid-template-columns:100px minmax(0,1fr);gap:12px}.connect-notice{max-width:300px}.connect-whatsapp{font-size:14px}}
 /* V0.2.6 - customer-facing professional links; approval records remain internal. */
 .connect-link,.connect-pending{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 0;font-size:14px}.connect-link{border-bottom:1px solid #747a84}.connect-link:hover{color:var(--accent)}.connect-link svg,.connect-pending svg{width:20px;height:20px;flex:none}.connect-pending{color:var(--titanium)}
+
+/* V0.2.7 — distinct labels for reference views. */
+.media-reference-note{font-size:12px;line-height:1.5;margin:8px 0 0;color:inherit}.garage-media .is-reference .media-frame{border:1px solid #9da1a8}.delivery-note{font-size:12px;line-height:1.5}

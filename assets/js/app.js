@@ -100,7 +100,7 @@ for (const link of all('[data-mission]')) link.addEventListener('click', () => {
 function updateMedia() {
   const current=mediaViews.find(item=>item.key===view);
   $('#model-media').innerHTML=mediaMarkup(selected.media[view],{title:`${selected.name} · ${current.label}`});
-  $('#media-caption').textContent=`${selected.name} · ${current.label}.`;
+  $('#media-caption').textContent=`${selected.name} · ${current.label} · ${mediaCaption(selected.media[view])}`;
   all('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
 }
 function updateModel(product) {
