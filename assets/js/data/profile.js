@@ -1,4 +1,4 @@
-// Experience indicators confirmed by the direction in the V0.3 mission (06/12/2026).
+// Experience indicators corrected by Rodrigo Zani, as reported by OT direction (06/12/2026).
 // Other profile facts retain their independent final-approval state.
 export const profile = {
   name: 'Rodrigo Zani', initials: 'RZ', firstName: 'Rodrigo',
@@ -7,8 +7,8 @@ export const profile = {
   specialty: 'Utilitários & frotas', confirmed: false,
   experience: [
     ['25+', 'anos no setor automotivo'],
-    ['8', 'anos de experiência Renault'],
-    ['4', 'anos de experiência em gestão'],
+    ['16', 'anos de experiência Renault'],
+    ['16', 'anos de experiência em gestão'],
   ],
   downloadName: 'rodrigo-zani-demonstracao.vcf',
 };
