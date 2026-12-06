@@ -3,7 +3,13 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {mediaSlots,mediaPolicy} from '../assets/js/data/media.js';
 import {publication} from '../assets/js/data/publication.js';
-export const photographApproved=a=>Boolean(a.publicationApproved&&a.authorizationEvidence&&a.authorizationScope==='public-preview-only'&&publication.demo&&publication.previewUrlApproved&&a.status!=='blocked'&&!a.publicationBlocks?.length);
+const directionRelease=a=>{
+ const p=a?.previewRelease;
+ if(!a?.directionPreviewApproved||!a.directionApprovalEvidence||p?.scope!=='public-preview-only'||a.status==='blocked')return false;
+ if(p.kind==='manufacturer-reference')return a.status!=='delivery'&&p.path===a.path&&p.sha256===a.sha256;
+ return p.kind==='privacy-derivative'&&a.status==='delivery'&&/^assets\/images\/preview\/[0-9a-z-]+-privacy\.webp$/.test(p.path)&&p.path!==a.path;
+};
+export const photographApproved=a=>Boolean(publication.demo&&publication.previewUrlApproved&&a?.status!=='blocked'&&((a?.publicationApproved&&a.authorizationEvidence&&a.authorizationScope==='public-preview-only'&&!a.publicationBlocks?.length)||directionRelease(a)));
 export async function photography({reviewLocal=false}={}){
  const inventory=JSON.parse(await readFile('config/photography.json','utf8'));
  for(const a of inventory.assets)if(createHash('sha256').update(await readFile(a.path)).digest('hex')!==a.sha256)throw Error(`Original changed: ${a.path}`);
@@ -16,17 +22,28 @@ export async function photography({reviewLocal=false}={}){
   const variants=JSON.parse(await readFile(reviewLocal?'.local-review/variants.json':'.local-review/public-variants.json','utf8'));
   for(const item of selected)for(const key of item.slots){
    if(!mediaSlots[key]||item.status==='blocked')throw Error(`Blocked/unknown association: ${key}`);
-   const desktop=variants[item.path];let mobile=desktop.filter(v=>v.width<=960);
+   const release=!reviewLocal&&directionRelease(item)?item.previewRelease:null;
+   let desktop,width=item.width,height=item.height,alt=item.alt,sourceNote;
+   if(release){
+    const bytes=await readFile(release.path);
+    if(bytes.length!==release.bytes||createHash('sha256').update(bytes).digest('hex')!==release.sha256)throw Error('Preview asset changed: '+release.path);
+    width=release.width;height=release.height;sourceNote=release.caption;
+    desktop=[{src:'./'+release.path,width,height,bytes:bytes.length}];
+    if(release.kind==='privacy-derivative')alt+=' Rostos e placa identificada protegidos conforme o registro.';
+   }else desktop=variants[item.path];
+   let mobile=desktop?.filter(v=>v.width<=960)||[];
+   if(release)mobile=desktop;
    const mobilePortrait=inventory.assets.find(a=>a.path==='assets/images/profile/rodrigo-zani-portrait-mobile.webp');
    if(key==='portrait'&&(reviewLocal||photographApproved(mobilePortrait)))mobile=variants[mobilePortrait.path];
    if(!desktop?.length||!mobile?.length)throw Error(`Missing authorized derivatives: ${key}`);
-   mediaSlots[key].asset={approved:!reviewLocal,publicationApproved:!reviewLocal,reviewOnly:reviewLocal,alt:item.alt,desktop,mobile,width:item.width,height:item.height};
+   mediaSlots[key].asset={approved:!reviewLocal,publicationApproved:!reviewLocal,reviewOnly:reviewLocal,alt,desktop,mobile,width,height,...(sourceNote?{sourceNote}:{})};
    if(key.startsWith('delivery.')||key.startsWith('master-')||key.startsWith('kangoo'))mediaSlots[key].fit='contain';
    if(!reviewLocal)for(const v of [...desktop,...mobile])publicFiles.add(v.src.slice(2));
   }
  }
  for(const key of ['master-pro.exterior','master-pro.gallery','master-pro.interior'])mediaSlots[key].reviewNote='Vista em atualização';
  for(const key of ['master-minibus.interior','master-vitre.interior'])mediaSlots[key].reviewNote='Vista em atualização';
+ if(!reviewLocal)for(const view of inventory.referenceViews||[]){const slot=mediaSlots[view.slot];if(slot&&!slot.asset&&mediaSlots[view.reference]?.asset){slot.referenceKey=view.reference;slot.reviewNote=view.note;}}
  const browserModule=`\n// Generated from validated source records; no URL/storage activation switch.\nmediaPolicy.localReview=${reviewLocal};\nObject.assign(mediaSlots,${JSON.stringify(mediaSlots)});\n`;
  return {publicFiles,browserModule,inventory};
 }

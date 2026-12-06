@@ -35,6 +35,6 @@ export const approvedAsset = asset => Boolean(asset?.approved===true && validAss
 export const renderableAsset = asset => approvedAsset(asset) || Boolean(mediaPolicy.localReview && asset?.reviewOnly===true && asset?.publicationApproved===false && validAsset(asset));
 export function mediaCaption(key) {
  const slot=mediaSlots[key];
- if(renderableAsset(slot?.asset)) return slot.asset.reviewOnly ? 'prévia local · direitos pendentes' : 'fotografia autorizada';
+ if(renderableAsset(slot?.asset)) return slot.asset.reviewOnly ? 'prévia local · direitos pendentes' : (slot.asset.sourceNote||'fotografia autorizada');
  return slot?.reviewNote || 'imagem em aprovação';
 }

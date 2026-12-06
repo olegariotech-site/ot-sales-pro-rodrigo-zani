@@ -1,5 +1,5 @@
 {
-  "version": "0.2.6",
+  "version": "0.2.7",
   "baseHead": "ae6e156bc851ec83990614f0845bfe534daaed06",
   "reviewScope": "authorized-public-preview-and-controlled-local",
   "assets": [
@@ -20,7 +20,17 @@
       "alt": "Kangoo branca diante de uma instalação empresarial.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/applications/kangoo-business.webp",
+        "width": 2048,
+        "height": 3641,
+        "bytes": 251866,
+        "sha256": "e49cd949bc6cd31cec61b2f1c9da2053d3d284fc1795661cd8b6bff52b0b181b",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/conversions/master-special-conversion.webp",
@@ -39,7 +49,17 @@
       "alt": "Master adaptada com acesso lateral para pessoa em cadeira de rodas.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/conversions/master-special-conversion.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 451884,
+        "sha256": "b9d3a4ba1540bb214acc396bcf65a4fd99d68d135dddc9b1196046672c91311e",
+        "caption": "Imagem de referência; configuração a confirmar."
+      }
     },
     {
       "path": "assets/images/deliveries/01-master-entrega.webp",
@@ -57,7 +77,19 @@
       "authorizationEvidence": null,
       "alt": "Fotografia de entrega com duas pessoas diante de uma Master.",
       "source": "Material entregue pela direção OT.",
-      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento."
+      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento.",
+      "directionPreviewApproved": true,
+      "directionApprovalEvidence": "Direção OT forneceu os registros e solicitou a publicação das imagens para apresentação ao Rodrigo. Consentimento individual dos demais retratados e licença do fotógrafo não verificados. Exibir somente cópia tratada com rostos e placa identificada protegidos, sem nomes ou depoimentos.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "privacy-derivative",
+        "path": "assets/images/preview/01-master-entrega-privacy.webp",
+        "width": 840,
+        "height": 840,
+        "bytes": 86770,
+        "sha256": "ba1a894814a0ef3214271ba999c960ce3453e738fdd81f2fab6ce9b08ab79c2e",
+        "caption": "Registro de acervo com tratamento de privacidade."
+      }
     },
     {
       "path": "assets/images/deliveries/02-master-bau-entrega.webp",
@@ -79,7 +111,19 @@
       "publicationBlocks": [
         "third-party-plate-pending-approved-treatment",
         "people-disclosure-consent-pending"
-      ]
+      ],
+      "directionPreviewApproved": true,
+      "directionApprovalEvidence": "Direção OT forneceu os registros e solicitou a publicação das imagens para apresentação ao Rodrigo. Consentimento individual dos demais retratados e licença do fotógrafo não verificados. Exibir somente cópia tratada com rostos e placa identificada protegidos, sem nomes ou depoimentos.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "privacy-derivative",
+        "path": "assets/images/preview/02-master-bau-entrega-privacy.webp",
+        "width": 840,
+        "height": 1050,
+        "bytes": 126830,
+        "sha256": "e25f65e45ea93f727a15aa17166937d30b2973e4653f5f82c98fc50225cb4ae2",
+        "caption": "Registro de acervo com tratamento de privacidade."
+      }
     },
     {
       "path": "assets/images/deliveries/03-master-entrega-interna.webp",
@@ -97,7 +141,19 @@
       "authorizationEvidence": null,
       "alt": "Fotografia de entrega em ambiente coberto com duas pessoas e uma Master.",
       "source": "Material entregue pela direção OT.",
-      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento."
+      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento.",
+      "directionPreviewApproved": true,
+      "directionApprovalEvidence": "Direção OT forneceu os registros e solicitou a publicação das imagens para apresentação ao Rodrigo. Consentimento individual dos demais retratados e licença do fotógrafo não verificados. Exibir somente cópia tratada com rostos e placa identificada protegidos, sem nomes ou depoimentos.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "privacy-derivative",
+        "path": "assets/images/preview/03-master-entrega-interna-privacy.webp",
+        "width": 840,
+        "height": 688,
+        "bytes": 75918,
+        "sha256": "5ee8b306036ea3d8349e38d9ac4d78c174a3952d0dc1322210ed1f1fabb42206",
+        "caption": "Registro de acervo com tratamento de privacidade."
+      }
     },
     {
       "path": "assets/images/deliveries/04-master-entrega-historica.webp",
@@ -115,7 +171,19 @@
       "authorizationEvidence": null,
       "alt": "Registro histórico de entrega com duas pessoas diante de uma Master.",
       "source": "Material entregue pela direção OT.",
-      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento."
+      "privacy": "Pessoas identificáveis; etiqueta no para-brisa e/ou papéis/objetos de entrega. Não identifiquei CPF, telefone ou dados de cliente legíveis nesta inspeção visual; isso não substitui revisão final nem consentimento.",
+      "directionPreviewApproved": true,
+      "directionApprovalEvidence": "Direção OT forneceu os registros e solicitou a publicação das imagens para apresentação ao Rodrigo. Consentimento individual dos demais retratados e licença do fotógrafo não verificados. Exibir somente cópia tratada com rostos e placa identificada protegidos, sem nomes ou depoimentos.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "privacy-derivative",
+        "path": "assets/images/preview/04-master-entrega-historica-privacy.webp",
+        "width": 840,
+        "height": 840,
+        "bytes": 58548,
+        "sha256": "b7a0d0e5b8d004691c586f714fb63f1658d0249254ff505d4c95bba0afae8ce2",
+        "caption": "Registro de acervo com tratamento de privacidade."
+      }
     },
     {
       "path": "assets/images/garage/kangoo-e-tech-exterior.webp",
@@ -134,7 +202,17 @@
       "alt": "Kangoo E-Tech branca vista de frente em perspectiva, em ambiente urbano.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/kangoo-e-tech-exterior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 296362,
+        "sha256": "72ca6e2dcfd8c5e255232d12f1ad3425fdfc96f4a6645e2b3c3e3bdf3886b990",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/kangoo-e-tech-gallery.webp",
@@ -153,7 +231,17 @@
       "alt": "Kangoo E-Tech branca vista em perspectiva traseira, com portas fechadas.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/kangoo-e-tech-gallery.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 46892,
+        "sha256": "1e76b58a78b2a0636775621f3407ecd1a4b8a36c8e0fbfa514216c5bfd882ccc",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/kangoo-e-tech-interior.webp",
@@ -172,7 +260,17 @@
       "alt": "Cabine da Kangoo E-Tech com motorista ao volante e tela multimídia.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/kangoo-e-tech-interior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 245682,
+        "sha256": "907c7fac6eb39ae9e30faf35e0a61114ec3968ad2545622ae925ca41c05a03c7",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/kangoo-exterior.webp",
@@ -191,7 +289,17 @@
       "alt": "Kangoo branca vista de frente em perspectiva, em fundo azul de estúdio.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/kangoo-exterior.webp",
+        "width": 2560,
+        "height": 1920,
+        "bytes": 69356,
+        "sha256": "c3a5faf7a7266b8393c008beb96c3c3bd9aa2add35a5aaa28fee73edf03421b5",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/kangoo-gallery.webp",
@@ -210,7 +318,17 @@
       "alt": "Detalhe da grade frontal da Kangoo, com emblema Renault e identificação do modelo.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/kangoo-gallery.webp",
+        "width": 2560,
+        "height": 1920,
+        "bytes": 194502,
+        "sha256": "467237eb293e014ce7154808dce4461476215231c7a6966f193a8cde14f7b654",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/kangoo-interior.webp",
@@ -229,7 +347,17 @@
       "alt": "Detalhe vertical dos comandos de climatização e botões da cabine Kangoo.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/kangoo-interior.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 38330,
+        "sha256": "6e377b45833e0b326bcb3c50916124498b67b67937e59ecb543261b6cc627888",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/master-chassi-exterior.webp",
@@ -248,7 +376,17 @@
       "alt": "Master Chassi Cabine branca vista de frente em perspectiva.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-chassi-exterior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 41052,
+        "sha256": "b8df3a477985c92653b593ed549216e9df49103328a484a69719e8aaf76e62ff",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/master-chassi-gallery.webp",
@@ -267,7 +405,17 @@
       "alt": "Perfil lateral da Master Chassi Cabine, sem carroceria sobre o chassi.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-chassi-gallery.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 38998,
+        "sha256": "f680392aaf77c6019e107dc345aff18d343267d38182a618e2e7f3253be30e17",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/master-chassi-interior.webp",
@@ -286,7 +434,17 @@
       "alt": "Central multimídia e comandos da cabine de uma Master.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-chassi-interior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 107832,
+        "sha256": "a74cbdd0eb77039c9479c6e4b6b675fd2a57f45baa273f9502f19b50ffc4b861",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/master-furgao-exterior.webp",
@@ -305,7 +463,17 @@
       "alt": "Cabine da Master com volante, painel e bancos vistos pela lateral.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-furgao-exterior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 385430,
+        "sha256": "f756e8c21aae1d5942548ed76c2e771629bd54e041d338a66d92506aafbc9324",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/master-furgao-gallery.webp",
@@ -339,7 +507,17 @@
       "alt": "Compartimento de carga vazio de uma Master furgão, visto pelas portas traseiras.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-furgao-interior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 166814,
+        "sha256": "90851f906b7b2edce29921fe9ecc59f60c00e165a8282091c0a5b788cd959e11",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/master-minibus-exterior.webp",
@@ -358,7 +536,17 @@
       "alt": "Master com carroceria envidraçada de passageiros, vista de frente em perspectiva.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-minibus-exterior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 97420,
+        "sha256": "e5db3d26419bdae791c0a717bbf4b74e6ad8d6d1578f7809142fe6fee6c91d78",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/master-minibus-gallery.webp",
@@ -377,7 +565,17 @@
       "alt": "Perfil lateral da Master de passageiros com portas fechadas.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-minibus-gallery.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 73232,
+        "sha256": "39485fb39b934ae7064579c4562db40906c47222043d24ad6b96f20a2b50b418",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/garage/master-minibus-interior.webp",
@@ -456,7 +654,17 @@
       "alt": "Frente em perspectiva de uma Master com carroceria envidraçada.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-vitre-exterior.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 67288,
+        "sha256": "3974bf83204566eff8f970a753f804f7d25066c8769aff44c93af3db6066216e",
+        "caption": "Imagem de referência; configuração a confirmar."
+      }
     },
     {
       "path": "assets/images/garage/master-vitre-gallery.webp",
@@ -475,7 +683,17 @@
       "alt": "Master com carroceria envidraçada em perspectiva frontal de estúdio.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/garage/master-vitre-gallery.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 45148,
+        "sha256": "ec85baf5a3a1bd59a0ee726c5c3d3a291385871de46bf12f56e6b3ec252229ea",
+        "caption": "Imagem de referência; configuração a confirmar."
+      }
     },
     {
       "path": "assets/images/garage/master-vitre-interior.webp",
@@ -510,7 +728,17 @@
       "alt": "Renault Master furgão branca em perspectiva frontal, em estúdio azul.",
       "source": "Material entregue pela direção OT; origem oficial Renault Brasil declarada, URL individual não embutida no WebP.",
       "directionPreviewApproved": true,
-      "directionApprovalEvidence": "Direção OLEGARIO TECH, 05/12/2026: solicita integração das fotografias Renault fornecidas no repositório para a prévia, declara que a rede utiliza esses materiais para divulgação. Licença específica da Renault para este site não verificada de forma independente."
+      "directionApprovalEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente.",
+      "previewRelease": {
+        "scope": "public-preview-only",
+        "kind": "manufacturer-reference",
+        "path": "assets/images/hero/renault-master-hero.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 50168,
+        "sha256": "1f9795d9cf89bccf5c8c3fb22852bdec0c194e4ecb458eab77464e0595770556",
+        "caption": "Imagem de referência do acervo fornecido."
+      }
     },
     {
       "path": "assets/images/profile/rodrigo-zani-portrait-mobile.webp",
@@ -560,9 +788,41 @@
   "rightsArePerAsset": true,
   "pendingThirdPartyRights": true,
   "releasePreparation": {
-    "status": "prepared-not-released",
+    "status": "direction-approved-preview",
     "scope": "public-preview-only",
-    "candidateCount": 18,
-    "reason": "Direção autorizou preparação. Permissão específica do titular permanece não verificada. Não confundir aprovação operacional com licença de reprodução."
-  }
+    "manufacturerAssets": 18,
+    "privacyDerivatives": 4,
+    "formalRenaultAuthorizationVerified": false,
+    "thirdPartyConsentVerified": false,
+    "originalApprovalFlagsPreserved": true,
+    "excluded": "Five incorrect/unconfirmed views and one unused alternate; raw delivery records excluded from public build.",
+    "directionEvidence": "Direção OT, 05–06/12/2026: forneceu o acervo e solicitou sua publicação na prévia do projeto; declarou que o uso promocional do material oficial Renault por consultores é permitido na sua experiência profissional. Licença específica de terceiros não verificada independentemente."
+  },
+  "referenceViews": [
+    {
+      "slot": "master-pro.exterior",
+      "reference": "master-furgao.exterior",
+      "note": "Referência da família Master — não representa a versão Pro."
+    },
+    {
+      "slot": "master-pro.gallery",
+      "reference": "master-furgao.gallery",
+      "note": "Referência da família Master — não representa a versão Pro."
+    },
+    {
+      "slot": "master-pro.interior",
+      "reference": "master-furgao.gallery",
+      "note": "Referência da família Master — interior específico da Pro a confirmar."
+    },
+    {
+      "slot": "master-minibus.interior",
+      "reference": "master-minibus.exterior",
+      "note": "Interior ainda não disponível; exibindo a vista exterior do Minibus."
+    },
+    {
+      "slot": "master-vitre.interior",
+      "reference": "master-vitre.exterior",
+      "note": "Interior ainda não disponível; exibindo a vista exterior da Vitré."
+    }
+  ]
 }

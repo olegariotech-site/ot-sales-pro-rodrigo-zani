@@ -8,7 +8,7 @@
     "professionalHomologated": false
   },
   "social": {
-    "metadataApproved": false,
+    "metadataApproved": true,
     "title": "Rodrigo Zani | Especialista em Utilitários e Frotas",
     "description": "Seu negócio precisa ir mais longe. Atendimento consultivo para utilitários, operações empresariais e frotas.",
     "type": "website",
@@ -135,13 +135,14 @@
       "sha256": "4e548907c704008295ff38751a61cb5c697e1a4b0d7d96f8833933017f431fda",
       "signature": "ffd8ffe000104a4649460001",
       "id": "social-cover",
-      "publicationApproved": false,
-      "authorizationEvidence": null,
-      "observation": "Direção confirma composição criada pela OT com auxílio de IA. Imagem do Rodrigo autorizada; liberação dos demais elementos e publicação OG continuam condicionadas à regularização específica.",
+      "publicationApproved": true,
+      "authorizationEvidence": "Direção OT solicitou a experiência visual completa e compartilhável com os materiais fornecidos. Capa produzida pela OT com IA; uso da imagem do Rodrigo previamente autorizado. Não é registro documental; direitos de elementos de terceiros não verificados independentemente.",
+      "observation": "Composição promocional própria OT com auxílio de IA; publicação operacional limitada à prévia. A confirmação independente de direitos de terceiros continua pendente.",
       "creator": "OLEGARIO TECH",
       "aiAssisted": true,
-      "rightsDependenciesApproved": false
+      "rightsDependenciesApproved": false,
+      "authorizationScope": "public-preview-only"
     }
   ],
-  "authorizationUpdatedFor": "0.2.6"
+  "authorizationUpdatedFor": "0.2.7"
 }
