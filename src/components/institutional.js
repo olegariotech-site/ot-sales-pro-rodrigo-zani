@@ -24,8 +24,8 @@ export const institutionalPages = [
       <p>WhatsApp e redes sociais seguem suas próprias políticas quando você os acessa. Você também pode copiar o endereço do perfil ou baixar o cartão de contato para usar no seu dispositivo.</p></section>
       <section><h2>Seus direitos</h2>
       <p>Você pode solicitar confirmação de tratamento, acesso ou correção dos dados, informações sobre compartilhamento, portabilidade e, quando aplicável, anonimização, bloqueio ou exclusão. Também pode solicitar informações sobre as consequências de recusar consentimento, revogá-lo e apresentar petição à ANPD nos termos da LGPD.</p>
-      <p>Para pedir orientação sobre uma solicitação de privacidade, use o canal de atendimento deste site.</p>
-      <div class="actions">${serviceLink()}</div></section>
+      <p>Rodrigo Zani é o responsável pelo atendimento das solicitações de privacidade relativas a este site. Para exercer seus direitos ou solicitar informações sobre finalidade, base legal, retenção e compartilhamento de dados no atendimento, escreva para <a href="mailto:rodrigo.zani77@gmail.com">rodrigo.zani77@gmail.com</a>.</p>
+      <p>O WhatsApp divulgado no site destina-se exclusivamente ao atendimento comercial. As solicitações de privacidade são recebidas pelo e-mail acima. Evite incluir documentos ou informações sensíveis no primeiro contato.</p></section>
       <p>Veja também a <a href="/cookies/">política de cookies e armazenamento local</a>.</p>`,
   },
   {

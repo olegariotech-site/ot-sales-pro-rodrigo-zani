@@ -3,16 +3,16 @@
 - Endereço oficial: https://rodrigozani.com.br/
 - Base fonte: `e64586016700d6566c79605cbe0f6425eb84d73f`.
 - Base em `gh-pages` e referência de rollback: `45429ed3f2c575ae9e109061ccf7e44fe59dc355`.
-- Status: proposta em draft. **NO-GO para publicação** até a revisão de conteúdo, direitos e autorização da direção OT.
+- Status: autorização de merge e publicação recebida da direção OT. Ajuste pontual do canal de privacidade em revisão; executar o build e os testes pertinentes antes da integração. As responsabilidades comerciais e as ressalvas de direitos de terceiros permanecem documentadas. Não ativar indexação ou medição.
 
 O HTML servido no domínio oficial correspondia byte a byte ao `index.html` da base auditada em `gh-pages` (SHA-256 `ff91f51fb0093f9fc211b05a505afb948d6797e38b3bb50e46c7c3137cbe2b94`). Uma URL inexistente retornava HTTP 404 no ambiente publicado. A nova página de erro deve ser conferida novamente na hospedagem depois de eventual autorização e publicação.
 
 ## Revisão com Rodrigo e OT
 
-- Identificar o controlador, seus dados de contato e o canal oficial para direitos dos titulares. O WhatsApp exibido nas minutas é o canal de atendimento já autorizado e ainda precisa de confirmação como canal de privacidade.
+- Direção OT autorizou a publicação, designou Rodrigo Zani como contato responsável pelas solicitações de privacidade do site e forneceu `rodrigo.zani77@gmail.com` para esse fim. WhatsApp reservado ao atendimento comercial. A definição das responsabilidades de cada organização no tratamento comercial permanece a confirmar; não atribuir automaticamente a Renault, ao Grupo Sinal ou à OT.
 - Validar finalidades, bases legais, retenção, compartilhamentos e responsabilidades da hospedagem, do atendimento por WhatsApp e de quem administra os contatos. Confirmar as informações de transferência internacional e tratamento de solicitações quando aplicáveis. Completar as minutas antes do release.
 - Confirmar o texto comercial e a atribuição de responsabilidades entre Rodrigo e as empresas que participam da oferta. A página estática apresenta o catálogo e encaminha a conversa ao atendimento.
-- Formalizar o escopo definitivo do logotipo, fotografias Renault, entregas, retratos e capa social. A V0.4 preserva autorizações e arquivos já presentes na prévia hospedada no domínio oficial. Os manifestos conservam as restrições existentes e a capa mantém a pendência de direitos de terceiros.
+- Direção OT confirmou a autorização da Sinal e da Renault para divulgação de imagens dos produtos pelo Rodrigo. Preservar arquivos e autorizações existentes, sem ampliar direitos: a confirmação não abrange automaticamente retratos de terceiros, fotos de clientes, logotipo ou capa social. Os manifestos mantêm as restrições e ressalvas correspondentes.
 
 Referências: [LGPD, arts. 8, 9 e 18](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm), [guia de cookies da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/anonimizado___guia_de_cookies.pdf) e [registros técnicos do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
 
@@ -37,3 +37,7 @@ Após aprovação de publicação, usar o artefato `site/` na rotina existente d
 | Lighthouse Mobile local | 96 desempenho, 100 acessibilidade, 100 boas práticas. LCP 2,78 s, CLS 0. Referência local da produção auditada: LCP 2,74 s e CLS 0, em uma medição por versão |
 
 A medição é de laboratório em Chromium. O novo 404 foi exercitado no servidor local e depende de confirmação na hospedagem após publicação autorizada.
+
+## Ajuste do canal de privacidade
+
+A alteração posterior à validação local original substitui exclusivamente o CTA de privacidade por um endereço de e-mail informado pela direção OT. Os 465 resultados acima correspondem à versão anterior à correção; os novos controles devem ser executados no HEAD atualizado antes da publicação.

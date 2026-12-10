@@ -97,6 +97,10 @@ try {
           await page.locator('link[rel="canonical"]').getAttribute('href') === official + path &&
           await page.locator('meta[property="og:url"]').getAttribute('content') === official + path &&
           await page.locator('meta[name="twitter:card"]').count() === 1);
+        if (path === '/privacidade/') {
+          verify(`Canal de privacidade por e-mail em ${width}px`, await page.locator('main a[href="mailto:rodrigo.zani77@gmail.com"]').count() === 1 &&
+            await page.locator('main a[href*="wa.me"], main a[href*="whatsapp.com"]').count() === 0);
+        }
         if (capture) await page.screenshot({path:`${evidence}/RZ-${path.split('/')[1]}-${suffix}.png`, fullPage:true});
       }
       const response = await page.goto(endpoint('/qualquer/endereco/ausente'));
