@@ -1,5 +1,5 @@
 // Local session flags contain no identity, diagnostic answers or analytics.
-const keys={intro:'ot-rz:intro:v1',experience:'ot-rz:experience:v1'};
+import {sessionMarkers as keys} from './consent.js';
 const seen=key=>{try{return sessionStorage.getItem(key)==='1';}catch{return false;}};
 const remember=key=>{try{sessionStorage.setItem(key,'1');}catch{/* One-shot in this document when storage is unavailable. */}};
 

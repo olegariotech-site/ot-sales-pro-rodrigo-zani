@@ -177,8 +177,6 @@ $('#share-profile').addEventListener('click',async()=>{
   const ok=await copyText(text,$('#share-fallback'));
   announce(ok?(approvedShareUrl()?'Apresentação e link copiados.':'Apresentação copiada.'):'Copie a apresentação no campo exibido.');
 });
-$('#privacy-button').addEventListener('click',()=>openDialog($('#privacy-dialog')));
-$('#privacy-close').addEventListener('click',()=>$('#privacy-dialog').close());
 const menu=$('.mobile-menu');
 for(const link of all('.mobile-menu a'))link.addEventListener('click',()=>{menu.open=false;});
 menu.addEventListener('keydown',event=>{if(event.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
