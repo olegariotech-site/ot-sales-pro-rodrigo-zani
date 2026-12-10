@@ -22,3 +22,6 @@ export function readPreferences() {
     return null;
   }
 }
+
+// This flag records acknowledgement only; it never enables optional categories.
+export const noticePolicy = {storageKey: 'ot-rz:privacy-notice:v1'};

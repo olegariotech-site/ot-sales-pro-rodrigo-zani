@@ -1,6 +1,6 @@
 import {authorizedManualWhatsApp, channels} from '../../assets/js/data/contacts.js';
 import {profile} from '../../assets/js/data/profile.js';
-import {sessionMarkers} from '../../assets/js/consent.js';
+import {sessionMarkers, noticePolicy} from '../../assets/js/consent.js';
 import {brandMarkup} from './branding.js';
 import {smartConnect} from './connect.js';
 import {esc} from './ui.js';
@@ -8,6 +8,15 @@ import {esc} from './ui.js';
 const serviceLink = () => authorizedManualWhatsApp()
   ? `<a class="button primary" href="${esc(channels.automotive.url)}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp <span class="sr-only">(nova aba)</span></a>`
   : '<a class="button primary" href="/#atendimento">Ver atendimento</a>';
+
+export function privacyNoticeMarkup() {
+  return `<aside id="privacy-notice" class="privacy-notice" role="region" aria-labelledby="privacy-notice-title" hidden>
+  <h2 id="privacy-notice-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/><path d="m8 12 3 3 5-5"/></svg> Sua privacidade é importante</h2>
+  <p>Utilizamos armazenamento funcional para melhorar sua experiência de navegação. Não utilizamos cookies de publicidade ou rastreamento.</p>
+  <nav aria-label="Políticas de privacidade"><a href="/privacidade/">Privacidade</a><a href="/cookies/">Cookies</a></nav>
+  <div class="privacy-notice-actions"><a href="/preferencias/">Preferências</a><button id="privacy-notice-dismiss" type="button">Entendi</button></div>
+</aside>`;
+}
 
 export const institutionalPages = [
   {
@@ -40,6 +49,7 @@ export const institutionalPages = [
         <div><dt><code>${sessionMarkers.experience}</code></dt><dd>Indica que os contadores de experiência já animaram.</dd></div>
       </dl>
       <p>As marcações guardam apenas o valor <code>1</code>, permanecem ao atualizar a página e normalmente são descartadas ao encerrar a sessão da aba. Você pode limpar os dados do site nas configurações do navegador.</p>
+      <p>Ao clicar em Entendi no aviso de privacidade, o site grava somente o valor <code>1</code> na chave <code>${noticePolicy.storageKey}</code> do armazenamento local (<code>localStorage</code>). A ciência permanece até a limpeza dos dados do site, remoção pelo navegador ou mudança de versão do aviso. Não identifica o visitante nem representa consentimento para rastreamento. Se o armazenamento estiver indisponível, o aviso pode voltar em outra visita.</p>
       <p>As categorias de Analytics e marketing estão desativadas. O site não grava escolhas de consentimento nesta versão. Serviços externos acessados por links podem aplicar suas próprias políticas de cookies.</p>
       <p><a href="/preferencias/">Consultar preferências de privacidade</a></p>`,
   },
@@ -61,7 +71,7 @@ export const institutionalPages = [
     label: 'Preferências de privacidade',
     description: 'Veja as categorias de armazenamento do site e revise suas preferências quando disponíveis.',
     content: () => `
-      <p>O armazenamento funcional mantém a abertura e os contadores por sessão da aba. Analytics e marketing estão desativados nesta versão.</p>
+      <p>O armazenamento funcional mantém a abertura e os contadores por sessão da aba. A ciência do aviso de privacidade pode ser lembrada no armazenamento local. Analytics e marketing estão desativados nesta versão.</p>
       <fieldset id="preference-controls" class="institutional-preferences">
         <legend>Categorias de privacidade</legend>
         <p><strong>Funcional</strong><br><span>Abertura e contadores. Veja a <a href="/cookies/">política de cookies</a> para saber como limpar os dados do site.</span></p>
@@ -106,6 +116,7 @@ export function institutionalFooter({home = false, currentPath} = {}) {
 export function institutionalBody(page) {
   return `<body class="institutional-page">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    ${privacyNoticeMarkup()}
     <header class="institutional-header"><div class="wrap">
       <a href="/" aria-label="${esc(profile.name)}, início">${brandMarkup({assetBase:'/'})}</a>
       <a href="/#atendimento">Atendimento</a>
@@ -116,6 +127,7 @@ export function institutionalBody(page) {
       ${page.content()}
     </main>
     ${institutionalFooter({currentPath:page.path})}
+    <script type="module" src="/assets/js/privacy-notice.js"></script>
     ${page.path === '/preferencias/' ? '<script type="module" src="/assets/js/privacy-preferences.js"></script>' : ''}
   </body>`;
 }

@@ -11,6 +11,8 @@ const check=(name,value)=>{assert.ok(value,name);checks.push(name);};
 async function context(options={}){
  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'no-preference',...options});
  await ctx.route('**/*',r=>{if(/^https?:/.test(r.request().url())&&new URL(r.request().url()).origin!==new URL(server.url).origin){external.push(r.request().url());return r.abort();}return r.continue();});
+ // Legacy regression represents a visitor who has already read the notice; fresh visits are tested in v041.
+ await ctx.addInitScript(()=>{try{localStorage.setItem('ot-rz:privacy-notice:v1','1');}catch{}});
  await ctx.addInitScript(()=>{window.__changes=[];window.__introFrames=[];new MutationObserver(mutations=>{for(const m of mutations){const node=m.target.nodeType===3?m.target.parentElement:m.target;if(node?.id==='signature-intro'&&m.attributeName==='open')window.__introFrames.push({time:performance.now(),open:node.open});if(node?.matches?.('[data-count]'))window.__changes.push({time:performance.now(),target:node.dataset.count,index:[...document.querySelectorAll('[data-count]')].indexOf(node),text:node.textContent});}}).observe(document,{subtree:true,characterData:true,childList:true,attributes:true,attributeFilter:['open']});window.open=()=>{throw Error('Unexpected popup');};});
  ctx.on('page',p=>{p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});p.on('popup',x=>{popups.push('unexpected');x.close();});});
  return ctx;

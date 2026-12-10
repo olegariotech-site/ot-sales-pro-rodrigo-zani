@@ -1,5 +1,6 @@
 import {profile,publication,steps,channels} from './config.js';
 import {installSignature} from './signature.js';
+import {installPrivacyNotice} from './privacy-notice.js';
 import {missions,missionById,contextDescription} from './data/missions.js';
 import {mediaViews,mediaCaption} from './data/media.js';
 import {authorizedManualWhatsApp,authorizedNavigation,connectChannels} from './data/contacts.js';
@@ -11,6 +12,8 @@ import {copyText,download,vcard,shareText,approvedPublicUrl,approvedShareUrl,wha
 
 installMediaFallback();
 installSignature();
+// The offline single-file demo has no institutional routes.
+if(location.protocol!=='file:')installPrivacyNotice();
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const announce = text => { $('#announcement').textContent = text; };

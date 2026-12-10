@@ -54,6 +54,8 @@ try{
  const ctx=await browser.newContext({...(options.proxy?{proxy:options.proxy}:{}),viewport:{width:1440,height:1000},reducedMotion:'reduce'});
  const allowed=new Set([new URL(url).origin,...(review?[new URL(review.url).origin]:[])]);
  await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(['http:','https:'].includes(u.protocol)&&!allowed.has(u.origin)){network.push(u.href);return r.abort();}return r.continue();});
+ // Legacy regression represents a visitor who has already read the notice; fresh visits are tested in v041.
+ await ctx.addInitScript(()=>{try{localStorage.setItem('ot-rz:privacy-notice:v1','1');}catch{}});
  await ctx.addInitScript(()=>{window.__copies=[];window.__nativeShares=[];Object.defineProperty(navigator,'share',{configurable:true,value:async x=>window.__nativeShares.push(x)});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async s=>window.__copies.push(s)}});window.open=()=>{throw Error('External app or popup attempted');};});
  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('popup',x=>{popups.push('unexpected');x.close();});
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
