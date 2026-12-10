@@ -2,7 +2,7 @@ import {profile,publication,channels} from './config.js';
 import {authorizedChannel} from './data/contacts.js';
 export function approvedUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
 export const approvedPublicUrl=()=>publication.publicUrlApproved&&!publication.demo?approvedUrl(publication.publicUrl):null;
-export const approvedShareUrl=()=>publication.demo?(publication.previewUrlApproved?approvedUrl(publication.previewUrl):null):approvedPublicUrl();
+export const approvedShareUrl=()=>publication.publicUrlApproved?approvedUrl(publication.publicUrl):null;
 export function shareText(){return `${profile.name} — ${profile.specialty}. Consultoria em utilitários e frotas.${approvedShareUrl()?`\nConheça meu perfil: ${approvedShareUrl()}`:''}`;}
 export function vcard(){
  const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');

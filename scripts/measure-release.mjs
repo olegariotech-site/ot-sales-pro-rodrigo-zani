@@ -6,7 +6,7 @@ import {launchOptions} from '../tests/browser.mjs';
 import {publication} from '../assets/js/data/publication.js';
 const review=process.argv.includes('--review');
 const remote=process.argv.find(arg=>arg.startsWith('--url='))?.slice(6);
-if(remote&&remote!==publication.previewUrl)throw Error('Only the approved preview can be measured.');
+if(remote&&remote!==publication.publicUrl)throw Error('Only the approved site can be measured.');
 const mode=remote?'published':review?'local-photography':'local-public';
 const out=`../v${publication.version.replaceAll('.','')}-evidence/${mode}`;await mkdir(out,{recursive:true});
 const local=remote?null:await startServer(0,{reviewLocal:review});let chrome;
