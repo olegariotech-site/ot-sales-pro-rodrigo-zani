@@ -9,7 +9,7 @@ import {prepareBranding} from './branding.mjs';
 import {writeSocialPreview} from './social-preview.mjs';
 import {prepareConnect} from './connect.mjs';
 import {signatureIntro} from '../src/components/signature.js';
-import {institutionalBody, institutionalPages} from '../src/components/institutional.js';
+import {institutionalBody, institutionalPages, privacyNoticeMarkup} from '../src/components/institutional.js';
 import {officialUrl, pageHead, profileStructuredData} from '../src/components/page-head.js';
 const reviewLocal=process.argv.includes('--review-local');
 const coreFiles=JSON.parse(await readFile('config/public-files.json','utf8'));
@@ -35,7 +35,7 @@ const homeHead=pageHead({
  path:'/', icons:brand.icons, metadata:brand.metadata, assets:'./', allowIndex:!reviewLocal,
  extra:`<link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>${moduleHints}${profileStructuredData()}<script type="module" src="./assets/js/app.js"></script>`,
 });
-const html=`${homeHead}<body data-build="${reviewLocal?'local-review':'public'}"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>${signatureIntro()}${hero()}${deliveries()}${mission()}${fleet()}${garage()}${conversion()}${lower()}</body></html>`;
+const html=`${homeHead}<body data-build="${reviewLocal?'local-review':'public'}"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>${privacyNoticeMarkup()}${signatureIntro()}${hero()}${deliveries()}${mission()}${fleet()}${garage()}${conversion()}${lower()}</body></html>`;
 
 await writeFile('assets/css/theme.css',`:root{${Object.entries(theme).map(([k,v])=>`--${k}:${v}`).join(';')}}\n`);
 if(!reviewLocal)await writeFile('index.html',html);
