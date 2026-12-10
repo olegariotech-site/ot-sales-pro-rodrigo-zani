@@ -1,0 +1,39 @@
+name: Verify V0.4.1 candidate once
+on:
+  push:
+    branches: [verify/v041-privacy-experience]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: npm ci
+      - run: npm run build
+      - run: git diff --exit-code -- index.html
+      - run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          npm run test:privacy-notice
+          node tests/v04.mjs
+      - name: Build blob manifest
+        shell: bash
+        run: |
+          cd site
+          find . -type f -print0 | sort -z | while IFS= read -r -d '' f; do printf '%s %s\n' "$(git hash-object "$f")" "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rz-v041-build-and-evidence
+          path: |
+            site/
+            .local-review/v041-evidence/
+          include-hidden-files: true
+          retention-days: 3
